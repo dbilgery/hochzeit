@@ -312,9 +312,6 @@ main>#antwort:before{inset:-10% 0 0;background:linear-gradient(transparent,#f2d5
 #tag li p,.travel{color:#5d413a}
 #tag .marker{box-shadow:0 0 0 4px var(--paper)}
 #kirche,#ort{max-width:1360px;margin:auto}
-.place .destinations{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:20px;padding:14px 0 36px}
-.destinations a{font:italic 30px Wedding;min-width:82px;padding:6px 0}
-.destinations svg{width:90px;fill:none;stroke:var(--rose);stroke-width:1}
 #ort figure img{mask-image:radial-gradient(ellipse 66% 63%,#000 55%,transparent 86%)}
 #kirche img{max-height:650px;mask-image:linear-gradient(transparent,#000 4% 91%,transparent),linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask-composite:intersect}
 #ort figure{isolation:auto;mix-blend-mode:multiply}
@@ -341,9 +338,6 @@ footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
  .sprig.edge{right:-10%;top:-3%;width:35vw}
  .sprig.reply-flower{width:28vw;left:-9%;top:-7%}
  .wash{inset:-9% -48%}
- .place .destinations{gap:12px;padding:0 0 12px}
- .destinations a{font-size:27px}
- .destinations svg{width:64px}
  #kirche img{max-height:385px}
  #kirche h2{font-size:9.6vw}
  main>#tag:not(#start){padding-bottom:40px}
@@ -635,7 +629,6 @@ main>.place:not(#start) .directions p:not(.travel){margin-bottom:20px;line-heigh
 main>.place:not(#start) .directions p.travel{margin:23px auto 0;max-width:39ch;line-height:1.55;text-wrap:pretty}
 .directions .textlink,#ort figcaption a{display:inline-block;padding-block:12px;min-height:44px}
 .directions .textlink{margin:2px auto 0}
-.destinations a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--hairline);text-underline-offset:6px}
 #dresscode em{font-size:1.14em;text-wrap:balance;margin:16px auto 0}
 main>#dresscode:not(#start) p{text-wrap:balance}
 #fragen summary{line-height:1.18}
@@ -703,3 +696,47 @@ main>#dresscode:not(#start) p{text-wrap:balance}
 }
 
 .lens .blending{mask-image:linear-gradient(166deg,#000 35%,transparent 65%);mask-size:100% 400%;mask-position:center var(--sweep);mask-repeat:no-repeat}
+
+/* Die Wege zum Fest */
+.atlas{grid-column:1/-1;text-align:center;padding:clamp(38px,6vw,82px) 0 clamp(44px,6vw,84px)}
+#kirche .atlas h2{font:normal clamp(38px,5.25vw,78px)/1.01 Wedding,serif;letter-spacing:-.048em;text-wrap:balance;margin:16px 4% 24px}
+.atlas h2 em{color:#884c49}
+.painting{width:min(96%,960px,128svh);margin:auto;position:relative;aspect-ratio:3/2;isolation:isolate}
+#kirche .painting img{width:100%;height:100%;max-height:none;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect}
+.trails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round}
+.trails .ride,.trails .walk{stroke:#fff4dc;stroke-width:17;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--ink,1))}
+.trails .ride use+use{stroke:#8b3545;stroke-width:9}
+.trails .walk{stroke-width:14}
+.trails .walk use+use{stroke:#6f3c39;stroke-width:7;stroke-dasharray:.003 .047;stroke-dashoffset:0}
+.waypoints{fill:#812f3d;stroke:#fff6e3;stroke-width:5}
+.pin{position:absolute;display:flex;align-items:end;justify-content:center;text-decoration:none}
+.start-pin{left:4%;width:31%;top:24%;height:55%}
+.end-pin{left:65%;width:32%;top:14%;height:40%}
+.rail-pin{left:56%;width:36%;top:69%;height:28%}
+.pin span{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;line-height:1;font-size:clamp(18px,2.4vw,32px);font-style:italic;letter-spacing:-.025em;padding:.35em .76em .42em;background:#fff9ed;color:#5a252a;box-shadow:0 3px 12px #64331c26,0 0 0 1px #b2836c99;border-radius:99px;transition:background .3s,color .3s,translate .3s}
+.pin .arrow{width:.58em;height:.58em;stroke-width:1.75}
+.pin:hover{text-decoration:none}
+.pin:focus-visible{outline:none}
+.pin:focus-visible span,.pin:hover span{background:#662f33;color:#fff4e7;translate:0 -2px}
+.pin:focus-visible span{outline:2px solid #502329;outline-offset:3px}
+.map-key{font:12px/1.5 Arial,sans-serif;letter-spacing:.04em;color:#73554b;margin:12px 0 0}
+.atlas .action{margin:23px 0 4px;max-width:94%;text-wrap:balance}
+.atlas .destinations{display:flex;align-items:center;justify-content:center;gap:clamp(13px,3vw,34px);padding:0 4%}
+.destinations a{font:14px/1.45 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding-block:13px;color:#6b4038}
+@media(max-width:760px){
+ #kirche .atlas h2 em{display:block}
+ .painting{width:100%}
+ .pin span{padding:.32em .6em .38em}
+ .rail-pin{left:56%;height:30%}
+ .map-key{margin-top:16px}
+ .destinations a{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.painting .trails{--ink:1}}
+@media(min-width:761px) and (orientation:landscape){
+ .atlas{padding-top:clamp(22px,4svh,52px)}
+ #kirche .atlas h2{font-size:clamp(40px,7svh,74px);margin:10px auto 16px}
+ .painting{width:min(95%,960px,max(535px,92svh))}
+ .pin span{font-size:clamp(19px,3.2svh,30px)}
+ .map-key{margin-top:5px}
+ .atlas .action{margin-top:15px}
+}

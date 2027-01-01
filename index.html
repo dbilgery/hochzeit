@@ -22,7 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=13.2">
+<link rel="stylesheet" href="style.css?v=13.3">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -205,11 +205,31 @@ if ('IntersectionObserver' in window) {
 </ol></div>
 </section>
 <section id="kirche" class="place">
- <div class="destinations" role="group" aria-label="Direkt zum Ziel">
-  <a href="#kemnat" aria-label="Zur Kirche in Kemnat">Kirche</a>
-  <svg aria-hidden="true" viewBox="0 0 94 18"><path d="M1 9h36m20 0h36M47 2Q47 9 40 9Q47 9 47 16Q47 9 54 9Q47 9 47 2Z"/></svg>
-  <a href="#remshalden" aria-label="Direkt zum MILO in Remshalden">MILO</a>
- </div>
+ <section class="atlas" id="karte" aria-labelledby="map-title">
+  <small>Eure Anfahrt</small>
+  <h2 id="map-title">Von Kemnat <em>ins Remstal</em></h2>
+  <div class="painting">
+   <img loading="lazy" decoding="async" width="1536" height="1024" src="remstal-karte.webp" alt="Illustrierte Übersicht mit der Kirche in Kemnat, dem MILO in Remshalden und der S-Bahn in Grunbach">
+   <svg class="trails" viewBox="0 0 1536 1024" aria-hidden="true">
+    <defs>
+     <path id="bridle" pathLength="1" d="M365 631C430 701 590 644 591 595S675 517 733 511C802 505 833 521 884 536C1045 585 1050 434 1165 386"/>
+     <path id="footway" pathLength="1" d="M1245 722C1290 633 1449 658 1444 528Q1446 445 1398 383"/>
+    </defs>
+    <g class="ride"><use href="#bridle"/><use href="#bridle"/></g>
+    <g class="walk"><use href="#footway"/><use href="#footway"/></g>
+    <g class="waypoints"><circle cx="365" cy="631" r="13"/><circle cx="1165" cy="386" r="13"/><circle cx="1245" cy="722" r="11"/><circle cx="1398" cy="383" r="11"/></g>
+   </svg>
+   <a class="pin start-pin" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bartholom%C3%A4uskirche,+Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat" target="_blank" rel="noreferrer" aria-label="Route zur Bartholomäuskirche in Google Maps öffnen"><span>Kirche <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></span></a>
+   <a class="pin end-pin" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noreferrer" aria-label="Route zum MILO in Google Maps öffnen"><span>MILO <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></span></a>
+   <a class="pin rail-pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bahnhof+Grunbach,+Remshalden&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=walking" target="_blank" rel="noreferrer" aria-label="Fußweg vom Bahnhof Grunbach zum MILO in Google Maps öffnen"><span>S2 Grunbach <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></span></a>
+  </div>
+  <div class="map-key">Illustration · Nicht maßstabsgetreu</div>
+  <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=driving" target="_blank" rel="noreferrer">Von der Kirche zum MILO <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+  <div class="destinations" role="group" aria-label="Adressen und Parkplätze">
+   <a href="#kemnat">Parken an der Kirche</a>
+   <a href="#remshalden">Parken am MILO</a>
+  </div>
+ </section>
  <figure><img loading="lazy" decoding="async" src="kemnat.webp" alt="Aquarell der Bartholomäuskirche in Kemnat mit ihrem markanten Uhrturm" width="840" height="1050"></figure>
  <div class="directions" id="kemnat">
   <small>Die Trauung · Kemnat</small>
@@ -437,6 +457,16 @@ function markSection(){
 }
 let pending=false,lastTravel=-1;
 // The schedule stays in document order. Only the artwork sticks.
+const painting=document.querySelector('.painting');
+let previousInk=-1;
+function traceMap(vh){
+ const box=painting.getBoundingClientRect();
+ if(box.top>=vh || box.bottom<=0)return;
+ const ink=Math.round(1000*smooth((vh-box.top-box.height*.10)/Math.min(vh*.66,box.height*.78)));
+ if(ink===previousInk)return;
+ previousInk=ink;
+ painting.style.setProperty('--ink',ink/1000);
+}
 const panel=timeline.querySelector('.panorama');
 const scenes=[...panel.querySelectorAll('.scene')];
 const steps=[...timeline.querySelectorAll('li')];
@@ -547,6 +577,7 @@ function draw(){
  header.classList.toggle('scrolled',y>45);
  header.style.setProperty('--reading',y/Math.max(1,document.documentElement.scrollHeight-vh));
  if(motion.matches)return;
+ traceMap(vh);
  const rect=timeline.getBoundingClientRect();
  const height=hero.offsetHeight,travel=clamp(y/height);
  if(travel!==lastTravel){
@@ -634,8 +665,8 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="album.js?v=13.2"></script>
-<script src="invite.js?v=13.2"></script>
-<script src="rsvp.js?v=13.2"></script>
+<script src="album.js?v=13.3"></script>
+<script src="invite.js?v=13.3"></script>
+<script src="rsvp.js?v=13.3"></script>
 </body>
 </html>
