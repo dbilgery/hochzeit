@@ -424,3 +424,78 @@ footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
  .stage:has(.open){animation-play-state:running,paused}
 }
 .shade{position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#2b151285 56%,#2b1512c9);pointer-events:none;opacity:0}
+
+/* V10 – Sechs Stationen vom Nachmittag bis in die Nacht */
+.journey.illustrated{display:grid;max-width:1120px;grid-template-columns:48% 43%;gap:9%;align-items:start}
+.illustrated :is(.trail,.rail,.art){display:none}
+.panorama{position:sticky;top:max(86px,calc(50svh - min(21vw,33svh,269px) - 25px));z-index:2;align-self:start}
+.panorama[hidden]{display:none}
+.window{width:min(100%,66svh);aspect-ratio:1;position:relative;margin:0 auto;border-radius:50% 50% 2px 2px;box-shadow:0 12px 32px -17px #44281f61;background:#faefe1}
+.window:before,.window:after{content:'';position:absolute;border-radius:inherit;pointer-events:none;z-index:2}
+.window:before{inset:-7px;border:1px solid #ac735f85}
+.window:after{inset:6px;border:1px solid #ffe4c880}
+.scene{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:url(reise.webp) left top/203% 203% no-repeat;opacity:0;transition:opacity .65s ease}
+.scene.active{opacity:1;z-index:1}
+.scene.chapel{background:#f8eddd url(kemnat.webp) center 12%/auto 97% no-repeat;background-blend-mode:multiply}
+.scene.toast{background-position:right top}
+.scene.dinner{background:#f4d0ac url(tafel.webp) center/116% no-repeat;background-blend-mode:multiply}
+.scene.dance{background-position:left bottom}
+.scene.night{background-position:right bottom}
+.scene svg{display:block;width:100%;height:100%}
+.road{stroke:#602f2f;stroke-width:6;fill:none;stroke-dasharray:var(--miles,0) 500;stroke-linecap:round}
+.motor{filter:drop-shadow(0 2px 2px #35130e55)}
+.scene i{position:absolute;width:4%;aspect-ratio:1;top:24%;left:44%;filter:drop-shadow(0 0 3px #ffd684)}
+.scene i:before{content:'';display:block;width:100%;height:100%;background:#fffadd;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 40%)}
+.scene i:nth-of-type(2){top:32%;left:54%;width:2.6%;animation-delay:-.9s}
+.scene i:nth-of-type(3){top:47%;left:80%;width:2%;animation-delay:-.3s}
+.scene i:nth-of-type(4){top:36%;left:24%;width:3%;animation-delay:-1.6s}
+.scene i:nth-of-type(5){top:58%;left:50%;width:2.5%;animation-delay:-.68s}
+.toast i:first-child{top:68%;left:54%}
+.toast i:nth-child(2){top:60%;left:83%}
+.toast i:nth-child(3){top:66%;left:31%}
+@media(prefers-reduced-motion:no-preference){
+ .active i{animation:twinkle 2.8s ease-in-out infinite}
+ .dinner.active{animation:candlelight 4s ease-in-out infinite alternate}
+}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.13)}}
+@keyframes candlelight{from{filter:brightness(.93)}to{filter:brightness(1.08)}}
+.stops{display:flex;justify-content:center;gap:clamp(0px,1vw,12px);margin:18px auto 0}
+.stops button{width:44px;height:44px;position:relative;font:italic 20px Wedding,serif;color:#71483d;transition:color .3s}
+.stops button:before{content:'';position:absolute;inset:3px;border-radius:50%;background:#743e3a;z-index:-1;transform:scale(0);transition:transform .35s}
+.stops button[aria-current]{color:#fff9f0}
+.stops button[aria-current]:before{transform:scale(1)}
+.stops button:hover:before{box-shadow:0 0 0 2px var(--paper),0 0 0 3px #925b5280}
+#tag .illustrated ol{padding-bottom:clamp(100px,17vh,180px)}
+#tag .illustrated li{display:block;text-align:left;padding:clamp(32px,5vh,68px) 0;min-height:0;border-top:1px solid #925b5240;position:relative}
+#tag .illustrated li:before{content:'';height:1px;width:100%;position:absolute;top:-1px;left:0;background:#985a50;transform:scaleX(0);transform-origin:left;transition:transform .65s ease}
+#tag .illustrated li.here:before{transform:scaleX(1)}
+#tag .illustrated li>div{width:auto;max-width:none}
+#tag .illustrated li h3{margin:12px 0;font-size:clamp(35px,3.8vw,54px);color:#71483d;transition:color .4s}
+#tag .illustrated li.here h3{color:#421b20}
+main>#tag:not(#start) .illustrated li p{margin:0;max-width:405px}
+#tag .illustrated .textlink{margin:14px 0 0}
+@media(max-width:760px){
+ .journey.illustrated{display:block;margin-top:12px}
+ .panorama{top:60px;padding:18px 0 10px;isolation:isolate}
+ .panorama:before{content:'';position:absolute;inset:-5px -8% -10px;background:linear-gradient(var(--paper) 0% 95%,transparent);z-index:-2}
+ .window{width:min(76vw,34svh,340px)}
+ .stops{margin-top:11px;gap:2px}
+ .stops button{font-size:18px}
+ .stops button:before{inset:6px}
+ #tag .illustrated li{padding:30px 4px;min-height:202px;display:flex;align-items:center;justify-content:flex-start;flex-direction:row}
+ #tag .illustrated li h3{font-size:clamp(31px,8.5vw,41px)}
+ #tag .illustrated li small{margin:0}
+ #tag .illustrated ol{padding-bottom:0}
+}
+.scene.chapel{background:#f9efdf}
+.chapel:before{content:'';position:absolute;inset:1% 0;background:url(kemnat.webp) center/contain no-repeat;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 52% 72%,black 58%,transparent 86%)}
+#tag .illustrated li.reveal{translate:none}
+#tag .illustrated li:focus-within{opacity:1}
+.stops button:focus-visible{outline:2px solid #71373a;outline-offset:-1px;border-radius:50%}
+@media(max-width:760px){
+ .illustrated li a{scroll-margin-top:calc(102px + min(76vw,34svh,340px))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .night.active:after{content:'';position:absolute;left:62%;top:38%;width:21%;height:1px;background:linear-gradient(90deg,#ffefd8,transparent);transform-origin:left;opacity:0;animation:shooting-star 1.4s .62s ease-out}
+}
+@keyframes shooting-star{0%{opacity:0;transform:translate(15%,-12px) rotate(-23deg) scaleX(.1)}28%{opacity:.94}100%{opacity:0;transform:translate(-175%,52px) rotate(-23deg) scaleX(.8)}}

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3e2d9">
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <body>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
@@ -89,6 +89,56 @@
  <small>Samstag · 24. Juli 2027</small>
  <h2>Unser Tag</h2>
  <div class="journey">
+  <div class="panorama" hidden>
+   <div class="window" aria-hidden="true">
+    <div class="scene chapel active"></div>
+    <div class="scene valley">
+     <svg viewBox="0 0 400 400">
+      <path class="road" d="M-5 320C105 340 177 268 270 285S346 304 405 282"/>
+      <use href="#drive" stroke="#fff1d2" stroke-width="2.4" stroke-dasharray="5 6" fill="none"/>
+      <path id="drive" d="M-5 320C105 340 177 268 270 285S346 304 405 282" fill="none"/>
+      <g class="motor" stroke="#553737" stroke-width="1.35" stroke-linejoin="round">
+       <ellipse cy="-1" rx="38" ry="3" fill="#432b27" opacity=".3" stroke="none"/>
+       <path fill="#fff1d9" d="M-35-7v-10l11-3 9-11h19l13 11 15 3 4 9-2 2h-68z"/>
+       <path fill="#89645c" d="M-20-20l7-9h7v9Zm17 0v-9h6l10 9Z"/>
+       <path fill="none" d="M-4-20v12m-5-9h3M29-14h6m-69 1h5"/>
+       <defs><g id="tyre"><circle cy="-6" r="6.6" fill="#483733"/><circle cy="-6" r="4" fill="#f3d9bd"/><path d="M-2-6h4m-2-2v4" stroke="#946c5c"/></g></defs>
+       <use href="#tyre" x="22"/><use href="#tyre" x="-22"/>
+       <path d="M-32-21Q-42-34-47-21T-63-22M-34-20Q-47-15-58-23" stroke="#b75e61" fill="none" stroke-width="2"/>
+       <path fill="#a34a4e" stroke="none" d="M-6-33C-21-43-9-48-6-42-2-48 8-43-6-33"/>
+      </g>
+     </svg>
+    </div>
+    <div class="scene toast"><i></i><i></i><i></i></div>
+    <div class="scene dinner"></div>
+    <div class="scene dance">
+     <svg viewBox="0 0 400 400">
+      <defs>
+       <radialGradient id="silver" cx=".35" cy=".32" r=".7">
+        <stop stop-color="#fffce1"/><stop offset=".35" stop-color="#e0b191"/><stop offset=".76" stop-color="#82514d"/><stop offset="1" stop-color="#d69670"/>
+       </radialGradient>
+       <pattern id="tiles" width="10" height="10" patternUnits="userSpaceOnUse">
+        <g stroke="#452234" stroke-width=".6"><path d="M0 0H10V10H0Z" fill="none"/><path d="M0 5H10M5 0V10"/></g>
+        <rect width="4" height="4" fill="#fff" opacity=".45"/><rect x="5" y="5" width="4" height="4" fill="#331b27" opacity=".38"/>
+        <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="10 0" dur="1.6s" repeatCount="indefinite"/>
+       </pattern>
+      </defs>
+      <path stroke="#271e22" stroke-width="2" d="M200 0V79"/>
+      <circle cx="200" cy="106" r="33" fill="url(#silver)"/>
+      <circle cx="200" cy="106" r="33" fill="url(#tiles)"/>
+     </svg>
+     <i></i><i></i><i></i>
+    </div>
+    <div class="scene night">
+     <svg viewBox="0 0 400 400">
+      <path fill="#ffefc9" d="M241 67a26 26 0 1 0 27 38 25 25 0 0 1-27-38"/>
+     </svg>
+     <i></i><i></i><i></i><i></i><i></i>
+    </div>
+   </div>
+   <div class="stops" role="group" aria-label="Station im Tagesablauf auswählen"></div>
+  </div>
+
  <svg class="trail" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
  <path id="route" pathLength="1" d="M50 0 C12 35 88 65 50 100 S12 165 50 200 S88 265 50 300 S12 365 50 400 S88 465 50 500 S12 565 50 600"/>
  <use href="#route"/></svg><div class="rail" aria-hidden="true"><i class="marker"></i></div>
@@ -296,7 +346,7 @@ setInterval(countdown,60000);
 const header=document.querySelector('header');
 const hero=document.querySelector('#start');
 const timeline=document.querySelector('.journey');
-const curve=timeline.querySelector("path");
+const curve=timeline.querySelector("#route");
 const point=timeline.querySelector(".marker");
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function configureTilt(){
@@ -319,6 +369,68 @@ function markSection(){
  });
 }
 let pending=false;
+// The schedule stays in document order. Only the artwork sticks.
+const panel=timeline.querySelector('.panorama');
+const scenes=[...panel.querySelectorAll('.scene')];
+const steps=[...timeline.querySelectorAll('li')];
+const drive=panel.querySelector('#drive');
+const car=panel.querySelector('.motor');
+const compact=matchMedia('(max-width:760px)');
+const shortScreen=matchMedia('(max-height:540px)');
+const clamp=n=>Math.min(1,Math.max(0,n));
+let currentStop=-1, illustrated=false;
+function focusLine(){
+ return compact.matches
+  ? panel.getBoundingClientRect().bottom+Math.min(128,innerHeight*.17)
+  : innerHeight*.50;
+}
+const stops=steps.map((step,i)=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=String(i+1).padStart(2,'0');
+ button.setAttribute('aria-label',step.querySelector('h3').textContent);
+ button.addEventListener('click',()=>{
+  const rect=step.getBoundingClientRect();
+  const target=compact.matches?parseFloat(getComputedStyle(panel).top)+panel.offsetHeight+Math.min(128,innerHeight*.17):innerHeight*.5;
+  window.scrollBy({top:rect.top+rect.height/2-target,behavior:'smooth'});
+ });
+ panel.querySelector('.stops').appendChild(button);
+ return button;
+});
+function showStop(i){
+ if(i===currentStop)return;
+ currentStop=i;
+ scenes.forEach((scene,n)=>{
+  scene.classList.toggle('active',n===i);
+  steps[n].classList.toggle('here',n===i);
+  if(n===i)stops[n].setAttribute('aria-current','step');
+  else stops[n].removeAttribute('aria-current');
+ });
+}
+function paintStory(){
+ const line=focusLine();
+ const boxes=steps.map(step=>step.getBoundingClientRect());
+ const centers=boxes.map(box=>box.top+box.height/2);
+ let index=0;
+ while(index<centers.length-1 && line>(centers[index]+centers[index+1])/2)index++;
+ showStop(index);
+ if(index<=2){
+  const progress=clamp(.5+(line-centers[1])/(centers[2]-centers[0])*2);
+  const distance=drive.getTotalLength()*(.16+.70*progress);
+  const p=drive.getPointAtLength(distance),next=drive.getPointAtLength(distance+1);
+  const angle=Math.atan2(next.y-p.y,next.x-p.x)*180/Math.PI;
+  car.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+angle+')');
+  panel.style.setProperty('--miles',distance);
+ }
+}
+function layoutStory(){
+ illustrated=!motion.matches&&!shortScreen.matches;
+ timeline.classList.toggle('illustrated',illustrated);
+ panel.hidden=!illustrated;
+ if(!illustrated)showStop(-1);
+ update();
+}
+
 function draw(){
  pending=false;
  const y=window.scrollY, vh=innerHeight;
@@ -329,6 +441,7 @@ function draw(){
  const rect=timeline.getBoundingClientRect();
  hero.style.setProperty('--drift',Math.min(y, vh)*.18+'px');
  if(rect.top>vh || rect.bottom<0)return;
+ if(illustrated){paintStory();return}
  const position=Math.max(0,Math.min(1,(vh*.75-rect.top)/rect.height));
  const coords=curve.getPointAtLength(curve.getTotalLength()*position);
  timeline.style.setProperty('--remaining',1-position);
@@ -339,6 +452,9 @@ function update(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',update,{passive:true});
 addEventListener('resize',update);
 addEventListener('load',update);
+for(const query of [motion,compact,shortScreen])query.addEventListener('change',layoutStory);
+layoutStory();
+document.fonts.ready.then(update);
 draw();
 if('IntersectionObserver' in window && !motion.matches){
  const observer=new IntersectionObserver(entries=>{
