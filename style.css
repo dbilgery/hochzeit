@@ -98,3 +98,72 @@ footer em{font-size:clamp(38px,6vw,80px)}
 }
 @media(max-height:710px){.hint{bottom:1%}.stage{min-width:0;width:min(82vw,max(280px,46svh))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.stage{transform:none!important}}
+
+/* Die Einladung */
+html{scroll-padding-top:76px}
+header{position:fixed;z-index:10;transition:background .4s,padding .4s}
+header.scrolled{background:#fffaf4f5;backdrop-filter:blur(16px);padding-block:10px;box-shadow:0 2px 18px #3f17100a}
+.progress{position:absolute;inset:auto 0 0;height:2px;transform-origin:left;transform:scaleX(var(--reading,0));background:#ac6871}
+#start{overflow:clip;background:#e8caba}
+#start:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff5e6aa,transparent 23%,transparent 73%,#25150ed9),url(remstal.webp) 40% center/cover;transform:translateY(var(--drift,0))}
+.front{background:#fff3ec url(papier.webp) center/100% 100%;padding-top:2cqw;color:#361d21}
+.frame{color:#aa646e;stroke:currentColor;stroke-width:.8}
+.front small:first-of-type{margin-bottom:6cqw;color:#843c4c}
+.front small,.back small,.back a{font-size:max(9px,2.7cqw);letter-spacing:.21em}
+.front em{font-size:21cqw}
+.front strong{margin:6cqw 0 2cqw;font-size:7.6cqw}
+.front i{color:#a75c69}
+@media(prefers-reduced-motion:no-preference){
+ .stage{animation:arrive 1.25s cubic-bezier(.16,.76,.22,1) both}
+ .frame path:first-child{stroke-dasharray:1;animation:draw 1.9s .25s ease both}
+ .front>:is(em,small,i,strong),.hint{animation:appear .9s .36s both}
+ .front em:last-of-type{animation-delay:.49s}
+ .front strong,.front small:last-of-type{animation-delay:.6s}
+ .hint{animation-delay:.85s}
+ .open .back>:is(p,h1,em,a){animation:appear .6s .86s both}
+ .reveal{opacity:0;translate:0 30px;transition:opacity .85s,translate 1s cubic-bezier(.17,.8,.2,1),transform .5s}
+ .reveal.visible{opacity:1;translate:0 0}
+ .photos figure:nth-child(2){transition-delay:.12s}
+ .photos figure:nth-child(3){transition-delay:.24s}
+ .place figure img{transition:transform 1.6s cubic-bezier(.17,.8,.2,1)}
+ .place figure:not(.visible) img{transform:scale(1.09)}
+ details[open] p{animation:appear .45s both}
+}
+@keyframes arrive{from{opacity:0;translate:0 65px;rotate:y -24deg}to{opacity:1;translate:0;rotate:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes appear{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+
+/* Stationen */
+ol{position:relative;text-align:left;max-width:570px}
+ol:before,ol:after{content:'';position:absolute;top:24px;bottom:0;left:22px;width:1px;background:#d9bfb7}
+ol:after{background:#954552;transform-origin:top;transform:scaleY(var(--path,1))}
+#tag li{position:relative;z-index:1;align-items:flex-start;padding:0 0 48px;line-height:1.04;border:0}
+#tag li:last-child{padding-bottom:0}
+li span{background:#faf4ec;display:grid;place-items:center;flex:none;width:45px;height:45px;border:1px solid #b28480;border-radius:50%;margin:0 7% 0 0}
+li small{display:block;margin:16px 0 10px;letter-spacing:.13em}
+main>#tag:not(#start) li p,main>.place:not(#start) p.travel{font:16px/1.65 Arial,sans-serif;margin:12px auto 0;max-width:450px}
+.textlink{display:block;text-decoration:underline;text-underline-offset:5px;font:14px/1.45 Arial,sans-serif;margin:20px auto 0}
+main>#kirche:not(#start){display:grid;grid-template-columns:45% 55%;align-items:center;padding:0;background:#f6e5dc}
+#kirche figure{grid-column:2;grid-row:1;mix-blend-mode:multiply}
+#kirche img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain}
+#kirche h2{font-size:clamp(34px,4vw,82px);hyphens:manual}
+.place figure{overflow:hidden}
+.place>div,#ort>div{padding:65px 8%}
+.place .action{margin-top:30px}
+#ort figure{height:100%}
+#ort figure img{height:100%;object-fit:cover}
+#dresscode{background:#efd5ce}
+#dresscode em{display:block;font-size:1.4em;margin-top:18px}
+@media(max-width:760px){
+ header{padding:14px 4%}
+ nav{gap:clamp(8px,3vw,20px);font-size:clamp(9px,2.45vw,11px);letter-spacing:.06em}
+ header .logo{font-size:32px}
+ main>#kirche:not(#start),main>#ort:not(#start){display:block}
+ #kirche img{max-height:400px}
+ #kirche>div{padding:14px 6% 60px}
+ #kirche h2{font-size:9.6vw}
+ #ort figure img{height:auto}
+ li span{width:37px;height:37px;font-size:18px}
+ ol:before,ol:after{left:18px}
+ main>#tag:not(#start) li p{font-size:15px}
+}

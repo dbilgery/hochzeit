@@ -7,6 +7,9 @@ DTSTAMP:20270101T070000Z
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270725
 SUMMARY:Hochzeit von Sophie und Dominik
-LOCATION:MILO\, Hölzlestraße 17\, 73630 Remshalden
+SEQUENCE:1
+LOCATION:Bartholomäuskirche\, Hauptstraße 15\, 73760 Ostfildern-Kemnat
+DESCRIPTION:Beginn folgt. Danach eigene Anreise zum MILO\, Hölzlestraße
+  17\, Remshalden. Ende am 25.07. um 03:00 Uhr.
 END:VEVENT
 END:VCALENDAR
