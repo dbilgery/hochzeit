@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=7">
+<link rel="stylesheet" href="milo5.css?v=8">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -239,20 +239,18 @@ if ('IntersectionObserver' in window) {
  </div>
 </section>
 <section id="milo" aria-label="Unsere Feier im MILO" aria-roledescription="Fotogalerie">
- <div class="hall-frame">
-  <img loading="lazy" decoding="async" src="saal.avif" width="1280" height="610" alt="Festlich gedeckte Holztafeln unter warmen Pendelleuchten im MILO">
-  <div class="hall-night" aria-hidden="true"><img loading="lazy" decoding="async" src="love.avif" width="1280" height="854" alt="Leuchtende LOVE-Buchstaben neben der Hochzeitstafel"></div>
- </div>
- <div class="hall-title">
-  <em>Hier feiern wir.</em>
-  <h2>MILO</h2>
-  <small>Remshalden</small>
- </div>
- <em class="hall-last">Bis zum letzten Tanz.</em>
+ <div class="milo-screen">
+  <div class="milo-scenes">
+   <figure class="current"><img loading="lazy" decoding="async" src="terrasse.webp" alt="Sommerlicht auf der Terrasse des MILO"><figcaption>Ein <em>Sommerabend.</em></figcaption></figure>
+   <figure aria-hidden="true"><img loading="lazy" decoding="async" src="saal.avif" alt="Festlich gedeckte Holztafeln unter warmen Pendelleuchten"><figcaption>Eine <em>lange Tafel.</em></figcaption></figure>
+   <figure aria-hidden="true"><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben neben der Hochzeitstafel"><figcaption>Und all unsere<br><em>Lieblingsmenschen.</em></figcaption></figure>
+  </div>
+  <div class="milo-location">MILO <span>Remshalden</span></div>
  <div class="hall-switch" hidden>
   <button type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M31 10H2m9-9-9 9 9 9"/></svg></button>
-  <span aria-live="polite" aria-atomic="true">01 / 02</span>
+  <span aria-live="polite" aria-atomic="true">01 / 03</span>
   <button type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h29m-9-9 9 9-9 9"/></svg></button>
+ </div>
  </div>
 </section>
 <section id="ort" class="place">
@@ -408,7 +406,6 @@ front.dataset.label=front.getAttribute("aria-label");
 function flip(){
  const open=card.classList.toggle('open');
  hero.classList.toggle('reading',open);
- resetAngle();
  front.inert=open;
  back.inert=!open;
  front.setAttribute('aria-expanded',open);
@@ -420,25 +417,6 @@ function flip(){
 }
 for(const button of [front,closeButton,hint]) button.onclick=flip;
 document.onkeydown=e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]') && front.inert) flip()};
-stage.onpointermove=e=>{
- if(e.pointerType!=='mouse'||card.classList.contains('open'))return;
- const r=stage.getBoundingClientRect();
- setAngle(((e.clientX-r.left)/r.width-.5)*10,(.5-(e.clientY-r.top)/r.height)*10);
-};
-function setAngle(x,y){
- if(motion.matches)return;
- stage.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';
- stage.style.setProperty('--shine',50+x*9+'%');
- stage.style.setProperty('--fall',50-y*9+'%');
- stage.style.setProperty('--shadeX',-x*2+'px');
- foil.setAttribute('gradientTransform','translate('+x*.045+' '+(-y*.045)+')');
-}
-function resetAngle(){
- stage.style.transform='';
- for(const name of ['--shine','--fall','--shadeX'])stage.style.removeProperty(name);
- foil.removeAttribute('gradientTransform');
-}
-stage.onpointerleave=e=>{if(e.pointerType==='mouse')resetAngle()};
 function countdown(){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
  const days=(Date.UTC(2027,6,24)-Date.parse(today))/86400000;
@@ -448,39 +426,37 @@ countdown();
 setInterval(countdown,60000);
 const header=document.querySelector('header');
 const hero=document.querySelector('#start');
-const shot=hero.querySelector('.shot'),foil=hero.querySelector('#foil');
+const shot=hero.querySelector('.shot');
 const paper=hero.querySelector('.stationery');
 const glide=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:540px)');
-const touchLight=matchMedia("(hover:none)");
-let lastProgress=-1;
+const nativeGlide=CSS.supports('animation-timeline:scroll(root block)') && CSS.supports('animation-range:0px 78svh');
+const photo=shot.querySelector('.room img'),welcome=shot.querySelector('.toast');
 const clamp=v=>Math.min(1,Math.max(0,v));
-function compose(){
- const distance=hero.offsetHeight-shot.offsetHeight;
- const y=-hero.getBoundingClientRect().top;
- const progress=distance>0?clamp(y/(distance+shot.offsetHeight)):0;
+let introHeight=0,lastProgress=-1;
+function compose(y){
+ const progress=glide.matches?Math.min(1.4,Math.max(0,y/introHeight)):0;
  if(progress===lastProgress)return;
  lastProgress=progress;
- const t=distance>0?clamp(y/distance):0;
- if(touchLight.matches){
-  foil.setAttribute('gradientTransform','translate('+(.35*t)+' 0)');
-  stage.style.setProperty('--shine',(28+100*t)+'%');
- }
- const exit=clamp(t/.63);
- const lift=exit*exit;
- const visible=clamp((t-.46)/.31);
- const out=clamp((y-distance)/shot.offsetHeight);
- shot.style.setProperty('--lift',lift);
- shot.style.setProperty('--photoScale',1.04+t*.135+out*.056);
- shot.style.setProperty('--welcome',visible*(1-clamp(out*2.2)));
- shot.style.setProperty('--veil',clamp(out*1.65));
- if(paper.inert!==(t>.58))paper.inert=t>.58;
- hero.classList.toggle('past',t>.22);
+ if(paper.inert!==(progress>.43))paper.inert=progress>.43;
+ if(nativeGlide)return;
+ // Fallback for browsers without scroll timelines.
+ const lift=clamp(progress/.5);
+ const show=clamp((progress-.32)/.26)*(1-clamp((progress-.8)/.2));
+ paper.style.transform='translate3d(0,'+(-36*lift*lift)+'%,0)';
+ paper.style.opacity=1-clamp((progress-.14)/.31);
+ photo.style.transform='scale('+(1.04+.125*Math.min(1,progress))+')';
+ welcome.style.opacity=show;
+ welcome.style.transform='translate3d(0,'+(24*(1-show))+'px,0)';
+ shot.style.setProperty('--welcome',show);
+ shot.style.setProperty('--veil',glide.matches?clamp((progress-.78)/.6):0);
 }
 function configureIntro(){
- lastProgress=-1;
  hero.classList.toggle('cinema',glide.matches);
- compose();
+ introHeight=shot.offsetHeight;
+ lastProgress=-1;
+ compose(scrollY);
 }
+new ResizeObserver(configureIntro).observe(shot);
 glide.addEventListener('change',configureIntro);
 configureIntro();
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -526,24 +502,31 @@ function line(){
 }
 line();
 new ResizeObserver(line).observe(trail.parentNode);
-function followDay(){
- const box=trail.getBoundingClientRect();
- const progress=Math.min(1,Math.max(0,(innerHeight*.68-box.top)/box.height));
- trail.style.setProperty('--draw',motion.matches?0:1-progress);
- compose();
-}
-let pending=false;
+const reading=header.querySelector('.progress');
+let pending=false,hiddenBar=false,lastDraw=-1;
 function draw(){
  pending=false;
+ const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const y=Math.min(max,Math.max(0,scrollY));
+ const box=trail.getBoundingClientRect();
+ const progress=motion.matches?0:1-clamp((innerHeight*.68-box.top)/box.height);
  markSection();
- followDay();
- if(Math.abs(scrollY-lastY)>12||scrollY<90){
-  header.classList.toggle('away',scrollY>100 && scrollY>lastY && !motion.matches);
-  lastY=scrollY;
+ compose(y);
+ if(progress!==lastDraw){trail.style.setProperty('--draw',progress);lastDraw=progress}
+ // Do not change the transparent header to a light bar during its exit.
+ if(y<8||motion.matches){hiddenBar=false;lastY=0}
+ else if(hiddenBar){
+  lastY=Math.max(lastY,y);
+  if(lastY-y>34){hiddenBar=false;lastY=y}
+ }else{
+  lastY=Math.min(lastY,y);
+  if(y-lastY>18){hiddenBar=true;lastY=y}
  }
- header.classList.toggle('scrolled',scrollY>45);
- header.style.setProperty('--reading',scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+ header.classList.toggle('away',hiddenBar);
+ if(!hiddenBar||y<8)header.classList.toggle('scrolled',y>45);
+ reading.style.transform='scaleX('+y/max+')';
 }
+motion.addEventListener('change',update);
 function update(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',update,{passive:true});
 addEventListener('resize',update);
@@ -643,8 +626,13 @@ function turnInvitation(open){
   }
  }
 }
+// Set up the synchronized envelope layers before the first tap.
+if(card.animate && !motion.matches){
+ const prime=()=>{if(!tracks.length && scrollY<innerHeight)prepareInvitation()};
+ if(window.requestIdleCallback)requestIdleCallback(prime,{timeout:1400});
+ else setTimeout(prime,1100);
+}
 motion.addEventListener('change',()=>{
- resetAngle();
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
@@ -708,34 +696,55 @@ motion.addEventListener('change',()=>{
 (()=>{
  const hall=document.getElementById('milo');
  const controls=hall.querySelector('.hall-switch');
- const [day,night]=hall.querySelectorAll('img');
+ const scenes=[...hall.querySelectorAll('figure')];
+ const screen=hall.querySelector('.milo-screen');
  const count=controls.querySelector('span');
- let start;
- function change(){
-  const evening=hall.classList.toggle('evening');
-  day.setAttribute('aria-hidden',String(evening));
-  night.parentElement.setAttribute('aria-hidden',String(!evening));
-  count.textContent=evening?'02 / 02':'01 / 02';
-  count.setAttribute('aria-label',(evening?'Foto 2 von 2. ':'Foto 1 von 2.')+(evening?night:day).alt);
+ let start,active=0,zone=-1,queued=false;
+ function show(index){
+  if(index===active)return;
+  scenes[active].classList.remove('current');
+  scenes[active].setAttribute('aria-hidden','true');
+  active=index;
+  scenes[active].classList.add('current');
+  scenes[active].removeAttribute('aria-hidden');
+  count.textContent='0'+(index+1)+' / 03';
  }
- controls.querySelectorAll('button').forEach(button=>button.onclick=change);
+ function step(delta){show((active+delta+scenes.length)%scenes.length)}
+ controls.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>step(i?1:-1));
  controls.onkeydown=e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();change()}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
  };
- hall.onpointerdown=e=>{
-  start=e.isPrimary&&!e.target.closest('button')?e:null;
- };
- hall.onpointercancel=()=>{start=null};
- hall.onpointerup=e=>{
+ screen.onpointerdown=e=>{start=e.isPrimary&&!e.target.closest('button')?e:null};
+ screen.onpointercancel=()=>{start=null};
+ screen.onpointerup=e=>{
   if(start&&start.pointerId===e.pointerId){
-   const dx=Math.abs(e.clientX-start.clientX);
-   if(dx>48&&dx>1.6*Math.abs(e.clientY-start.clientY)&&!controls.hidden)change();
+   const dx=e.clientX-start.clientX;
+   if(Math.abs(dx)>48&&Math.abs(dx)>1.6*Math.abs(e.clientY-start.clientY))step(dx<0?1:-1);
   }
   start=null;
  };
- const ready=()=>{controls.hidden=false};
- if(night.naturalWidth)ready();
- else night.addEventListener('load',ready,{once:true});
+ // Manual choices hold until the visitor scrolls into a different scene.
+ function sync(){
+  queued=false;
+  const box=hall.getBoundingClientRect();
+  const travel=box.height-screen.offsetHeight;
+  if(travel<=1){zone=-1;return}
+  const t=-box.top/travel;
+  const next=t<.22?0:t<.72?1:2;
+  if(next!==zone){zone=next;show(next)}
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+ if('IntersectionObserver' in window){
+  hall.classList.add('film');
+  new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){
+    addEventListener('scroll',schedule,{passive:true});
+    schedule();
+   }else removeEventListener('scroll',schedule);
+  },{rootMargin:'250px'}).observe(hall);
+  new ResizeObserver(schedule).observe(hall);
+ }
+ controls.hidden=false;
 })();
 </script>
 </body></html>
