@@ -5,10 +5,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3e2d9">
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<body>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
-  <nav><a href="#fest">Unser Fest</a><a href="#ort">Anfahrt</a></nav>
+  <nav><a href="#fest">Unser Fest</a><a href="#ort">Anfahrt</a><a href="#antwort">Antwort</a></nav>
 </header>
 <main>
 <section id="start" aria-label="Unsere Hochzeit">
@@ -32,7 +33,7 @@
     <small>Remshalden</small>
     <span class="seal" aria-hidden="true"><span class="logo">S<span>D</span></span></span>
    </button>
-   <div class="face back" inert>
+   <div class="face back" inert><span class="pocket" aria-hidden="true"></span>
     <button class="close" aria-label="Einladung schließen">×</button>
     <small>Für euch</small>
     <h1>Ihr Lieben,</h1>
@@ -46,19 +47,61 @@
  <button class="hint">Einladung öffnen</button>
 </section>
 <section id="fest">
- <small>Samstag · 24. Juli 2027</small>
+ <small id="days">Samstag · 24. Juli 2027</small>
  <h2>Unser Fest</h2>
- <p>Ein Sommertag im Remstal, unsere liebsten Menschen und eine volle Tanzfläche. Wir freuen uns auf euch!</p>
+ <p>Es gibt diesen einen Moment, wenn alle am Tisch sitzen, die Gläser klingen und man sich kurz umschaut. Genau auf diesen Moment mit euch freuen wir uns.</p>
+ <div class="date">Samstag, 24. Juli 2027</div>
  <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics">Im Kalender speichern</a>
- <div id="ort">
+</section>
+<section id="wir">
+ <small>Sophie &amp; Dominik</small>
+ <h2>Wie alles begann</h2>
+ <div class="photos" aria-label="Beispielbilder für unsere Geschichte">
+  <figure><div></div><figcaption>Das erste Treffen</figcaption></figure>
+  <figure><div></div><figcaption>Unser Weg</figcaption></figure>
+  <figure><div></div><figcaption>Das erste Ja</figcaption></figure>
+ </div>
+ <p class="note">Platzhalter · Hier folgen unsere Fotos und die Geschichten dazu.</p>
+</section>
+<section id="tag">
+ <small>24 · 07 · 2027</small>
+ <h2>Unser Tag</h2>
+ <p class="note">Beispielablauf · Die genauen Zeiten folgen.</p>
+ <ol>
+  <li><span>01</span>Trauung</li>
+  <li><span>02</span>Sektempfang</li>
+  <li><span>03</span>Abendessen</li>
+  <li><span>04</span>Tanz &amp; Party</li>
+ </ol>
+</section>
+<section id="ort">
+ <figure><img src="milo.webp" alt="Lange festlich gedeckte Holztafeln unter warmen Pendelleuchten im MILO" loading="lazy" width="1440" height="1440">
+ <figcaption><a href="https://www.milo-location.de/galerie/" rel="noreferrer">Foto &amp; Galerie · MILO ↗</a></figcaption></figure>
+ <div>
   <small>Hier feiern wir</small>
   <h2>MILO</h2>
   <p>Hölzlestraße 17<br>73630 Remshalden</p>
   <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noopener noreferrer">Route planen ↗</a>
  </div>
- <a class="logo" href="#start" aria-label="Zum Anfang">S<span>D</span></a>
+</section>
+<section id="fragen">
+ <small>Für eure Planung</small>
+ <h2>Gut zu wissen</h2>
+ <details><summary>Wie kommen wir zum MILO?</summary><p>Mit dem Auto erreicht ihr das MILO über die B29. Auch der Bahnhof ist in der Nähe. <a href="#ort">Zur Anfahrt</a></p></details>
+ <details><summary>Wo findet die Trauung statt?</summary><p>Ort und Uhrzeit der Trauung geben wir euch noch bekannt.</p></details>
+ <details><summary>Was ziehen wir an?</summary><p>Hier folgen unsere Wünsche zum Dresscode.</p></details>
+ <details><summary>Wo können wir übernachten?</summary><p>Unsere Empfehlungen für Hotels in der Nähe ergänzen wir hier.</p></details>
+ <details><summary>Wer hilft bei Überraschungen?</summary><p>Hier ist Platz für die Namen und Kontaktdaten unserer Trauzeugen.</p></details>
+</section>
+<section id="antwort">
+ <small>Unsere Hochzeit · 24. Juli 2027</small>
+ <h2>Seid ihr dabei?</h2>
+ <p class="note">Vorschau · Eure Auswahl wird weder gespeichert noch gesendet.</p>
+ <div class="choice"><button class="action" aria-pressed="false">Ja, sehr gerne</button><button class="action" aria-pressed="false">Leider nein</button></div>
+ <div id="reply" aria-live="polite"></div>
 </section>
 </main>
+<footer><a href="#start" aria-label="Zum Anfang" class="logo">S<span>D</span></a><em>Forever starts here</em><small>Sophie &amp; Dominik</small></footer>
 <script>
 const stage=document.querySelector('.stage'), card=stage.firstElementChild;
 const front=card.querySelector('.front'), back=card.querySelector('.back');
@@ -79,5 +122,21 @@ stage.onpointermove=e=>{
  stage.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*11+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*11+'deg)';
 };
 stage.onpointerleave=()=>stage.style.transform='';
+function countdown(){
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
+ const days=(Date.UTC(2027,6,24)-Date.parse(today))/86400000;
+ if(days>=0) document.querySelector('#days').textContent=days===0?'Heute heiraten wir':days===1?'Morgen heiraten wir':'Noch '+days+' Tage';
+}
+countdown();
+setInterval(countdown,60000);
+const choices=[...document.querySelectorAll('.choice button')];
+choices.forEach((choice,index)=>choice.onclick=()=>{
+ const selected=choice.getAttribute('aria-pressed')==='false';
+ choices.forEach(button=>button.setAttribute('aria-pressed',selected && button===choice));
+ document.querySelector('#reply').textContent=selected?(index===0?
+ 'Hier folgen die Felder für eure Namen, Begleitung, Essenswünsche und Unverträglichkeiten.':
+ 'Hier folgen die Felder für eure Namen und einen persönlichen Gruß.'):'';
+});
 </script>
+</body>
 </html>
