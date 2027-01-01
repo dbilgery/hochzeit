@@ -297,3 +297,20 @@ main>#fest:not(#start) p{max-width:35ch;margin:0;font:400 clamp(21px,1.9vw,30px)
 /* Each side is cross-switched edge-on by the shared invitation timeline. */
 #start .card.animated .face,#start .card.animated .hinge>*{backface-visibility:visible;-webkit-backface-visibility:visible}
 
+
+/* Keepsake at the end of the itinerary */
+#heimweg,#unterwegs{scroll-margin-top:90px}
+#unterwegs{display:flex;justify-content:center;align-items:center;text-align:left;gap:clamp(38px,6vw,88px);margin:65px auto 0;padding:52px 6%;max-width:920px;background:var(--paper);border:1px solid #98674635;outline:1px solid #98674635;outline-offset:-8px}
+#unterwegs .pocket-preview{width:136px;flex:none;rotate:-5deg;box-shadow:0 12px 24px #572e1b24,0 1px 5px #572e1b23;transition:rotate .45s,scale .45s}
+#unterwegs img{display:block;width:100%;height:auto}
+#unterwegs div{max-width:365px}
+#tag #pocket-title{font:normal clamp(38px,4vw,54px)/.97 Wedding,serif;margin:14px 0}
+#pocket-title em{display:block;color:var(--wine)}
+main #tag #unterwegs p{font:16px/1.55 Arial,sans-serif;margin:0 0 22px}
+#unterwegs .action{margin:0;gap:12px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#unterwegs .pocket-preview:hover{rotate:0deg;scale:1.04}}
+@media(max-width:680px){
+ #unterwegs{flex-direction:column;text-align:center;padding:0 6% 34px;margin-top:100px;gap:22px}
+ #unterwegs .pocket-preview{width:88px;margin-top:-58px}
+ #unterwegs .action{padding-inline:16px}
+}

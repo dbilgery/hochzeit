@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=5">
+<link rel="stylesheet" href="milo5.css?v=6">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -192,8 +192,17 @@ if ('IntersectionObserver' in window) {
 <li><figure><img loading="lazy" src="terrasse.webp" alt=""></figure><div><small>03 · MILO · Remshalden</small><h3>Sektempfang</h3><p>Auf euch, auf uns und auf alles, was vor uns liegt.</p></div></li>
 <li><figure><img loading="lazy" src="tafel.avif" alt=""></figure><div><small>04 · Am Abend</small><h3>An der langen Tafel</h3><p>Wir freuen uns auf gutes Essen und lange Gespräche mit euch.</p></div></li>
 <li><figure><img loading="lazy" src="love.avif" alt=""></figure><div><small>05 · Nach dem Essen</small><h3>Auf die Tanzfläche</h3><p>Schiebt die Stühle zurück und tanzt mit uns in den Sonntag!</p></div></li>
-<li><figure><img loading="lazy" src="saal.avif" alt=""></figure><div><small>06 · Sonntag · 25. Juli</small><h3>Der letzte Tanz</h3><p>Um 3 Uhr endet unsere Feier mit dem letzten Lied. Plant bitte eure Heimfahrt für Sonntagmorgen ein.</p><a class="textlink" href="#fragen">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div></li>
+<li><figure><img loading="lazy" src="saal.avif" alt=""></figure><div><small>06 · Sonntag · 25. Juli</small><h3>Der letzte Tanz</h3><p>Um 3 Uhr endet unsere Feier mit dem letzten Lied. Plant bitte eure Heimfahrt für Sonntagmorgen ein.</p><a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div></li>
 </ol></div>
+ <aside id="unterwegs" aria-labelledby="pocket-title">
+  <a class="pocket-preview" href="hochzeit-unterwegs.jpg" aria-label="Karte in voller Größe öffnen"><img loading="lazy" src="hochzeit-unterwegs.jpg" width="1170" height="2274" alt=""></a>
+  <div>
+   <small>Für unterwegs</small>
+   <h3 id="pocket-title">Unser Tag <em>zum Mitnehmen.</em></h3>
+   <p>Speichert euch beide Adressen und die Hinweise zu Parkplätzen und S-Bahn als Bild aufs Handy.</p>
+   <a class="action" download="Sophie-und-Dominik-24-07-2027.jpg" href="hochzeit-unterwegs.jpg">Karte speichern <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+  </div>
+ </aside>
 </section>
 <section id="kirche" class="place">
  <section class="atlas" id="karte" aria-labelledby="map-title">
@@ -281,8 +290,8 @@ if ('IntersectionObserver' in window) {
  <h2>Gut zu <em>wissen</em></h2></div>
  <div class="faq-items">
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
- <details><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
- <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#remshalden">MILO</a> gibt es 28 Stellplätze.</p></details>
+ <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
+ <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kemnat">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#remshalden">MILO</a> gibt es 28 Stellplätze.</p></details>
  <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
  <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
 </div></section>
@@ -476,6 +485,9 @@ function markSection(){
   else link.removeAttribute('aria-current');
  });
 }
+const homeTrip=document.querySelector('#heimweg');
+document.querySelector('a[href="#heimweg"]').addEventListener('click',()=>{homeTrip.open=true});
+if(location.hash==='#heimweg')homeTrip.open=true;
 const steps=[...document.querySelectorAll('.journey li')],trail=document.querySelector('.thread');
 let lastY=0;
 function line(){
