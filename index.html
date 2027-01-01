@@ -22,8 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13.4">
+<link rel="stylesheet" href="style.css?v=13.5">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -49,8 +48,24 @@ if ('IntersectionObserver' in window) {
    <g mask="url(#inkD)"><path transform="translate(312 855) scale(1 -1)" d="M236 -4Q212 -4 177.0 -1.0Q142 2 113 2Q82 2 57.0 1.0Q32 0 11 0Q8 0 8.0 6.0Q8 12 11 12Q42 12 59.0 17.0Q76 22 84.0 37.0Q92 52 97 81L179 544Q187 587 175.5 600.0Q164 613 118 613Q116 613 116.0 619.0Q116 625 118 625Q139 625 165.5 623.5Q192 622 222 622Q249 622 280.0 624.5Q311 627 335 627Q427 627 490.0 587.5Q553 548 580.0 479.0Q607 410 591 323Q578 248 543.5 187.5Q509 127 459.5 84.5Q410 42 352.5 19.0Q295 -4 236 -4ZM230 10Q300 10 359.5 43.5Q419 77 460.5 142.5Q502 208 519 301Q531 364 524.5 420.0Q518 476 495.5 519.5Q473 563 433.5 588.0Q394 613 338 613Q288 613 266.0 599.5Q244 586 236 542L157 92Q149 50 162.5 30.0Q176 10 230 10Z"/></g>
   </svg></a>
   <nav><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Antwort</a></nav>
+ <button type="button" class="menu-toggle" aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">Menü<span></span></button>
  <span class="progress"></span>
 </header>
+<dialog id="mobile-menu" aria-label="Menü">
+ <div class="menu-sheet">
+  <button type="button" class="menu-dismiss" aria-label="Menü schließen" autofocus><span></span></button>
+  <div class="menu-signature"><a href="#start">Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
+  <nav aria-label="Hochzeit">
+   <a href="#fest">Unser Fest</a>
+   <a href="#wir">Unsere Geschichte</a>
+   <a href="#tag">Ablauf</a>
+   <a href="#kirche">Anfahrt</a>
+   <a href="#dresscode">Dresscode</a>
+   <a href="#fragen">Gut zu wissen</a>
+   <a href="#antwort">Rückmeldung</a>
+  </nav>
+ </div>
+</dialog>
 <main>
 <section id="start" aria-label="Unsere Hochzeit">
  <div class="garden" aria-hidden="true"><div class="light"></div><div class="blossom"></div></div>
@@ -89,6 +104,7 @@ if ('IntersectionObserver' in window) {
 </section>
 <section id="fest">
  <div aria-hidden="true" class="sprig left"></div>
+ <div aria-hidden="true" class="sprig right"></div>
  <small id="days">Samstag · 24. Juli 2027</small>
  <h2>Unser Fest</h2>
  <p>Von unserem Ja in Kemnat bis zum letzten Tanz im Remstal möchten wir diesen Tag mit euch verbringen.</p>
@@ -131,6 +147,7 @@ if ('IntersectionObserver' in window) {
  <div class="zoomTitle" aria-live="polite"></div>
 </dialog>
 <section id="tag">
+ <div class="sprig edge" aria-hidden="true"></div>
  <small>Samstag · 24. Juli 2027</small>
  <h2>Unser Tag</h2>
  <div class="journey">
@@ -266,15 +283,13 @@ if ('IntersectionObserver' in window) {
  </div>
 </section>
 <section id="fragen">
- <div class="faq-title"><small>Für eure Planung</small>
- <h2>Gut zu wissen</h2></div>
- <div class="faq-list">
+ <small>Für eure Planung</small>
+ <h2>Gut zu wissen</h2>
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
  <details><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
  <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#ort">MILO</a> gibt es 28 Stellplätze.</p></details>
  <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
  <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
- </div>
 </section>
 <section id="antwort">
  <div class="sprig reply-flower" aria-hidden="true"></div>
@@ -636,8 +651,62 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="album.js?v=13.4"></script>
-<script src="invite.js?v=13.4"></script>
-<script src="rsvp.js?v=13.4"></script>
-</body>
-</html>
+<script src="album.js?v=13.3"></script>
+<script src="invite.js?v=13.5"></script>
+<script src="rsvp.js?v=13.3"></script>
+
+
+
+<script>
+(()=>{
+ const menu=document.getElementById('mobile-menu');
+ const trigger=document.querySelector('.menu-toggle');
+ if(!menu.showModal)return;
+ const mobile=matchMedia('(max-width:760px)');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const links=[...menu.querySelectorAll('a')];
+ let leaving=false;
+ function dismiss(hash){
+  if(!menu.open||leaving)return;
+  leaving=true;
+  function finish(){
+   menu.close();
+   document.documentElement.classList.remove('menu-open');
+   trigger.setAttribute('aria-expanded','false');
+   leaving=false;
+   if(hash){
+    const target=document.querySelector(hash);
+    target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+    if(location.hash===hash)target.scrollIntoView();
+    else location.hash=hash;
+   }
+  }
+  if(reduced.matches||!mobile.matches||!menu.animate)return finish();
+  menu.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px)'}],
+    {duration:230,easing:'ease-in'}).finished.then(finish,finish);
+ }
+ trigger.onclick=()=>{
+  const active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=Math.max(100,innerHeight*.28)).pop();
+  for(const a of links){
+   if(a===active)a.setAttribute('aria-current','location');
+   else a.removeAttribute('aria-current');
+  }
+  menu.showModal();
+  menu.scrollTop=0;
+  document.documentElement.classList.add('menu-open');
+  trigger.setAttribute('aria-expanded','true');
+ };
+ menu.querySelector('button').onclick=()=>dismiss();
+ menu.oncancel=e=>{e.preventDefault();dismiss()};
+ for(const a of links)a.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  dismiss(a.hash);
+ };
+ mobile.addEventListener('change',()=>{if(!mobile.matches)dismiss()});
+ window.addEventListener('popstate',()=>dismiss());
+ trigger.classList.add('ready');
+})();
+</script>
+</body></html>
