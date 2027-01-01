@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3e2d9">
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <body>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
@@ -137,9 +137,76 @@
 <section id="antwort">
  <small>Unsere Hochzeit · 24. Juli 2027</small>
  <h2>Seid ihr dabei?</h2>
- <p class="note">Vorschau · Eure Auswahl wird weder gespeichert noch gesendet.</p>
- <div class="choice"><button class="action" aria-pressed="false">Ja, sehr gerne</button><button class="action" aria-pressed="false">Leider nein</button></div>
- <div id="reply" aria-live="polite"></div>
+ <p class="note">Gebt uns gerne gemeinsam für alle Bescheid, die auf eurer Einladung stehen.</p>
+ <div class="response">
+  <form id="rsvp" autocomplete="off">
+   <fieldset class="decision">
+    <legend>Eure Antwort</legend>
+    <label><input type="radio" name="decision" value="yes" required><span>Ja, sehr gerne</span></label>
+    <label><input type="radio" name="decision" value="no"><span>Leider nein</span></label>
+   </fieldset>
+   <div id="fields" hidden>
+    <div id="party"></div>
+    <button class="add" type="button" id="add">+ Weitere Person</button>
+    <div class="personal">
+     <label id="songLabel">Musikwunsch <i>optional</i>
+      <input id="song" type="text" maxlength="120" placeholder="Titel und Interpret">
+     </label>
+     <label>Persönliche Nachricht <i>optional</i>
+      <textarea id="greeting" rows="3" maxlength="500" placeholder="Ein paar Worte an Sophie und Dominik …"></textarea>
+     </label>
+    </div>
+    <button class="action primary" type="submit">Antwort prüfen</button>
+   </div>
+  </form>
+  <div id="review" hidden>
+   <h3 tabindex="-1">Eure Nachricht</h3>
+   <div id="draft" dir="auto"></div>
+   <button class="change" type="button">Angaben ändern</button>
+   <div class="instructions" id="recipient">Wählt in WhatsApp den Chat mit Sophie oder Dominik und tippt dort auf „Senden“.</div>
+   <button class="action primary" id="whatsapp">WhatsApp öffnen</button>
+   <div class="alternatives">
+    <button id="copy">Text kopieren</button>
+    <button hidden id="share">Anders teilen</button>
+   </div>
+   <div role="status" id="feedback"></div>
+  </div>
+  <div class="privacy">Die Website speichert eure Antwort nicht. Erst wenn ihr WhatsApp öffnet, wird der Text an WhatsApp übergeben.</div>
+ </div>
+ <template id="person">
+  <fieldset class="guest">
+   <legend>Person <span></span></legend>
+   <button type="button" class="remove">Entfernen</button>
+   <label>Vor- und Nachname
+    <input required type="text" class="fullname" maxlength="80" placeholder="Vor- und Nachname" autocomplete="off">
+   </label>
+   <label class="attending">Ich bin dabei
+    <select class="part">
+     <option>Trauung und Feier</option>
+     <option>Nur Trauung</option>
+     <option>Nur Feier</option>
+     <option>Leider nicht dabei</option>
+    </select>
+   </label>
+   <div class="catering">
+    <label>Essenswunsch <i>optional</i>
+     <select class="meal">
+      <option value="">Keine Angabe</option>
+      <option>Keine besonderen Wünsche</option>
+      <option>Vegetarisch</option>
+      <option>Vegan</option>
+      <option>Anderer Wunsch</option>
+     </select>
+    </label>
+    <label class="other" hidden>Was dürfen wir berücksichtigen?
+     <input type="text" maxlength="100">
+    </label>
+    <label>Allergien &amp; Unverträglichkeiten <i>optional</i>
+     <input class="allergies" type="text" maxlength="160" placeholder="z. B. Nüsse oder Laktose">
+    </label>
+   </div>
+  </fieldset>
+ </template>
 </section>
 </main>
 <footer><a href="#start" aria-label="Zum Anfang" class="logo">S<span>D</span></a><em>Forever starts here</em><small>Sophie &amp; Dominik</small></footer>
@@ -194,14 +261,6 @@ function countdown(){
 }
 countdown();
 setInterval(countdown,60000);
-const choices=[...document.querySelectorAll('.choice button')];
-choices.forEach((choice,index)=>choice.onclick=()=>{
- const selected=choice.getAttribute('aria-pressed')==='false';
- choices.forEach(button=>button.setAttribute('aria-pressed',selected && button===choice));
- document.querySelector('#reply').textContent=selected?(index===0?
- 'Hier folgen die Felder für eure Namen, Begleitung, Essenswünsche und Unverträglichkeiten.':
- 'Hier folgen die Felder für eure Namen und einen persönlichen Gruß.'):'';
-});
 const header=document.querySelector('header');
 const hero=document.querySelector('#start');
 const timeline=document.querySelector('.journey');
@@ -282,5 +341,6 @@ spread.addEventListener('touchend',event=>{
  startTouch=null;
 },{passive:true});
 </script>
+<script src="rsvp.js?v=7"></script>
 </body>
 </html>

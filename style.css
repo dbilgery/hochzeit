@@ -42,7 +42,7 @@ main>section:not(#start) p{max-width:530px;margin:0 auto 32px;font-size:clamp(22
 .action:hover,.action[aria-pressed=true]{background:#602831;color:#fff7ef;text-decoration:none}
 #wir,#antwort{background:#efd5ce}
 figure{margin:0}
-main>section:not(#start) p.note,#reply{font:14px/1.6 Arial,sans-serif;max-width:455px;margin:0 auto;color:#724947}
+main>section:not(#start) p.note{font:14px/1.6 Arial,sans-serif;max-width:455px;margin:0 auto;color:#724947}
 main>#ort:not(#start){padding:0;display:grid;grid-template-columns:55% 45%;align-items:center;background:#faf4ec}
 #ort figure{position:relative}
 #ort img{width:100%;height:auto;display:block}
@@ -56,7 +56,6 @@ summary:after{content:'+'}
 details[open] summary:after{content:'−'}
 main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 28px;color:#724947}
 details a{text-decoration:underline}
-.choice{display:flex;justify-content:center;gap:14px;margin:32px auto 18px;flex-wrap:wrap}
 footer{display:grid;justify-items:center;gap:22px;padding:90px 20px;color:#fff7ef;background:linear-gradient(#341b20a8,#321a1cb8),url(remstal.webp) center 72%/cover}
 footer em{font-size:clamp(38px,6vw,80px)}
 @media(max-width:700px){
@@ -67,7 +66,6 @@ footer em{font-size:clamp(38px,6vw,80px)}
  main>#ort:not(#start){display:block}
  #ort>div{padding:60px 0}
  #ort img{aspect-ratio:1.17;object-fit:cover}
- .choice{flex-direction:column;max-width:285px}
 }
 @media(max-height:710px){.hint{bottom:1%}.stage{min-width:0;width:min(82vw,max(280px,46svh))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.stage{transform:none!important}}
@@ -272,4 +270,48 @@ main>#wir:not(#start) p.note{font-size:13px;margin:0}
  .palette{margin-top:26px;gap:24px 5%}
  .fabric{margin-top:35px}
  #dresscode p em{font-size:clamp(23px,6.7vw,30px)}
+}
+
+/* Persönliche Rückmeldung */
+#antwort{background:linear-gradient(155deg,#f1d8d1,#e8c1b6)}
+.response{max-width:570px;margin:34px auto 0;padding:clamp(20px,4vw,48px);background:#fffaf2;box-shadow:0 12px 35px #68251712;text-align:left;font:15px/1.5 Arial,sans-serif}
+.response [hidden]{display:none}
+.response fieldset{margin:0;padding:0;border:0;min-width:0}
+.response legend{padding:0;font:italic 31px/1.1 Wedding,serif}
+.response .decision{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.decision legend{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+.decision label{position:relative;cursor:pointer}
+.decision input{position:absolute;opacity:0;width:1px;height:1px}
+.decision span{display:grid;place-items:center;min-height:54px;border:1px solid #ba9489;padding:9px 5px;transition:background .25s,color .25s;font:italic clamp(18px,4vw,24px) Wedding,serif}
+.decision input:checked+span,.response .primary{background:#622f32;color:#fffaf2;border-color:#622f32}
+.decision input:focus-visible+span,.response :focus-visible{outline:2px solid #ab5a50;outline-offset:3px}
+#party{padding-top:32px}
+.response .guest{position:relative;margin:0 0 15px}
+.guest+.guest{margin-top:30px}
+.response .remove{position:absolute;right:0;top:-35px;font-size:13px;text-decoration:underline;padding:10px 0}
+.guest label,.personal label{display:block;font-size:14px;margin-top:18px}
+.response i{font:12px Arial;color:#85625a;padding-left:4px}
+.response :is(input[type=text],select,textarea){display:block;width:100%;margin-top:6px;border:1px solid #cfb8ab;border-radius:2px;background:#fffdf9;color:#47262a;font:16px/1.4 Arial,sans-serif;padding:13px 10px;box-sizing:border-box}
+.response textarea{resize:vertical}
+.response .add{padding:12px 0;font-weight:600;color:#773b3e}
+.personal{border-top:1px solid #d6bdb0;padding-top:6px;margin:14px 0 24px}
+.response .primary{width:100%;letter-spacing:.14em;min-height:54px}
+.response .primary:hover{background:#48272a}
+.response .privacy,.instructions,#feedback{font:13px/1.6 Arial,sans-serif;text-align:center;color:#755149;text-wrap:pretty}
+.response .privacy{margin-top:22px}
+#review{text-align:center}
+#review h3{margin:0 0 22px;font:italic 38px/1 Wedding,serif;outline:none}
+#draft{background:#f6e8df;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;text-align:left;user-select:text;-webkit-user-select:text}
+.change,.alternatives button{padding:14px 6px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.instructions{font-size:15px;margin:8px 0 16px}
+.alternatives{display:flex;justify-content:center;gap:16px}
+#feedback:empty{display:none}
+#review:not([hidden]),.guest{animation:appear .38s both}
+.response :is(input,textarea,select,button,h3){scroll-margin-top:24px}
+@media(max-width:450px){
+ main>#antwort:not(#start){padding-inline:4%}
+ .response{padding:22px 16px}
+ .response .decision{gap:7px}
+ .response .remove{font-size:12px}
+ #draft{padding:14px}
 }
