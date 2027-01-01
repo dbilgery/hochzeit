@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=2">
+<link rel="stylesheet" href="milo5.css?v=3">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -69,12 +69,22 @@ if ('IntersectionObserver' in window) {
 </dialog>
 <main>
 <section id="start" aria-label="Unsere Hochzeit">
+ <div class="shot">
  <div class="room" aria-hidden="true"><img src="tafel.avif" fetchpriority="high" alt=""></div>
+ <div class="toast" aria-hidden="true"><span>Wir haben euch</span><em>einen Platz freigehalten.</em></div>
+ <div class="stationery">
  <span class="byline">MILO · Remshalden</span>
  <div class="stage">
   <div class="card">
    <button class="face front" aria-label="Einladung von Sophie und Dominik öffnen" aria-expanded="false" aria-controls="brief">
     <svg class="frame" viewBox="0 0 400 550" aria-hidden="true">
+     <defs>
+      <linearGradient id="foil" x1="0" x2="1" y1=".15" y2=".48">
+       <stop stop-color="#885724"/><stop offset=".18" stop-color="#ddaf68"/>
+       <stop offset=".36" stop-color="#98612f"/><stop offset=".52" stop-color="#ffe2a1"/>
+       <stop offset=".61" stop-color="#ae783a"/><stop offset=".86" stop-color="#d8a663"/><stop offset="1" stop-color="#865226"/>
+      </linearGradient>
+     </defs>
      <path pathLength="1" d="M200 15H54A39 39 0 0 1 15 54V496A39 39 0 0 1 54 535H346A39 39 0 0 1 385 496V54A39 39 0 0 1 346 15Z"/>
      <path opacity=".6" d="M200 21H59A44 44 0 0 1 21 59V491A44 44 0 0 1 59 529H341A44 44 0 0 1 379 491V59A44 44 0 0 1 341 21Z"/>
     </svg>
@@ -87,8 +97,20 @@ if ('IntersectionObserver' in window) {
    </button>
    <div class="face back" id="brief" inert>
     <div class="sleeve" aria-hidden="true"></div>
-    <div class="lid" aria-hidden="true"><div class="hinge"><div class="outside"></div><div class="lining"></div></div></div>
-    <div class="pouch" aria-hidden="true"><div></div></div>
+    <div class="lid" aria-hidden="true"><div class="hinge"><div class="outside"><span aria-hidden="true">S<i>D</i></span></div><div class="lining"></div></div></div>
+    <div class="pouch" aria-hidden="true">
+     <svg viewBox="0 0 400 550">
+      <defs>
+       <linearGradient id="leftFold" x2="1" y2="1"><stop stop-color="#f6ddc9"/><stop offset="1" stop-color="#c5927a"/></linearGradient>
+       <linearGradient id="rightFold" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#eed1b8"/><stop offset="1" stop-color="#b7826d"/></linearGradient>
+       <linearGradient id="baseFold" x1=".6" y1="0" x2=".4" y2="1"><stop stop-color="#fae5d3"/><stop offset="1" stop-color="#d5aa8f"/></linearGradient>
+      </defs>
+      <path d="M0 0L201 198V550H0Z" fill="url(#leftFold)"/>
+      <path d="M400 0L199 198V550H400Z" fill="url(#rightFold)"/>
+      <path d="M0 550L193 244Q200 233 207 244L400 550" stroke="#573821" stroke-opacity=".14" stroke-width="5"/>
+      <path d="M0 550L193 244Q200 233 207 244L400 550" fill="url(#baseFold)" stroke="#ffedd8"/>
+     </svg>
+    </div>
     <div class="letter">
     <svg class="leaf" viewBox="0 0 100 32" aria-hidden="true"><path d="M50 30Q28 26 9 10M32 24Q22 12 27 6Q34 10 32 24M23 18Q10 19 5 13Q12 11 23 18M50 30Q72 26 91 10M68 24Q78 12 73 6Q66 10 68 24M77 18Q90 19 95 13Q88 11 77 18M50 27Q35 13 50 2Q65 13 50 27ZM50 27V7"/></svg>
     <button class="close" aria-label="Einladung schließen">×</button>
@@ -104,6 +126,8 @@ if ('IntersectionObserver' in window) {
  </div>
  <div class="shade" aria-hidden="true"></div>
  <button class="hint" aria-controls="brief" aria-expanded="false">Einladung öffnen</button>
+ </div>
+ </div>
 </section>
 <section id="fest">
  <div class="vow">
@@ -362,6 +386,8 @@ const closeButton=back.querySelector('button'), hint=document.querySelector('.hi
 front.dataset.label=front.getAttribute("aria-label");
 function flip(){
  const open=card.classList.toggle('open');
+ hero.classList.toggle('reading',open);
+ resetAngle();
  front.inert=open;
  back.inert=!open;
  front.setAttribute('aria-expanded',open);
@@ -374,20 +400,22 @@ function flip(){
 for(const button of [front,closeButton,hint]) button.onclick=flip;
 document.onkeydown=e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]') && front.inert) flip()};
 stage.onpointermove=e=>{
- if(e.pointerType!=='mouse')return;
+ if(e.pointerType!=='mouse'||card.classList.contains('open'))return;
  const r=stage.getBoundingClientRect();
  setAngle(((e.clientX-r.left)/r.width-.5)*10,(.5-(e.clientY-r.top)/r.height)*10);
 };
 function setAngle(x,y){
  if(motion.matches)return;
  stage.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';
- hero.style.setProperty('--across',x*1.6+'px');
- hero.style.setProperty('--rise',-y*1.2+'px');
+ stage.style.setProperty('--shine',50+x*9+'%');
+ stage.style.setProperty('--fall',50-y*9+'%');
+ stage.style.setProperty('--shadeX',-x*2+'px');
+ foil.setAttribute('gradientTransform','translate('+x*.045+' '+(-y*.045)+')');
 }
 function resetAngle(){
  stage.style.transform='';
- hero.style.removeProperty('--across');
- hero.style.removeProperty('--rise');
+ for(const name of ['--shine','--fall','--shadeX'])stage.style.removeProperty(name);
+ foil.removeAttribute('gradientTransform');
 }
 stage.onpointerleave=e=>{if(e.pointerType==='mouse')resetAngle()};
 function countdown(){
@@ -399,6 +427,41 @@ countdown();
 setInterval(countdown,60000);
 const header=document.querySelector('header');
 const hero=document.querySelector('#start');
+const shot=hero.querySelector('.shot'),foil=hero.querySelector('#foil');
+const paper=hero.querySelector('.stationery');
+const glide=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:540px)');
+const touchLight=matchMedia("(hover:none)");
+let lastProgress=-1;
+const clamp=v=>Math.min(1,Math.max(0,v));
+function compose(){
+ const distance=hero.offsetHeight-shot.offsetHeight;
+ const y=-hero.getBoundingClientRect().top;
+ const progress=distance>0?clamp(y/(distance+shot.offsetHeight)):0;
+ if(progress===lastProgress)return;
+ lastProgress=progress;
+ const t=distance>0?clamp(y/distance):0;
+ if(touchLight.matches){
+  foil.setAttribute('gradientTransform','translate('+(.35*t)+' 0)');
+  stage.style.setProperty('--shine',(28+100*t)+'%');
+ }
+ const exit=clamp(t/.63);
+ const lift=exit*exit;
+ const visible=clamp((t-.46)/.31);
+ const out=clamp((y-distance)/shot.offsetHeight);
+ shot.style.setProperty('--lift',lift);
+ shot.style.setProperty('--photoScale',1.04+t*.135+out*.056);
+ shot.style.setProperty('--welcome',visible*(1-clamp(out*2.2)));
+ shot.style.setProperty('--veil',clamp(out*1.65));
+ if(paper.inert!==(t>.58))paper.inert=t>.58;
+ hero.classList.toggle('past',t>.22);
+}
+function configureIntro(){
+ lastProgress=-1;
+ hero.classList.toggle('cinema',glide.matches);
+ compose();
+}
+glide.addEventListener('change',configureIntro);
+configureIntro();
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const menuLinks=[...document.querySelectorAll('header nav a')];
 const regions=[...document.querySelectorAll('#wir,#tag,#kirche,#dresscode,#fragen,#antwort')];
@@ -443,7 +506,7 @@ function followDay(){
  const box=trail.getBoundingClientRect();
  const progress=Math.min(1,Math.max(0,(innerHeight*.68-box.top)/box.height));
  trail.style.setProperty('--draw',motion.matches?0:1-progress);
- hero.style.setProperty('--exit',motion.matches?0:Math.min(1,scrollY/hero.offsetHeight));
+ compose();
 }
 let pending=false;
 function draw(){
@@ -479,8 +542,9 @@ if('IntersectionObserver' in window && !motion.matches){
 <script src="album.js?v=13.3"></script>
 <script src="invite.js?v=13.7"></script>
 <script>
+if(window.invitation?.single)hero.querySelector('.toast span').textContent='Wir haben dir';
 const tracks=[];
-const duration=2360;
+const duration=2110;
 const ease='cubic-bezier(.38,0,.2,1)';
 function track(selector,frames){
  if(frames.at(-1).offset<1)frames.push({...frames.at(-1),offset:1});
@@ -494,39 +558,49 @@ function pose(offset,transform,opacity=1){
 }
 function prepareInvitation(){
  const turn=card.animate([
-  {offset:0,transform:'rotateY(0deg)'},{offset:.10,transform:'rotateY(0deg)',easing:ease},
-  {offset:.40,transform:'rotateY(180deg)'},{offset:1,transform:'rotateY(180deg)'}
+  pose(0,'none'),{offset:.09,transform:'translateZ(14px) rotateY(0deg) rotateZ(-.8deg)',easing:'cubic-bezier(.45,0,.76,.35)'},
+  {offset:.22,transform:'translateZ(58px) rotateY(90deg) rotateZ(-2deg)',easing:'cubic-bezier(.18,.68,.44,1)'},
+  pose(.40,'translateZ(0px) rotateY(180deg) rotateZ(0deg)'),pose(1,'rotateY(180deg)')
  ],{duration,fill:'both'});
  turn.pause();turn.currentTime=0;tracks.push(turn);
- track('.wax',[pose(0,'translateY(0) rotate(0) scale(1)'),pose(.085,'translateY(-8%) rotate(-9deg) scale(1.11)'),pose(.19,'translateY(55%) rotate(16deg) scale(1.14)',0)]);
- const drop=[pose(0,'translateY(0)'),pose(.37,'translateY(0)'),pose(.56,'translateY(26%)'),pose(.73,'translateY(48%)'),pose(.95,'translateY(145%)',0)];
+ // Explicit face switching avoids mirrored composited layers on reversal.
+ function faces(a,b,offset){
+   for(const [selector,start] of [[a,1],[b,0]]){
+    track(selector,[{offset:0,opacity:start},{offset:offset-.001,opacity:start},{offset,opacity:1-start}]);
+   }
+ }
+ faces('.front','.back',.2205);
+ faces('.outside','.lining',.4705);
+ card.classList.add('animated');
+ track('.wax',[pose(0,'none'),pose(.084,'translateY(-8%) rotate(-7deg) scale(1.09)'),pose(.19,'translateY(40%) rotate(9deg) scale(1.12)',0)]);
+ const drop=[pose(0,'none'),pose(.38,'none'),pose(.57,'translateY(23%)'),pose(.75,'translateY(55%)'),pose(.94,'translateY(139%)',0)];
  for(const piece of ['.sleeve','.pouch','.lid'])track(piece,drop);
- track('.hinge',[
-  pose(0,'rotateX(0deg)'),pose(.37,'rotateX(0deg)'),
-  pose(.62,'rotateX(177deg)')
- ]);
- track('.lid',[{offset:0,zIndex:4},{offset:.46,zIndex:4},{offset:.465,zIndex:1}]);
+ track('.hinge',[pose(0,'rotateX(0deg)'),{offset:.34,transform:'rotateX(0deg)',easing:'cubic-bezier(.4,0,.6,1)'},pose(.60,'rotateX(180deg)')]);
+ track('.lid',[{offset:0,zIndex:4},{offset:.469,zIndex:4},{offset:.471,zIndex:1}]);
  track('.letter',[
-  pose(0,'translateY(0) scale(.93)'),pose(.37,'translateY(0) scale(.93)'),
-  pose(.51,'translateY(18%) scale(.93)'),pose(.74,'translateY(-5%) scale(.94)'),
-  pose(1,'translateY(0) scale(1)')
+  pose(0,'scale(.93)'),pose(.38,'scale(.93)'),
+  pose(.54,'translateY(16%) scale(.93)'),pose(.78,'translateY(-3%) scale(.97)'),
+  pose(1,'none')
  ]);
- track(".shade",[pose(0,"none",0),pose(.38,"none",0),pose(.53,"none",1),pose(.77,"none",1),pose(.94,"none",0)]);
- track('.close',[pose(0,'none',0),pose(.86,'none',0),pose(1,'none')]);
+ track('.shade',[pose(0,'none',0),pose(.38,'none',0),pose(.55,'none',.75),pose(.93,'none',0)]);
+ track('.close',[pose(0,'none',0),pose(.83,'none',0),pose(1,'none')]);
 }
 function turnInvitation(open){
  if(!card.animate)return;
- if(!tracks.length && !motion.matches)prepareInvitation();
+ if(!tracks.length)prepareInvitation();
  for(const animation of tracks){
   if(motion.matches){
    animation.pause();animation.currentTime=open?duration:0;
   }else{
+   const atEnd=open?animation.currentTime>=duration:animation.currentTime<=0;
+   if(atEnd){animation.pause();animation.currentTime=open?duration:0;continue}
    animation.playbackRate=open?1:-1.55;
    animation.play();
   }
  }
 }
 motion.addEventListener('change',()=>{
+ resetAngle();
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
