@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Persönliche Einladung · Sophie &amp; Dominik</title>
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=13.7">
+<body class="maker">
+<main>
+ <div class="response">
+  <div class="emboss" aria-hidden="true"><span class="logo">S<span>D</span></span></div>
+  <small>24. Juli 2027 · Version V</small>
+  <h1>Persönlich einladen</h1>
+  <form autocomplete="off" class="personal">
+   <label>Gäste · ein Name pro Zeile
+    <textarea id="names" rows="4" maxlength="850" required placeholder="Anna Müller&#10;Maximilian Müller"></textarea>
+   </label>
+   <label>Anrede auf der Karte <i>optional</i>
+    <input id="salutation" type="text" maxlength="36" placeholder="z. B. Anna &amp; Max">
+   </label>
+   <label>Zusätzliche Plätze
+    <select id="extra"><option value="0">Keine</option><option value="1">Eine Begleitung</option><option value="2">Zwei Begleitungen</option><option value="3">Drei Begleitungen</option></select>
+   </label>
+   <div class="sample"><small>Auf der Karte</small><output id="greet">Für euch</output></div>
+   <div class="instructions" id="destination"></div>
+   <button class="action primary" type="submit">Einladungslink erstellen</button>
+  </form>
+  <div id="result" hidden>
+   <a id="preview" class="textlink" target="_blank" rel="noopener noreferrer">Einladung ansehen</a>
+   <textarea id="url" aria-label="Persönlicher Link" rows="3" readonly></textarea>
+   <button id="copyLink" class="action primary">Link kopieren</button>
+   <div class="alternatives"><button id="shareLink" hidden>Teilen</button><button id="reset">Neue Einladung</button></div>
+   <div id="status" role="status"></div>
+  </div>
+  <div class="privacy">Die Namen bleiben im jeweiligen Link. Alle, die ihn erhalten, können die Namen und eine enthaltene WhatsApp-Nummer lesen. Bitte nur an die eingeladenen Personen weitergeben.</div>
+ </div>
+</main>
+<script src="invite.js?v=13.7"></script>
+<script>
+document.querySelector('.maker form').addEventListener('submit',()=>{
+ const field=document.querySelector('#url');
+ if(document.querySelector('#result').hidden)return;
+ const target=new URL('index5.html',location.href);
+ target.hash=new URL(field.value).hash;
+ field.value=document.querySelector('#preview').href=target.href;
+});
+</script>
+</body>
+</html>
