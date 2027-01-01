@@ -659,7 +659,7 @@ main>#dresscode:not(#start) p{text-wrap:balance}
  header .logo{font-size:29px;min-width:32px}
 }
 @media(max-width:760px){
- #kirche figure img{width:auto;max-width:100%;margin-inline:auto}
+ #kirche figure img{width:min(100%,clamp(188.8px,28svh,281.6px));aspect-ratio:4/5;margin-inline:auto}
 }
 
 /* Lichtwechsel und Tiefenstaffelung */
@@ -815,4 +815,55 @@ html.menu-open{overflow:hidden;overscroll-behavior:none}
   .place>figure.reveal.visible img{animation:openPainting 1.15s cubic-bezier(.17,.8,.2,1) both}
   .place>figure.reveal:not(.visible) img{opacity:0}
  }
+}
+
+/* V13.7 – Ein Abend im MILO */
+main>#milo:not(#start){
+ padding:0;isolation:isolate;overflow:clip;height:calc(100vh - 68px);height:calc(100svh - 68px);
+ min-height:310px;scroll-margin-top:-8px;color:#fff8ed;touch-action:pan-y pinch-zoom;
+ display:grid;place-items:end center
+}
+.hall-frame,.hall-night,.hall-frame:after{position:absolute;inset:0;background:#1a110f}
+.hall-frame{z-index:-1;overflow:clip}
+.hall-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 48%;pointer-events:none}
+.hall-night{opacity:0;transition:opacity .85s ease}
+.evening .hall-night{opacity:1}
+.hall-frame:after{content:'';background:linear-gradient(180deg,#29161416 0%,#28110c08 34%,#27130f9e 65%,#140907e8 100%)}
+.hall-title{position:absolute;bottom:15%;text-shadow:0 2px 18px #24100a99}
+.hall-title em{display:block;font:italic clamp(25px,4.2svh,48px)/1.2 Wedding,serif}
+.hall-title h2{font:400 min(27vw,16svh,178px)/.95 Wedding,serif;letter-spacing:.075em;padding-left:.075em;margin:.07em auto .15em}
+.hall-title small{display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.31em}
+.hall-title small:before,.hall-title small:after{content:'';height:1px;width:clamp(28px,5vw,70px);background:#fff5e59c}
+.hall-switch:not([hidden]){display:flex;gap:15px;align-items:center;margin-bottom:clamp(8px,2.4svh,34px);font:11px Arial,sans-serif;letter-spacing:.18em}
+.hall-switch button{display:grid;place-items:center;min-width:52px;min-height:46px}
+.hall-switch svg{stroke:currentColor;fill:none;width:29px;stroke-width:1.2;transition:translate .35s}
+@media(hover:hover){
+ .hall-switch button:first-child:hover svg{translate:-5px 0}
+ .hall-switch button:last-child:hover svg{translate:5px 0}
+}
+@media(max-aspect-ratio:1/1){
+ .hall-night{background:#0b0605}
+ .hall-night img{position:absolute;width:128%;height:auto;left:47%;top:38%;translate:-50% -50%;mask-image:linear-gradient(transparent,#000 22% 76%,transparent)}
+}
+@media(max-height:560px){
+ .hall-title{bottom:20%}
+ .hall-title em{font-size:21px}
+ .hall-title small{font-size:9px}
+ .hall-switch:not([hidden]){margin-bottom:2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes hallOpen{from{clip-path:inset(5% 13% round 44% 44% 0 0)}to{clip-path:inset(0 round 0)}}
+ @keyframes hallZoom{from{transform:scale(1.13)}to{transform:scale(1)}}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% entry 75%){
+  .hall-frame{animation:hallOpen ease-out both;animation-timeline:view();animation-range:entry 0% entry 72%}
+  .hall-frame>img{animation:hallZoom linear both;animation-timeline:view();animation-range:entry 0% exit 90%}
+ }
+}
+.hall-title,.hall-last{transition:opacity .42s,translate .65s ease}
+.hall-last{position:absolute;bottom:15%;opacity:0;translate:0 10px;font:italic clamp(25px,4.7svh,48px)/1.2 Wedding,serif;text-shadow:0 2px 12px #160505}
+.evening .hall-title{opacity:0;translate:0 -8px}
+.evening .hall-last{opacity:1;translate:none;transition-delay:.22s}
+@media(max-height:560px) and (orientation:landscape){
+ .hall-last{bottom:14px;left:6%;font-size:21px}
+ .hall-switch:not([hidden]){justify-self:end;margin-right:5%}
 }

@@ -22,7 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=13.6">
+<link rel="stylesheet" href="style.css?v=13.7">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -254,6 +254,23 @@ if ('IntersectionObserver' in window) {
   <p class="travel">In der Pfarrstraße gibt es nur vier Parkplätze. Bitte plant etwas Zeit für die Parkplatzsuche ein. Über den Pfarrhof ist die Kirche barrierefrei zugänglich.</p>
  </div>
 </section>
+<section id="milo" aria-label="Unsere Feier im MILO" aria-roledescription="Fotogalerie">
+ <div class="hall-frame">
+  <img loading="lazy" decoding="async" src="milo.webp" width="1440" height="1440" alt="Festlich gedeckte Holztafeln unter warmen Pendelleuchten im MILO">
+  <div class="hall-night" aria-hidden="true"><img loading="lazy" decoding="async" src="milo-love.webp" width="1440" height="961" alt="Leuchtende LOVE-Buchstaben neben der Hochzeitstafel"></div>
+ </div>
+ <div class="hall-title">
+  <em>Hier feiern wir.</em>
+  <h2>MILO</h2>
+  <small>Remshalden</small>
+ </div>
+ <em class="hall-last">Bis zum letzten Tanz.</em>
+ <div class="hall-switch" hidden>
+  <button type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M31 10H2m9-9-9 9 9 9"/></svg></button>
+  <span aria-live="polite" aria-atomic="true">01 / 02</span>
+  <button type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h29m-9-9 9 9-9 9"/></svg></button>
+ </div>
+</section>
 <section id="ort" class="place">
  <figure><img loading="lazy" decoding="async" width="1080" height="1080" src="tafel.webp" alt="Aquarell der langen Tafeln im MILO unter warmen Pendelleuchten">
  <figcaption><a href="milo.webp" target="_blank" rel="noreferrer">Saalfoto ansehen&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> · <a target="_blank" href="https://www.milo-location.de/galerie/" rel="noreferrer">Galerie des MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></figcaption></figure>
@@ -287,7 +304,7 @@ if ('IntersectionObserver' in window) {
  <h2>Gut zu wissen</h2>
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
  <details><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
- <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#ort">MILO</a> gibt es 28 Stellplätze.</p></details>
+ <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#remshalden">MILO</a> gibt es 28 Stellplätze.</p></details>
  <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
  <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
 </section>
@@ -652,7 +669,7 @@ motion.addEventListener('change',()=>{
 });
 </script>
 <script src="album.js?v=13.3"></script>
-<script src="invite.js?v=13.6"></script>
+<script src="invite.js?v=13.7"></script>
 <script src="rsvp.js?v=13.3"></script>
 
 
@@ -707,6 +724,40 @@ motion.addEventListener('change',()=>{
  mobile.addEventListener('change',()=>{if(!mobile.matches)dismiss()});
  window.addEventListener('popstate',()=>dismiss());
  trigger.classList.add('ready');
+})();
+</script>
+<script>
+(()=>{
+ const hall=document.getElementById('milo');
+ const controls=hall.querySelector('.hall-switch');
+ const [day,night]=hall.querySelectorAll('img');
+ const count=controls.querySelector('span');
+ let start;
+ function change(){
+  const evening=hall.classList.toggle('evening');
+  day.setAttribute('aria-hidden',String(evening));
+  night.parentElement.setAttribute('aria-hidden',String(!evening));
+  count.textContent=evening?'02 / 02':'01 / 02';
+  count.setAttribute('aria-label',(evening?'Foto 2 von 2. ':'Foto 1 von 2.')+(evening?night:day).alt);
+ }
+ controls.querySelectorAll('button').forEach(button=>button.onclick=change);
+ controls.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();change()}
+ };
+ hall.onpointerdown=e=>{
+  start=e.isPrimary&&!e.target.closest('button')?e:null;
+ };
+ hall.onpointercancel=()=>{start=null};
+ hall.onpointerup=e=>{
+  if(start&&start.pointerId===e.pointerId){
+   const dx=Math.abs(e.clientX-start.clientX);
+   if(dx>48&&dx>1.6*Math.abs(e.clientY-start.clientY)&&!controls.hidden)change();
+  }
+  start=null;
+ };
+ const ready=()=>{controls.hidden=false};
+ if(night.naturalWidth)ready();
+ else night.addEventListener('load',ready,{once:true});
 })();
 </script>
 </body></html>

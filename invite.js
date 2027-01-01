@@ -66,7 +66,7 @@
  form.onsubmit=e=>{
    e.preventDefault();update();
    if(!form.reportValidity())return;
-   const url=new URL('./?v=13.6',location.href);
+   const url=new URL('./?v=13.7',location.href);
    const frag=new URLSearchParams();
    if(direct)frag.set('einladung',phone);
    for(const name of read())frag.append('gast',name);
