@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3e2d9">
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <body>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
@@ -14,9 +14,10 @@
 </header>
 <main>
 <section id="start" aria-label="Unsere Hochzeit">
+ <div class="garden" aria-hidden="true"><div class="light"></div><div class="blossom"></div></div>
  <div class="stage">
   <div class="card">
-   <button class="face front" aria-label="Einladung von Sophie und Dominik öffnen" aria-expanded="false">
+   <button class="face front" aria-label="Einladung von Sophie und Dominik öffnen" aria-expanded="false" aria-controls="brief">
     <svg class="frame" viewBox="0 0 400 550" aria-hidden="true">
      <path pathLength="1" d="M190 22H32L22 32V518L32 528H368L378 518V32L368 22H210M190 27H36L27 36V514L36 523H364L373 514V36L364 27H210"/>
      <path fill="currentColor" d="M200 14Q201 23 209 24Q201 25 200 34Q199 25 191 24Q199 23 200 14"/>
@@ -25,10 +26,14 @@
     <em>Sophie</em><i>&amp;</i><em>Dominik</em>
     <strong>24. Juli 2027</strong>
     <small>Kemnat · Remshalden</small>
-    <img class="wax" src="siegel.webp" alt="">
+    <span class="wax" aria-hidden="true"><img src="siegel.webp" alt=""></span>
    </button>
-   <div class="face back" inert>
-    <div class="envelope" aria-hidden="true"><div class="fold"></div><div class="flap"></div></div>
+   <div class="face back" id="brief" inert>
+    <div class="sleeve" aria-hidden="true"></div>
+    <div class="lid" aria-hidden="true"><div class="hinge"><div class="outside"></div><div class="lining"></div></div></div>
+    <div class="pouch" aria-hidden="true"><div></div></div>
+    <div class="letter">
+    <svg class="leaf" viewBox="0 0 100 32" aria-hidden="true"><path d="M50 30Q28 26 9 10M32 24Q22 12 27 6Q34 10 32 24M23 18Q10 19 5 13Q12 11 23 18M50 30Q72 26 91 10M68 24Q78 12 73 6Q66 10 68 24M77 18Q90 19 95 13Q88 11 77 18M50 27Q35 13 50 2Q65 13 50 27ZM50 27V7"/></svg>
     <button class="close" aria-label="Einladung schließen">×</button>
     <small>Für euch</small>
     <h1>Ihr Lieben,</h1>
@@ -36,11 +41,13 @@
     <p>Seid am 24. Juli 2027 in Kemnat dabei und feiert danach mit uns im MILO!</p>
     <em>Sophie &amp; Dominik</em>
     <a href="#fest">Zum Fest&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a>
+    </div>
    </div>
   </div>
  </div>
+ <div class="shade" aria-hidden="true"></div>
  <button class="tilt" hidden aria-pressed="false">Neigung aktivieren</button>
- <button class="hint">Einladung öffnen</button>
+ <button class="hint" aria-controls="brief" aria-expanded="false">Einladung öffnen</button>
 </section>
 <section id="fest">
  <div aria-hidden="true" class="sprig left"></div>
@@ -231,7 +238,9 @@ function flip(){
  front.inert=open;
  back.inert=!open;
  front.setAttribute('aria-expanded',open);
+ hint.setAttribute('aria-expanded',open);
  hint.textContent=open?'Einladung schließen':'Einladung öffnen';
+ turnInvitation(open);
  (open?closeButton:front).focus({preventScroll:true});
 }
 for(const button of [front,closeButton,hint]) button.onclick=flip;
@@ -239,9 +248,20 @@ document.onkeydown=e=>{if(e.key==='Escape' && front.inert) flip()};
 stage.onpointermove=e=>{
  if(e.pointerType!=='mouse')return;
  const r=stage.getBoundingClientRect();
- stage.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*11+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*11+'deg)';
+ setAngle(((e.clientX-r.left)/r.width-.5)*10,(.5-(e.clientY-r.top)/r.height)*10);
 };
-stage.onpointerleave=()=>stage.style.transform='';
+function setAngle(x,y){
+ if(motion.matches)return;
+ stage.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';
+ hero.style.setProperty('--across',x*1.6+'px');
+ hero.style.setProperty('--rise',-y*1.2+'px');
+}
+function resetAngle(){
+ stage.style.transform='';
+ hero.style.removeProperty('--across');
+ hero.style.removeProperty('--rise');
+}
+stage.onpointerleave=e=>{if(e.pointerType==='mouse')resetAngle()};
 // Device tilt is opt-in. The invitation works without motion access.
 const tilt=document.querySelector('.tilt');
 let baseline;
@@ -249,11 +269,11 @@ function follow(e){
  if(e.beta==null || e.gamma==null || motion.matches || window.scrollY>innerHeight)return;
  baseline??={x:e.gamma,y:e.beta};
  const limit=n=>Math.max(-5,Math.min(5,n*.28));
- stage.style.transform='rotateY('+limit(e.gamma-baseline.x)+'deg) rotateX('+limit(baseline.y-e.beta)+'deg)';
+ setAngle(limit(e.gamma-baseline.x),limit(baseline.y-e.beta));
 }
 function stopTilt(){
  removeEventListener('deviceorientation',follow);
- baseline=null;stage.style.transform='';
+ baseline=null;resetAngle();
  tilt.setAttribute('aria-pressed','false');tilt.textContent='Neigung aktivieren';
 }
 tilt.onclick=async()=>{
@@ -366,6 +386,58 @@ spread.addEventListener('touchend',event=>{
  if(Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(end.clientY-startTouch.clientY))turnPage(dx<0?1:-1);
  startTouch=null;
 },{passive:true});
+
+// Timelines share one clock. Changing direction preserves the current pose.
+const tracks=[];
+const duration=2360;
+const ease='cubic-bezier(.38,0,.2,1)';
+function track(selector,frames){
+ if(frames.at(-1).offset<1)frames.push({...frames.at(-1),offset:1});
+ const animation=hero.querySelector(selector).animate(frames,{duration,fill:'both'});
+ animation.pause();
+ animation.currentTime=0;
+ tracks.push(animation);
+}
+function pose(offset,transform,opacity=1){
+ return {offset,transform,opacity,easing:ease};
+}
+function prepareInvitation(){
+ const turn=card.animate([
+  {offset:0,transform:'rotateY(0deg)'},{offset:.10,transform:'rotateY(0deg)',easing:ease},
+  {offset:.40,transform:'rotateY(180deg)'},{offset:1,transform:'rotateY(180deg)'}
+ ],{duration,fill:'both'});
+ turn.pause();turn.currentTime=0;tracks.push(turn);
+ track('.wax',[pose(0,'translateY(0) rotate(0) scale(1)'),pose(.085,'translateY(-8%) rotate(-9deg) scale(1.11)'),pose(.19,'translateY(55%) rotate(16deg) scale(1.14)',0)]);
+ const drop=[pose(0,'translateY(0)'),pose(.37,'translateY(0)'),pose(.56,'translateY(26%)'),pose(.73,'translateY(48%)'),pose(.95,'translateY(145%)',0)];
+ for(const piece of ['.sleeve','.pouch','.lid'])track(piece,drop);
+ track('.hinge',[
+  pose(0,'rotateX(0deg)'),pose(.37,'rotateX(0deg)'),
+  pose(.62,'rotateX(177deg)')
+ ]);
+ track('.lid',[{offset:0,zIndex:4},{offset:.46,zIndex:4},{offset:.465,zIndex:1}]);
+ track('.letter',[
+  pose(0,'translateY(0) scale(.93)'),pose(.37,'translateY(0) scale(.93)'),
+  pose(.51,'translateY(18%) scale(.93)'),pose(.74,'translateY(-5%) scale(.94)'),
+  pose(1,'translateY(0) scale(1)')
+ ]);
+ track(".shade",[pose(0,"none",0),pose(.38,"none",0),pose(.53,"none",1),pose(.77,"none",1),pose(.94,"none",0)]);
+ track('.close',[pose(0,'none',0),pose(.86,'none',0),pose(1,'none')]);
+}
+function turnInvitation(open){
+ if(!card.animate)return;
+ if(!tracks.length && !motion.matches)prepareInvitation();
+ for(const animation of tracks){
+  if(motion.matches){
+   animation.pause();animation.currentTime=open?duration:0;
+  }else{
+   animation.playbackRate=open?1:-1.55;
+   animation.play();
+  }
+ }
+}
+motion.addEventListener('change',()=>{
+ if(motion.matches)turnInvitation(card.classList.contains('open'));
+});
 </script>
 <script src="rsvp.js?v=7"></script>
 </body>

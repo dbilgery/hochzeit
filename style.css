@@ -15,8 +15,7 @@ a:hover{text-decoration:underline;text-underline-offset:5px}
 #start{height:100vh;height:100svh;min-height:620px;display:grid;place-items:center;position:relative;perspective:1300px;background:linear-gradient(#fff5e6aa,transparent 22%,transparent 77%,#25150eca),url(remstal.webp) center/cover}
 .stage{width:min(82vw,47svh,438px);min-width:min(310px,82vw);aspect-ratio:400/550;container-type:inline-size;transition:transform .35s ease-out}
 .stage,.card{transform-style:preserve-3d}
-.card{height:100%;transition:transform 1s cubic-bezier(.68,.02,.22,1)}
-.open{transform:rotateY(180deg)}
+.card{height:100%}
 .face{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 25px 48px -12px #29120f68,0 4px 10px #3916112b,inset 0 0 1px white;background:linear-gradient(130deg,#f6dfd8,#edccc6 70%,#eac3be)}
 .face:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.19;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
 .frame{position:absolute;inset:0;fill:none;stroke:#976a52;stroke-width:.85}
@@ -29,7 +28,6 @@ a:hover{text-decoration:underline;text-underline-offset:5px}
 .front i:before,.front i:after{content:'';width:13cqw;height:1px;background:#a5776188}
 strong{font:400 7cqw Wedding;letter-spacing:.045em;margin:8cqw 0 2cqw}
 .hint{position:absolute;bottom:4%;color:white;text-shadow:0 1px 5px #26180b;padding:12px 0;border-bottom:1px solid #ffffff99}
-.back{transform:rotateY(180deg);background:#fff5e9;padding:9cqw;box-shadow:inset 0 0 0 3cqw #f2d6cf,0 15px 40px #2b111533}
 .close{position:absolute;right:4cqw;top:4cqw;width:44px;height:44px;font-size:30px}
 h1,h2{font:italic 14cqw/1 Wedding;margin:5cqw 0}
 .back p{font-size:5.25cqw;margin:2cqw 0;line-height:1.3}
@@ -89,7 +87,6 @@ header.scrolled{background:#fffaf4f5;backdrop-filter:blur(16px);padding-block:10
  .front em:last-of-type{animation-delay:.49s}
  .front strong,.front small:last-of-type{animation-delay:.6s}
  .hint{animation-delay:.85s}
- .open .back>:is(p,h1,em,a){animation:appear .6s 1.17s both}
  .reveal{opacity:0;translate:0 30px;transition:opacity .72s,translate .84s cubic-bezier(.17,.8,.2,1),transform .5s}
  .reveal.visible{opacity:1;translate:0 0}
  .place figure img{transition:transform 1.6s cubic-bezier(.17,.8,.2,1)}
@@ -124,35 +121,12 @@ main>#kirche:not(#start){display:grid;grid-template-columns:45% 55%;align-items:
 }
 
 /* Briefpapier und Kuvert */
-.wax{position:absolute;width:23cqw;bottom:-10cqw;filter:drop-shadow(1px 5px 4px #481e1f63);transition:transform .45s}
-.front:hover .wax{transform:translateY(-3px) rotate(-5deg)}
-.envelope{position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:3;perspective:850px}
-.fold,.flap{position:absolute;inset:0;filter:drop-shadow(0 3px 4px #3d161636)}
-.fold{background:linear-gradient(145deg,#c9948b,#f2d5ce);clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%)}
-.fold:before,.fold:after,.flap:before{content:'';position:absolute;inset:0}
-.fold:before{background:linear-gradient(120deg,#fbe3d7,#d9aaa3);clip-path:polygon(0 0,70% 65%,0 100%)}
-.fold:after{background:linear-gradient(45deg,#d9aba0,#ffe6db);clip-path:polygon(0 100%,50% 53%,100% 100%)}
-.flap{transform-origin:top}
-.flap:before{clip-path:polygon(0 0,100% 0,50% 45%);background:linear-gradient(165deg,#ecc4b9,#fff1e3 48%)}
 .tilt{position:absolute;bottom:1.2%;color:white;font:11px Arial;letter-spacing:.06em;text-shadow:0 1px 4px #321;padding:9px}
 #start:has(.tilt:not([hidden])) .hint{bottom:6.5%}
 @media(max-height:740px){#start:has(.tilt:not([hidden])) .stage{width:min(80vw,42svh);min-width:250px}}
 @media(prefers-reduced-motion:no-preference){
- .card:not(.open){animation:breathe 6s ease-in-out infinite}
- .open{transition-delay:.18s}
- .open .wax{animation:release .46s forwards}
- .open .envelope{animation:withdraw 2.08s both}
- .open .flap{animation:lift .72s .84s both}
  .front{transition:box-shadow .45s}
  .front:hover{box-shadow:0 35px 52px -10px #29120f75}
-}
-@keyframes breathe{0%,16%,100%{translate:0 0}48%,64%{translate:0 -5px}}
-@keyframes release{to{opacity:0;transform:translate(12px,36px) rotate(19deg) scale(1.18)}}
-@keyframes lift{to{transform:rotateX(175deg)}}
-@keyframes withdraw{
- 0%,57%{visibility:visible;opacity:1;transform:translateY(0)}
- 83%{visibility:visible;opacity:1}
- 100%{visibility:hidden;opacity:0;transform:translateY(150%)}
 }
 
 /* Weg von Kemnat bis zum letzten Tanz */
@@ -205,7 +179,6 @@ ol{margin:0;padding:0;list-style:none}
  .reveal{opacity:1;translate:none}
  .trail use{stroke-dashoffset:0}
 }
-@media(prefers-reduced-motion:no-preference){.open .close{animation:appear .35s 1.65s both}}
 
 /* Fotostrecke */
 .spread{max-width:1070px;margin:auto;display:grid;grid-template-columns:47% 45%;grid-template-rows:auto 1fr;column-gap:8%;text-align:left}
@@ -398,3 +371,56 @@ footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
 @media(prefers-reduced-motion:reduce){
  #wir .album.reveal{clip-path:none}
 }
+
+/* V9 — Landschaft, Siegel und Brief */
+#start:before{inset:-10px;translate:calc(var(--across,0px) * -.5) calc(var(--rise,0px) * -.5);transition:translate .55s}
+.garden{position:absolute;inset:0;pointer-events:none;translate:var(--across,0px) var(--rise,0px);transition:translate .45s}
+.blossom{position:absolute;bottom:-13%;left:-6%;width:clamp(280px,28vw,560px);aspect-ratio:1;background:url(rosen.webp) center/contain no-repeat;transform-origin:10% 100%;filter:brightness(.85) saturate(.72) blur(1px);translate:0 calc(var(--drift,0px) * -.36)}
+.light{position:absolute;inset:0;background:radial-gradient(ellipse 32% 38% at 20% 54%,#ffe4ad40,transparent);mix-blend-mode:screen}
+.card.open{transform:rotateY(180deg)}
+.wax{position:absolute;width:23cqw;bottom:-10cqw;filter:drop-shadow(1px 5px 4px #481e1f70);transition:scale .4s}
+.wax img{display:block;width:100%}
+.wax:after{content:'';position:absolute;inset:0;mask:url(siegel.webp) center/100% 100% no-repeat;background:linear-gradient(112deg,transparent 37%,#ffd3ab66 49%,transparent 60%) 100% center/350% 100%;mix-blend-mode:screen}
+.back{transform:rotateY(180deg) translateZ(1px);background:none;box-shadow:none;isolation:isolate}
+.back:before{display:none}
+.letter{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8cqw;background:linear-gradient(135deg,#fff8ebeb,#fff6e8ed),url(papier.webp) center/cover;box-shadow:0 22px 50px #301a1652,0 3px 6px #4c231e29}
+.letter:after{content:'';position:absolute;inset:3.2cqw;border:1px solid #aa776866;outline:1px solid #aa776830;outline-offset:3px;pointer-events:none}
+.leaf{width:20cqw;fill:none;stroke:#9a6251;stroke-width:1.2;margin-bottom:3cqw}
+.letter h1{margin:4cqw 0 2cqw}
+.letter .close{top:3.5cqw;right:3.5cqw}
+.letter a{border-bottom:1px solid #875e4d66;padding-bottom:5px}
+.sleeve,.pouch,.lid{position:absolute;inset:0;pointer-events:none;opacity:0}
+.sleeve{background:#cb8c80 url(papier.webp) center/cover;background-blend-mode:soft-light;box-shadow:0 22px 45px #3920215e,inset 0 15px 40px #6b39334d}
+.lid{z-index:4;perspective:980px}
+.hinge{position:absolute;inset:0 0 61%;transform-origin:50% 0;transform-style:preserve-3d}
+.hinge>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 3px 4px #5a292850)}
+.hinge>*:before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,52% 98%,50% 99.5%,48% 98%)}
+.outside:before{background:linear-gradient(155deg,#f3dbd1,#e1aca1)}
+.lining{transform:rotateY(180deg)}
+.lining:before{background:linear-gradient(#d7938077,#e6b29f22),url(papier.webp) center top/100% auto;box-shadow:inset 0 5px 12px #82544333}
+.pouch{z-index:3}
+.pouch>div{position:absolute;inset:0;background:linear-gradient(115deg,#f8e4d6,#d69b90);clip-path:polygon(0 0,50% 36%,100% 0,100% 100%,0 100%)}
+.pouch>div:before,.pouch>div:after{content:'';position:absolute;inset:0}
+.pouch>div:before{background:linear-gradient(220deg,#f8e1d7,#ce8b80);clip-path:polygon(100% 0,50% 36%,50% 60%,100% 100%)}
+.pouch>div:after{background:linear-gradient(170deg,#ffefe1,#e2afa6);clip-path:polygon(0 100%,48% 44%,50% 43%,52% 44%,100% 100%)}
+@media(hover:hover){.front:hover .wax{scale:1.06}}
+@media(prefers-reduced-motion:no-preference){
+ .blossom{animation:sway 9s ease-in-out infinite alternate}
+ .wax:after{animation:glint 8s 1.5s infinite}
+ .stage{animation:arrive 1.2s cubic-bezier(.16,.76,.22,1) both,hovering 7s 1.2s infinite}
+ .light{animation:sunlight 7s ease-in-out infinite alternate}
+}
+@keyframes hovering{0%,12%,100%{translate:0 0}46%,58%{translate:0 -5px}}
+@keyframes sway{from{rotate:-1.4deg}to{rotate:1.8deg}}
+@keyframes sunlight{from{opacity:.35}to{opacity:.9}}
+@keyframes glint{0%{background-position:100% center}27%,100%{background-position:0% center}}
+@media(max-width:760px){
+ .blossom{width:min(54vw,245px);bottom:-3%;left:-19%;filter:saturate(.7) brightness(.77) blur(.65px)}
+ .light{background:radial-gradient(ellipse 52% 42% at 0% 57%,#ffe4ad52,transparent)}
+ .hint,.tilt{text-shadow:0 1px 5px #210f0b,0 1px 10px #210f0b}
+}
+@media(prefers-reduced-motion:no-preference){
+ .garden .blossom{will-change:rotate}
+ .stage:has(.open){animation-play-state:running,paused}
+}
+.shade{position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#2b151285 56%,#2b1512c9);pointer-events:none;opacity:0}
