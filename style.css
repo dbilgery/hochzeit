@@ -105,14 +105,14 @@ header{position:fixed;z-index:10;transition:background .4s,padding .4s}
 header.scrolled{background:#fffaf4f5;backdrop-filter:blur(16px);padding-block:10px;box-shadow:0 2px 18px #3f17100a}
 .progress{position:absolute;inset:auto 0 0;height:2px;transform-origin:left;transform:scaleX(var(--reading,0));background:#ac6871}
 #start{overflow:clip;background:#e8caba}
-#start:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff5e6aa,transparent 23%,transparent 73%,#25150ed9),url(remstal.webp) 40% center/cover;transform:translateY(var(--drift,0))}
-.front{background:#fff3ec url(papier.webp) center/100% 100%;padding-top:2cqw;color:#361d21}
-.frame{color:#aa646e;stroke:currentColor;stroke-width:.8}
-.front small:first-of-type{margin-bottom:6cqw;color:#843c4c}
+#start:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff3e7ad,#ce7f7212 42%,#9f4d441c 72%,#2b1512da),url(remstal.webp) 40% center/cover;transform:translateY(var(--drift,0))}
+.front{background:linear-gradient(135deg,#f7e1d888,#efc6ba81),url(papier.webp) center/100% 100%,#f9ded0;background-blend-mode:normal,multiply;padding-top:2cqw;color:#48272a}
+.frame{color:#966853;stroke:currentColor;stroke-width:.8}
+.front small:first-of-type{margin-bottom:6cqw;color:#753f37}
 .front small,.back small,.back a{font-size:max(9px,2.7cqw);letter-spacing:.21em}
 .front em{font-size:21cqw}
 .front strong{margin:6cqw 0 2cqw;font-size:7.6cqw}
-.front i{color:#a75c69}
+.front i{color:#89594c}
 @media(prefers-reduced-motion:no-preference){
  .stage{animation:arrive 1.25s cubic-bezier(.16,.76,.22,1) both}
  .frame path:first-child{stroke-dasharray:1;animation:draw 1.9s .25s ease both}
