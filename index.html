@@ -22,7 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=13.1">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -199,36 +199,36 @@ if ('IntersectionObserver' in window) {
 </section>
 <section id="kirche" class="place">
  <div class="destinations" role="group" aria-label="Direkt zum Ziel">
-  <a href="#kirche" aria-label="Zur Kirche in Kemnat">Kirche</a>
+  <a href="#kemnat" aria-label="Zur Kirche in Kemnat">Kirche</a>
   <svg aria-hidden="true" viewBox="0 0 94 18"><path d="M1 9h36m20 0h36M47 2Q47 9 40 9Q47 9 47 16Q47 9 54 9Q47 9 47 2Z"/></svg>
-  <a href="#ort" aria-label="Direkt zum MILO in Remshalden">MILO</a>
+  <a href="#remshalden" aria-label="Direkt zum MILO in Remshalden">MILO</a>
  </div>
  <figure><img loading="lazy" decoding="async" src="kemnat.webp" alt="Aquarell der Bartholomäuskirche in Kemnat mit ihrem markanten Uhrturm" width="840" height="1050"></figure>
- <div>
+ <div class="directions" id="kemnat">
   <small>Die Trauung · Kemnat</small>
   <h2>Bartholomäus&shy;kirche</h2>
   <p>Hauptstraße 15<br>73760 Ostfildern-Kemnat</p>
-  <p class="travel">In der Pfarrstraße gibt es nur vier Parkplätze. Bitte plant etwas Zeit für die Parkplatzsuche ein. Über den Pfarrhof ist die Kirche barrierefrei zugänglich.</p>
   <a class="action" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bartholom%C3%A4uskirche,+Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat">Route zur Kirche&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+  <p class="travel">In der Pfarrstraße gibt es nur vier Parkplätze. Bitte plant etwas Zeit für die Parkplatzsuche ein. Über den Pfarrhof ist die Kirche barrierefrei zugänglich.</p>
  </div>
 </section>
 <section id="ort" class="place">
  <figure><img loading="lazy" decoding="async" width="1080" height="1080" src="tafel.webp" alt="Aquarell der langen Tafeln im MILO unter warmen Pendelleuchten">
- <figcaption><a href="milo.webp" target="_blank" rel="noreferrer">Saalfoto ansehen&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> · <a href="https://www.milo-location.de/galerie/" rel="noreferrer">Galerie des MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></figcaption></figure>
- <div>
+ <figcaption><a href="milo.webp" target="_blank" rel="noreferrer">Saalfoto ansehen&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> · <a target="_blank" href="https://www.milo-location.de/galerie/" rel="noreferrer">Galerie des MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></figcaption></figure>
+ <div class="directions" id="remshalden">
   <small>Die Feier · Remshalden</small>
   <h2>MILO</h2>
   <p>Hölzlestraße 17<br>73630 Remshalden</p>
-  <p class="travel">Am MILO gibt es 28 Parkplätze. Mit der S‑Bahn nehmt ihr von Stuttgart aus die <b>S2 Richtung Schorndorf</b> bis <b>Grunbach</b>. Von dort geht es zu Fuß weiter.</p>
   <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noopener noreferrer">Route zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+  <p class="travel">Am MILO gibt es 28 Parkplätze. Von Stuttgart fährt die <b>S2 Richtung Schorndorf</b> bis <b>Grunbach</b>. Von dort geht ihr zu Fuß zum MILO.</p>
   <a class="textlink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bahnhof+Grunbach,+Remshalden&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=walking" target="_blank" rel="noreferrer">Fußweg ab Grunbach&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
  </div>
 </section>
 <section id="dresscode">
  <div class="wash" aria-hidden="true"></div>
- <small>Für euren Look</small>
+ <small>Was wir uns wünschen</small>
  <h2>Dresscode</h2>
- <p>Tragt etwas, in dem ihr euch wohlfühlt und bis drei Uhr morgens tanzen könnt. Bitte verzichtet bei euren Outfits auf <em>Weiß, Schwarz und Grün.</em></p>
+ <p>Tragt etwas, in dem ihr euch wohlfühlt und bis drei Uhr morgens tanzen könnt. <em>Bitte verzichtet auf Weiß, Schwarz und Grün.</em></p>
  <div class="fabric">
   <small>Farben zur Inspiration</small>
   <div class="palette">
@@ -243,20 +243,22 @@ if ('IntersectionObserver' in window) {
 <section id="fragen">
  <small>Für eure Planung</small>
  <h2>Gut zu wissen</h2>
- <details><summary>Wie kommen wir nachts nach Hause?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
- <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#ort">MILO</a> gibt es 28 Stellplätze. Bitte bildet nach Möglichkeit Fahrgemeinschaften.</p></details>
- <details><summary>Wo können wir übernachten?</summary><p>Unsere Empfehlungen für Hotels in der Nähe ergänzen wir hier.</p></details>
- <details><summary>Wer hilft bei Überraschungen?</summary><p>Hier ist Platz für die Namen und Kontaktdaten unserer Trauzeugen.</p></details>
+ <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
+ <details><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
+ <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#ort">MILO</a> gibt es 28 Stellplätze.</p></details>
+ <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
+ <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
 </section>
 <section id="antwort">
  <div class="sprig reply-flower" aria-hidden="true"></div>
  <small>Unsere Hochzeit · 24. Juli 2027</small>
  <h2>Seid ihr dabei?</h2>
- <p class="note">Gebt uns gerne gemeinsam für alle Bescheid, die auf eurer Einladung stehen.</p>
+ <p class="note">Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.</p>
  <div class="response">
   <div class="emboss" aria-hidden="true"><span class="logo">S<span>D</span></span></div>
   <form id="rsvp" autocomplete="off" novalidate>
-   <h3 id="prompt" tabindex="-1" hidden></h3>
+   <small id="step" hidden></small>
+   <h3 aria-describedby="step" id="prompt" tabindex="-1" hidden></h3>
    <fieldset class="decision">
     <legend>Eure Antwort</legend>
     <label><input type="radio" name="decision" value="yes" required><span>Ja, sehr gerne</span></label>
@@ -296,7 +298,7 @@ if ('IntersectionObserver' in window) {
    <div role="status" id="feedback"></div>
    </div>
   </div>
-  <div class="privacy">Die Website speichert eure Antwort nicht. Erst wenn ihr WhatsApp öffnet, wird der Text an WhatsApp übergeben.</div>
+  <div class="privacy">Diese Seite speichert eure Antwort nicht. In WhatsApp müsst ihr die Nachricht noch senden.</div>
  </div>
  <template id="person">
   <fieldset class="guest">
@@ -305,7 +307,7 @@ if ('IntersectionObserver' in window) {
    <label>Vor- und Nachname
     <input required type="text" class="fullname" maxlength="80" placeholder="Vor- und Nachname" autocomplete="off">
    </label>
-   <label class="attending">Ich bin dabei
+   <label class="attending">Teilnahme
     <select class="part">
      <option>Trauung und Feier</option>
      <option>Nur Trauung</option>
@@ -339,11 +341,13 @@ if ('IntersectionObserver' in window) {
 const stage=document.querySelector('.stage'), card=stage.firstElementChild;
 const front=card.querySelector('.front'), back=card.querySelector('.back');
 const closeButton=back.querySelector('button'), hint=document.querySelector('.hint');
+front.dataset.label=front.getAttribute("aria-label");
 function flip(){
  const open=card.classList.toggle('open');
  front.inert=open;
  back.inert=!open;
  front.setAttribute('aria-expanded',open);
+ front.setAttribute('aria-label',open?'Einladung schließen':front.dataset.label);
  hint.setAttribute('aria-expanded',open);
  hint.textContent=open?'Einladung schließen':'Einladung öffnen';
  turnInvitation(open);
@@ -576,8 +580,8 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="album.js?v=13"></script>
-<script src="invite.js?v=13"></script>
-<script src="rsvp.js?v=13"></script>
+<script src="album.js?v=13.1"></script>
+<script src="invite.js?v=13.1"></script>
+<script src="rsvp.js?v=13.1"></script>
 </body>
 </html>

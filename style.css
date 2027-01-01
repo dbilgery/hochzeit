@@ -622,3 +622,58 @@ html:has(#viewer[open]){overflow:hidden}
  #wir{scroll-margin-top:-52px}
  .album{width:min(74vw,33svh,310px)}
 }
+
+/* Lesbarkeit und Bedienung */
+:where(a,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+:where(h2,h3,summary,.memory,.note){text-wrap:balance}
+.front small.dedication.long{font-size:6.25cqw}
+.place .directions{scroll-margin-top:8px}
+.place .directions h2{margin:14px auto 18px}
+main>.place:not(#start) .directions p:not(.travel){margin-bottom:20px;line-height:1.26}
+.place .directions .action{margin:0;min-width:204px;color:#693232;border-color:#945f55;padding:16px 21px}
+.place .directions .action:hover{background:#622f32;color:#fffaf2}
+main>.place:not(#start) .directions p.travel{margin:23px auto 0;max-width:39ch;line-height:1.55;text-wrap:pretty}
+.directions .textlink,#ort figcaption a{display:inline-block;padding-block:12px;min-height:44px}
+.directions .textlink{margin:2px auto 0}
+.destinations a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--hairline);text-underline-offset:6px}
+#dresscode em{font-size:1.14em;text-wrap:balance;margin:16px auto 0}
+main>#dresscode:not(#start) p{text-wrap:balance}
+#fragen summary{line-height:1.18}
+#fragen a{text-decoration:underline;text-underline-offset:3px}
+#fragen details[open] summary{color:#80483f}
+@media(prefers-reduced-motion:no-preference){
+ #fragen details[open] p{animation:appear .32s ease-out both}
+}
+.response [hidden]{display:none!important}
+.response{scroll-margin-top:34px}
+.response #step{display:flex;align-items:center;justify-content:center;gap:12px;font-size:10px;letter-spacing:.18em;color:#80483f;margin:6px 0 12px}
+#step:before,#step:after{content:'';height:1px;width:32px;background:var(--hairline)}
+.response #prompt{line-height:1.1;text-wrap:balance;margin-bottom:20px}
+.decision[hidden]+#fields #party{padding-top:2px}
+.guest label{line-height:1.4}
+.guest label i{display:inline-block}
+.response .primary{font-size:12px}
+.response .remove,.response .add{min-height:44px}
+.response #review h3{text-wrap:balance}
+@media(max-width:760px){
+ nav{font-size:clamp(10px,2.7vw,12px);letter-spacing:.04em;gap:clamp(9px,3.35vw,22px)}
+ header{padding-inline:3.4%}
+ #kirche img{max-height:clamp(236px,35svh,352px)}
+ #ort figure img{max-height:clamp(238px,36svh,355px)}
+ #ort figure{padding-top:0}
+ #ort>div.directions{padding-top:10px}
+ #ort figcaption{line-height:1.5}
+ .place .directions h2{margin-top:10px}
+ #kirche .directions h2{font-size:min(10vw,54px)}
+ main>.place:not(#start) .directions p.travel{font-size:15px}
+ #dresscode em{font-size:1.08em}
+ .response .decision span{font-size:clamp(18px,5.25vw,22px)}
+ main>#antwort:not(#start) p.note{padding-inline:4%;text-wrap:balance}
+}
+@media(max-width:358px){
+ nav{letter-spacing:0;gap:8px}
+ header .logo{font-size:29px;min-width:32px}
+}
+@media(max-width:760px){
+ #kirche figure img{width:auto;max-width:100%;margin-inline:auto}
+}

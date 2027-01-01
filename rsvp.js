@@ -54,6 +54,10 @@
    $('.personal').hidden=page!==2;
    $('#add').hidden=page!==0||invited;
    prev.hidden=page===0;
+   const step=$('#step');
+   step.hidden=false;
+   const withMeal=meals();
+   step.textContent='Schritt '+(page===2&&!withMeal?2:page+1)+' von '+(withMeal?3:2);
    prompt.hidden=false;
    prompt.textContent=[
     single?'Deine Antwort':'Wer ist dabei?',
@@ -61,6 +65,7 @@
     single?'Deine persönlichen Zeilen':'Eure persönlichen Zeilen'
    ][page];
    if(!yes() && !page)prompt.textContent=single?'Deine Absage':'Wer sagt ab?';
+   if(page===0 && single && yes())prompt.textContent='Wann bist du dabei?';
    next.textContent=page===2?'Antwort prüfen':'Weiter';
    refresh();
  }
@@ -69,7 +74,7 @@
    $('.decision legend').textContent='Deine Antwort';
    $('#recipient').textContent='Wähle in WhatsApp den Chat mit Sophie oder Dominik und tippe dort auf „Senden“.';
    $('#review h3').textContent='Dein Antwortbrief';
-   $('.privacy').textContent='Die Website speichert deine Antwort nicht. Erst beim Öffnen von WhatsApp wird der Text an WhatsApp übergeben.';
+   $('.privacy').textContent='Diese Seite speichert deine Antwort nicht. In WhatsApp musst du die Nachricht noch senden.';
  }
  
 
@@ -77,9 +82,14 @@
    const list=guests();
    list.forEach((row,i)=>{
      const optional=invited&&i>=names.length;
-     row.hidden=page===1&&!dinner(row);
+     row.hidden=(page===1&&!dinner(row))||(optional&&!yes());
+     if(optional && !row.dataset.optional){
+       row.dataset.optional="true";
+       $('.part option:last-child',row).textContent='Keine Begleitung';
+       row.insertBefore($('.attending',row),$('.fullname',row).parentElement);
+     }
      $('legend',row).textContent=page===1?value('.fullname',row):optional?'Begleitung '+(i-names.length+1):single?'Name':'Person '+String(i+1).padStart(2,'0');
-     $('.fullname',row).parentElement.hidden=page!==0;
+     $('.fullname',row).parentElement.hidden=page!==0||(optional&&!attends(row));
      $('.fullname',row).required=!optional||attends(row);
      $('.fullname',row).placeholder=optional&&!attends(row)?'Nicht benötigt':'Vor- und Nachname';
      $('.remove',row).hidden=invited||list.length===1||page!==0;
@@ -97,7 +107,7 @@
    const row = $('#person').content.firstElementChild.cloneNode(true);
    $('.remove',row).onclick=()=>{
      row.remove();
-     refresh();
+     showPage(page);
      $('#add').focus();
    };
    party.appendChild(row);
@@ -114,13 +124,14 @@
    }
    showPage(page);
  };
- $('#add').onclick=()=>$('.fullname',addPerson()).focus();
+ $('#add').onclick=()=>{const row=addPerson();showPage(page);$('.fullname',row).focus()};
  form.oninput=event=>event.target.setCustomValidity('');
  function compose(){
-   const rows=guests(), coming=rows.filter(attends);
+   const rows=guests().filter((row,i)=>!invited||i<names.length||attends(row)), coming=rows.filter(attends);
    const lines=['Liebe Sophie, lieber Dominik,',''];
    if(coming.length){
-     lines.push(coming.length===1?'ich bin am 24. Juli 2027 gerne dabei!':'wir sind am 24. Juli 2027 gerne dabei!');
+     if(coming.length<rows.length)lines.push('hier ist unsere Rückmeldung für den 24. Juli 2027.');
+     else lines.push(coming.length===1?'ich bin am 24. Juli 2027 gerne dabei!':'wir sind am 24. Juli 2027 gerne dabei!');
      lines.push('', 'Zusage · '+coming.length+(coming.length===1?' Person':' Personen'));
      for(const row of coming){
        lines.push('',value('.fullname',row)+' – '+value('.part',row));
@@ -146,7 +157,7 @@
    if(!form.elements.decision.value){form.reportValidity();return}
    const blank=Array.from(form.querySelectorAll('input[type=text][required]:enabled')).find(input=>!input.value.trim()&&input.getClientRects().length);
    if(blank){
-     blank.setCustomValidity('Bitte füllt dieses Feld aus.');
+     blank.setCustomValidity('Bitte dieses Feld ausfüllen.');
      blank.reportValidity();return;
    }
    if(yes()&&!guests().some(attends)){
@@ -183,12 +194,12 @@
    const link=document.createElement('a');
    link.href=url;link.target='_blank';link.rel='noopener noreferrer';
    link.click();
-   feedback.textContent='Falls WhatsApp nicht öffnet oder Text fehlt, kopiert die Nachricht und fügt sie im Chat ein.';
+   feedback.textContent='Falls WhatsApp nicht öffnet oder Text fehlt, bitte die Nachricht kopieren und im Chat einfügen.';
  };
  $('#copy').onclick=async()=>{
    try {
      await navigator.clipboard.writeText(draft.textContent);
-     feedback.textContent='Kopiert. Ihr könnt die Nachricht jetzt in euren Chat einfügen.';
+     feedback.textContent='Text kopiert. Jetzt im Chat einfügen und senden.';
    } catch {
      $('#unseal').click();
      const range=document.createRange();
@@ -202,7 +213,7 @@
    $('#share').hidden=false;
    $('#share').onclick=async()=>{
      try{await navigator.share({text:draft.textContent})}
-     catch(error){if(error.name!=='AbortError')feedback.textContent='Bitte nutzt „Text kopieren“.'}
+     catch(error){if(error.name!=='AbortError')feedback.textContent='Bitte „Text kopieren“ auswählen.'}
    };
  }
 })();

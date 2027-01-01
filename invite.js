@@ -32,7 +32,9 @@
    const front=document.querySelector('.front');
    front.querySelector('small').textContent='Für '+label;
    front.querySelector('small').classList.add('dedication');
-   front.setAttribute('aria-label','Einladung für '+label+' öffnen');
+   front.dataset.label='Einladung für '+label+' öffnen';
+   front.setAttribute('aria-label',front.dataset.label);
+   if(label.length>20)front.querySelector('small').classList.add('long');
    const letter=document.querySelector('.letter');
    letter.classList.add('addressed');
    letter.querySelector('small').textContent=window.invitation.single?'Für dich':'Für euch';
@@ -44,7 +46,7 @@
    first.textContent=solo?'wenn wir an unsere Hochzeit denken, sehen wir dich schon mit uns an der langen Tafel sitzen. Wie schön, wenn du dabei bist!':'wenn wir an unsere Hochzeit denken, sehen wir euch schon mit uns an der langen Tafel sitzen. Wie schön, wenn ihr dabei seid!';
    second.textContent='Am 24. Juli 2027 sagen wir in Kemnat Ja und feiern danach im MILO.';
    document.querySelector('#antwort h2').textContent=solo?'Bist du dabei?':'Seid ihr dabei?';
-   document.querySelector('#antwort .note').textContent=solo?'Wir freuen uns auf deine Antwort.':'Gebt uns gerne gemeinsam Bescheid. Für jeden Gast könnt ihr einzeln auswählen, wer wann dabei ist.';
+   document.querySelector('#antwort .note').textContent=solo?'Wir freuen uns auf deine Antwort.':'Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.';
    return;
  }
  const get=id=>document.getElementById(id);
@@ -64,7 +66,7 @@
  form.onsubmit=e=>{
    e.preventDefault();update();
    if(!form.reportValidity())return;
-   const url=new URL('./?v=13',location.href);
+   const url=new URL('./?v=13.1',location.href);
    const frag=new URLSearchParams();
    if(direct)frag.set('einladung',phone);
    for(const name of read())frag.append('gast',name);
