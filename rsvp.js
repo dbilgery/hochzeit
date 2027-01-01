@@ -17,23 +17,18 @@
  // The number travels in the invitation fragment, not in requests to GitHub.
  const fingerprint = 'd66a2a241293b13bc52ff0e62ecf2ea51459a0e4f10661839b9d54e50fa3d0f9';
  let recipient = '';
- const storageKey = 'sd-invitation-20270724';
+ const {names,extra,phone,single}=window.invitation;
+ const invited=names.length>0;
  async function resolveRecipient() {
-   const hash = location.hash.slice(1);
-   const fromLink = hash.startsWith('einladung=');
-   let candidate = fromLink ? hash.slice(10) : '';
-   try {
-     if (!fromLink) candidate = sessionStorage.getItem(storageKey) || '';
-     else sessionStorage.removeItem(storageKey);
-   } catch {}
-   if (!candidate && !fromLink) return;
+   const candidate=phone;
+   if(!candidate)return;
    if (/^[1-9][0-9]{6,14}$/.test(candidate) && window.crypto?.subtle) {
      const binary = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));
      const actual = [...new Uint8Array(binary)].map(n=>n.toString(16).padStart(2,'0')).join('');
      if (actual === fingerprint) {
        recipient = candidate;
-       try {sessionStorage.setItem(storageKey,candidate)} catch {}
-       $('#recipient').textContent='WhatsApp öffnet den vorbereiteten Chat mit uns (… '+candidate.slice(-4)+'). Bitte prüft den Empfänger und tippt dort auf „Senden“.';
+
+       $('#recipient').textContent='In WhatsApp öffnet sich unser Chat (… '+candidate.slice(-4)+'). Bitte dort den Empfänger prüfen und auf „Senden“ tippen.';
        return;
      }
    }
@@ -41,16 +36,58 @@
  }
  resolveRecipient().catch(()=>{recipient=''});
 
+ const prompt=$('#prompt');
+ const next=$('#next');
+ const prev=$('.backstep',form);
+ const decision=$('.decision');
+ let page=0;
+ const meals=()=>guests().some(dinner);
+ function focusStep(node){
+   node.focus({preventScroll:true});
+   $('.response').scrollIntoView({block:'start'});
+ }
+ function showPage(n){
+   page=n;
+   fields.hidden=false;
+   decision.hidden=page!==0;
+   party.hidden=page===2;
+   $('.personal').hidden=page!==2;
+   $('#add').hidden=page!==0||invited;
+   prev.hidden=page===0;
+   prompt.hidden=false;
+   prompt.textContent=[
+    single?'Deine Antwort':'Wer ist dabei?',
+    single?'Was dürfen wir dir servieren?':'Was dürfen wir euch servieren?',
+    single?'Deine persönlichen Zeilen':'Eure persönlichen Zeilen'
+   ][page];
+   if(!yes() && !page)prompt.textContent=single?'Deine Absage':'Wer sagt ab?';
+   next.textContent=page===2?'Antwort prüfen':'Weiter';
+   refresh();
+ }
+ prev.onclick=()=>{showPage(page===2&&meals()?1:0);focusStep(prompt)};
+ if(single){
+   $('.decision legend').textContent='Deine Antwort';
+   $('#recipient').textContent='Wähle in WhatsApp den Chat mit Sophie oder Dominik und tippe dort auf „Senden“.';
+   $('#review h3').textContent='Dein Antwortbrief';
+   $('.privacy').textContent='Die Website speichert deine Antwort nicht. Erst beim Öffnen von WhatsApp wird der Text an WhatsApp übergeben.';
+ }
+ 
+
  function refresh(){
    const list=guests();
    list.forEach((row,i)=>{
-     $('legend span',row).textContent=String(i+1).padStart(2,'0');
-     $('.remove',row).hidden=list.length===1;
+     const optional=invited&&i>=names.length;
+     row.hidden=page===1&&!dinner(row);
+     $('legend',row).textContent=page===1?value('.fullname',row):optional?'Begleitung '+(i-names.length+1):single?'Name':'Person '+String(i+1).padStart(2,'0');
+     $('.fullname',row).parentElement.hidden=page!==0;
+     $('.fullname',row).required=!optional||attends(row);
+     $('.fullname',row).placeholder=optional&&!attends(row)?'Nicht benötigt':'Vor- und Nachname';
+     $('.remove',row).hidden=invited||list.length===1||page!==0;
      $('.remove',row).setAttribute('aria-label','Person '+(i+1)+' entfernen');
-     setHidden($('.attending',row),!yes());
+     $('.attending',row).hidden=!yes()||page!==0;
      const custom=dinner(row) && $('.meal',row).selectedIndex===4;
-     setHidden($('.catering',row),!dinner(row));
-     setHidden($('.other',row),!custom);
+     setHidden($('.catering',row),page!==1||!dinner(row));
+     setHidden($('.other',row),page!==1||!custom);
      $('.other input',row).required=custom;
      $('.part',row).setCustomValidity('');
    });
@@ -69,9 +106,13 @@
  }
  form.onchange=event=>{
    if(!event.target.matches('input[type=radio],select')) return;
-   fields.hidden=false;
-   if (!party.childElementCount) addPerson();
-   refresh();
+   if(!party.childElementCount){
+     if(invited){
+       names.forEach(name=>{$('.fullname',addPerson()).value=name});
+       for(let i=0;i<extra;i++)$('.part',addPerson()).selectedIndex=3;
+     }else addPerson();
+   }
+   showPage(page);
  };
  $('#add').onclick=()=>$('.fullname',addPerson()).focus();
  form.oninput=event=>event.target.setCustomValidity('');
@@ -91,17 +132,19 @@
        }
      }
    } else {
-     lines.push(rows.length===1?'ich kann am 24. Juli 2027 leider nicht dabei sein.':'wir können am 24. Juli 2027 leider nicht dabei sein.');
+     lines.push(rows.filter(row=>value('.fullname',row)).length===1?'ich kann am 24. Juli 2027 leider nicht dabei sein.':'wir können am 24. Juli 2027 leider nicht dabei sein.');
    }
-   const absent=rows.filter(row=>!attends(row));
+   const absent=rows.filter(row=>!attends(row)&&value('.fullname',row));
    if(absent.length) lines.push('', 'Absage: '+absent.map(row=>value('.fullname',row)).join(', '));
    if(rows.some(dinner) && value('#song')) lines.push('','Musikwunsch: '+value('#song'));
    if(value('#greeting')) lines.push('',value('#greeting'));
+   lines.push('', 'Liebe Grüße', rows.map(row=>value('.fullname',row).split(' ')[0]).filter(Boolean).join(' & '));
    return lines.join('\n');
  }
  form.onsubmit=event=>{
    event.preventDefault();
-   const blank=Array.from(form.querySelectorAll('input[required]:enabled')).find(input=>!input.value.trim());
+   if(!form.elements.decision.value){form.reportValidity();return}
+   const blank=Array.from(form.querySelectorAll('input[type=text][required]:enabled')).find(input=>!input.value.trim()&&input.getClientRects().length);
    if(blank){
      blank.setCustomValidity('Bitte füllt dieses Feld aus.');
      blank.reportValidity();return;
@@ -111,16 +154,29 @@
      part.setCustomValidity('Bitte wählt oben „Leider nein“, wenn niemand teilnimmt.');
      part.reportValidity();return;
    }
+   if(page<2){
+     showPage(page===0&&meals()?1:2);
+     focusStep(prompt);return;
+   }
    draft.textContent=compose();
    feedback.textContent='';
    form.hidden=true;review.hidden=false;
-   $('#review h3').focus({preventScroll:true});
-   review.scrollIntoView({block:'start'});
+   $('#paper').hidden=false;$('#delivery').hidden=true;
+   focusStep($('#review h3'));
  };
  $('.change',review).onclick=()=>{
    review.hidden=true;form.hidden=false;
-   $('input:checked',form).focus({preventScroll:true});
-   form.scrollIntoView({block:'start'});
+   showPage(0);focusStep(prompt);
+ };
+ $('#seal').onclick=()=>{
+   $('#paper').hidden=true;$('#delivery').hidden=false;
+   $('#review h3').textContent='Für Sophie & Dominik';
+   focusStep($('#review h3'));
+ };
+ $('#unseal').onclick=()=>{
+   $('#delivery').hidden=true;$('#paper').hidden=false;
+   $('#review h3').textContent=single?'Dein Antwortbrief':'Unser Antwortbrief';
+   focusStep($('#review h3'));
  };
  $('#whatsapp').onclick=()=>{
    const url='https://wa.me/'+recipient+'?text='+encodeURIComponent(draft.textContent);
@@ -134,11 +190,12 @@
      await navigator.clipboard.writeText(draft.textContent);
      feedback.textContent='Kopiert. Ihr könnt die Nachricht jetzt in euren Chat einfügen.';
    } catch {
+     $('#unseal').click();
      const range=document.createRange();
      range.selectNodeContents(draft);
      const selection=window.getSelection();
      selection.removeAllRanges();selection.addRange(range);
-     feedback.textContent='Kopiert den markierten Text über das Menü eures Geräts.';
+     $('#review h3').textContent='Markierten Text kopieren';
    }
  };
  if(navigator.share){

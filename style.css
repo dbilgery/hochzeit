@@ -499,3 +499,46 @@ main>#tag:not(#start) .illustrated li p{margin:0;max-width:405px}
  .night.active:after{content:'';position:absolute;left:62%;top:38%;width:21%;height:1px;background:linear-gradient(90deg,#ffefd8,transparent);transform-origin:left;opacity:0;animation:shooting-star 1.4s .62s ease-out}
 }
 @keyframes shooting-star{0%{opacity:0;transform:translate(15%,-12px) rotate(-23deg) scaleX(.1)}28%{opacity:.94}100%{opacity:0;transform:translate(-175%,52px) rotate(-23deg) scaleX(.8)}}
+
+/* V11 — Persönliche Einladung und Antwortbrief */
+.front small.dedication{font:italic 7.6cqw/1 Wedding,serif;text-transform:none;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:79%;text-wrap:balance;margin:0 auto 5cqw}
+.letter.addressed h1{font-size:9cqw;line-height:1.04;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+.letter.addressed h1.long{font-size:7.6cqw}
+.letter.addressed p{font-size:5.1cqw}
+.letter.addressed .leaf{width:17cqw}
+.response #prompt{font:italic clamp(28px,5vw,36px)/1.1 Wedding,serif;text-align:center;margin:0 0 24px;outline:none}
+.response .guest legend{font:italic 25px/1.1 Wedding,serif;color:#844942;max-width:100%;overflow-wrap:anywhere}
+.response .guest+.guest{border-top:1px solid #d6bdb0;padding-top:8px}
+.response .guest+.guest legend{padding-right:10px}
+#next{margin-top:12px}
+.backstep{display:block;font:14px Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:14px;margin:6px auto 0}
+#draft{background:linear-gradient(100deg,#fff8ebdc,#fffbf2ee),url(papier.webp) center/100% 100%;font:21px/1.35 Wedding,serif;border:1px solid #d6b6a2;box-shadow:0 8px 18px #56251d0e;padding:clamp(18px,4vw,36px)}
+#draft:first-line{font-style:italic;font-size:1.1em}
+#review .change{margin:8px 0}
+#review:has(#delivery:not([hidden])) h3{margin-bottom:0}
+.post{position:relative;width:min(78%,265px);aspect-ratio:1.55;margin:64px auto 18px;background:#d19a8b;box-shadow:0 9px 23px #55170e33;perspective:700px}
+.post>*{position:absolute}
+.post .insert{inset:5%;display:grid;place-items:center;background:var(--paper);font:italic 22px Wedding,serif}
+.post .pocket{inset:0;background:linear-gradient(150deg,#eed1c4,#d59d90);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.post .pocket:after{content:'';position:absolute;inset:0;background:linear-gradient(170deg,#ffefe1,#e2afa6);clip-path:polygon(0 100%,50% 52%,100% 100%)}
+.post .cover{inset:0 0 34%;transform-origin:top;filter:drop-shadow(0 3px 3px #7f291637)}
+.post .cover:after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,#f3dbd1,#e1aca1);clip-path:polygon(0 0,100% 0,50% 100%)}
+.post img{width:24%;top:60%;left:50%;translate:-50% -50%;filter:drop-shadow(0 2px 3px #43181355)}
+@media(prefers-reduced-motion:no-preference){
+ .post .insert{animation:tuck 1.55s both}
+ .post .cover{animation:close-flap 1.55s both}
+ .post img{animation:stamp 1.55s both}
+}
+@keyframes tuck{from{transform:translateY(-42%)}45%,100%{transform:none}}
+@keyframes close-flap{0%,32%{transform:rotateX(-125deg)}75%,100%{transform:rotateX(0)}}
+@keyframes stamp{0%,65%{opacity:0;transform:scale(1.7) rotate(-12deg)}87%{opacity:1;transform:scale(.94)}100%{transform:none;opacity:1}}
+.maker{min-height:100svh;background:linear-gradient(#fbebdfaa,#f6dfd199),url(remstal.webp) center/cover fixed}
+.maker main{background:none;padding:1px 14px 42px}
+.maker h1{font-size:clamp(35px,6vw,52px);margin:12px 0 24px}
+.maker .response{text-align:center}
+.maker .personal{text-align:left}
+.maker .sample{margin:24px auto;text-align:center;background:linear-gradient(#f7e1d888,#efc6ba81),url(papier.webp) center/100% 100%,#f9ded0;background-blend-mode:normal,multiply;padding:28px 16px}
+.maker output{display:block;margin:10px auto 0;overflow-wrap:anywhere;font:italic 34px/1.12 Wedding,serif}
+.maker #result{border-top:1px solid #d6bdb0}
+.maker #url{margin:16px auto}
+.maker #status{font-size:14px}

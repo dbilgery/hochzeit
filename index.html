@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3e2d9">
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <body>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
@@ -208,7 +208,8 @@
  <p class="note">Gebt uns gerne gemeinsam für alle Bescheid, die auf eurer Einladung stehen.</p>
  <div class="response">
   <div class="emboss" aria-hidden="true"><span class="logo">S<span>D</span></span></div>
-  <form id="rsvp" autocomplete="off">
+  <form id="rsvp" autocomplete="off" novalidate>
+   <h3 id="prompt" tabindex="-1" hidden></h3>
    <fieldset class="decision">
     <legend>Eure Antwort</legend>
     <label><input type="radio" name="decision" value="yes" required><span>Ja, sehr gerne</span></label>
@@ -225,13 +226,20 @@
       <textarea id="greeting" rows="3" maxlength="500" placeholder="Ein paar Worte an Sophie und Dominik …"></textarea>
      </label>
     </div>
-    <button class="action primary" type="submit">Antwort prüfen</button>
+    <button class="action primary" type="submit" id="next">Weiter</button>
+    <button class="backstep" type="button" hidden>Zurück</button>
    </div>
   </form>
   <div id="review" hidden>
-   <h3 tabindex="-1">Eure Nachricht</h3>
-   <div id="draft" dir="auto"></div>
-   <button class="change" type="button">Angaben ändern</button>
+   <h3 tabindex="-1">Unser Antwortbrief</h3>
+   <div id="paper">
+    <div id="draft" dir="auto"></div>
+    <button class="change" type="button">Angaben ändern</button>
+    <button class="action primary" id="seal">Brief falten</button>
+   </div>
+   <div id="delivery" hidden>
+    <div class="post" aria-hidden="true"><div class="insert">Sophie &amp; Dominik</div><div class="pocket"></div><div class="cover"></div><img src="siegel.webp" alt=""></div>
+    <button class="backstep" id="unseal">Brief noch einmal lesen</button>
    <div class="instructions" id="recipient">Wählt in WhatsApp den Chat mit Sophie oder Dominik und tippt dort auf „Senden“.</div>
    <button class="action primary" id="whatsapp">WhatsApp öffnen</button>
    <div class="alternatives">
@@ -239,6 +247,7 @@
     <button hidden id="share">Anders teilen</button>
    </div>
    <div role="status" id="feedback"></div>
+   </div>
   </div>
   <div class="privacy">Die Website speichert eure Antwort nicht. Erst wenn ihr WhatsApp öffnet, wird der Text an WhatsApp übergeben.</div>
  </div>
@@ -555,6 +564,7 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="rsvp.js?v=7"></script>
+<script src="invite.js?v=11"></script>
+<script src="rsvp.js?v=11"></script>
 </body>
 </html>
