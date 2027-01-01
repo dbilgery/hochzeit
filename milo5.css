@@ -314,3 +314,32 @@ main #tag #unterwegs p{font:16px/1.55 Arial,sans-serif;margin:0 0 22px}
  #unterwegs .pocket-preview{width:88px;margin-top:-58px}
  #unterwegs .action{padding-inline:16px}
 }
+
+/* Back at the table, just before the reply */
+#platz{isolation:isolate;position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(40px,8svh,96px);min-height:84svh;padding:72px 0 50px;color:#fffbf3;text-align:center;background:#52372a}
+#platz>img,#platz:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:44% 54%}
+#platz:before{content:"";z-index:-1;background:linear-gradient(180deg,#29180f5c,#2313099c 28%,#44211129 55%,#201108ae 76%,#28180ed6)}
+#platz p{margin:0;font:clamp(37px,min(9.6vw,8svh),84px)/.99 Wedding,serif;letter-spacing:-.043em;text-shadow:0 2px 18px #2412058c}
+#platz p em{color:#ffe0cb}
+#platz a{display:grid;justify-items:center;gap:clamp(36px,6svh,68px);width:min(77vw,445px);container-type:inline-size}
+.placecard{display:grid;justify-items:center;align-content:center;gap:3.3cqw;width:100%;min-height:48cqw;padding:6cqw;position:relative;transform:perspective(900px) rotateX(10deg) rotateZ(-3deg);transform-origin:50% 100%;background:linear-gradient(112deg,#fff3df,#fbeada 60%,#efd2c1);color:#4a281f;box-shadow:inset 0 1px #fffbee,0 1px #c99a75,0 4px 5px #36160678,0 14px 28px -8px #2c1305a8}
+.placecard:before{content:"";position:absolute;inset:2.4cqw;border:1px solid #b68b53;outline:1px solid #a87b434a;outline-offset:3px}
+.placecard .logo{font-size:7.7cqw;color:#9e683d}
+.placecard em{font:italic 10.6cqw/1.03 Wedding,serif;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;padding-inline:.08em}
+.placecard em.long{font-size:8.3cqw}
+.placecard small,.to-reply{font:10px/1.4 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase}
+.placecard small{color:#895735;font-size:max(9px,2.4cqw)}
+.to-reply{display:flex;align-items:center;gap:12px;padding:12px;font-size:11px;text-shadow:0 1px 5px #32190c}
+@media(prefers-reduced-motion:no-preference){
+ #platz.waiting>img{animation:settlePhoto 3s ease-out backwards}
+ #platz.waiting .placecard{animation:setPlace 1.15s .1s cubic-bezier(.2,.8,.2,1) backwards}
+ #platz.waiting p,#platz.waiting .to-reply{animation:atTable .92s .45s ease-out backwards}
+ #platz.waiting .to-reply{animation-delay:.75s}
+ #platz.waiting:not(.seated):not(:focus-within) :is(img,p,.placecard,.to-reply){animation-play-state:paused}
+ #platz a:focus-visible>*{animation:none}
+ .placecard,.to-reply svg{transition:translate .5s}
+ @media(hover:hover){#platz a:hover .placecard{translate:0 -6px}#platz a:hover svg{translate:0 4px}}
+}
+@keyframes settlePhoto{from{transform:scale(1.075)}}
+@keyframes setPlace{from{opacity:0;transform:perspective(900px) translateY(36px) rotateX(53deg) rotateZ(-6deg)}}
+@keyframes atTable{from{opacity:0;translate:0 16px}}

@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=6">
+<link rel="stylesheet" href="milo5.css?v=7">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -295,6 +295,18 @@ if ('IntersectionObserver' in window) {
  <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
  <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
 </div></section>
+<div id="platz">
+ <img src="tafel.avif" loading="lazy" decoding="async" alt="">
+ <p>Unser schönster Tag<br><em>wäre ohne <span>euch</span></em><br>nicht derselbe.</p>
+ <a href="#antwort">
+  <span class="placecard">
+   <span class="logo" aria-hidden="true">S<span>D</span></span>
+   <em>Für euch</em>
+   <small aria-hidden="true">24 · 07 · 2027</small>
+  </span>
+  <span class="to-reply">Zur Rückmeldung <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 1V21M1 14L8 21 15 14"/></svg></span>
+ </a>
+</div>
 <section id="antwort">
 
  <div class="reply-intro"><small>24. Juli 2027</small>
@@ -554,7 +566,27 @@ if('IntersectionObserver' in window && !motion.matches){
 <script src="album.js?v=13.3"></script>
 <script src="invite.js?v=13.7"></script>
 <script>
-if(window.invitation?.single)hero.querySelector('.toast span').textContent='Wir haben dir';
+// Reuse the greeting already prepared by invite.js, including custom salutations.
+const seat=document.querySelector('#platz');
+const inscription=seat.querySelector('.placecard em');
+const greeting=front.querySelector('.dedication')?.textContent;
+if(greeting)inscription.textContent=greeting;
+if(window.invitation?.single){
+ hero.querySelector('.toast span').textContent='Wir haben dir';
+ seat.querySelector('p span').textContent='dich';
+ if(greeting==='Für euch')inscription.textContent='Für dich';
+}
+inscription.classList.toggle('long',inscription.textContent.length>19);
+if('IntersectionObserver' in window && !motion.matches){
+ const arrival=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   seat.classList.add('seated');
+   arrival.disconnect();
+  }
+ },{rootMargin:'0px 0px -18% 0px'});
+ seat.classList.add('waiting');
+ arrival.observe(seat);
+}
 const tracks=[];
 const duration=2110;
 const ease='cubic-bezier(.38,0,.2,1)';
