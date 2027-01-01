@@ -37,13 +37,11 @@ h1,h2{font:italic 14cqw/1 Wedding;margin:5cqw 0}
 main>section:not(#start){padding:clamp(72px,9vw,140px) 6%}
 h2{font-size:clamp(48px,7vw,98px);margin:22px auto 30px;letter-spacing:-.04em}
 main>section:not(#start) p{max-width:530px;margin:0 auto 32px;font-size:clamp(22px,2vw,27px);line-height:1.42;text-wrap:pretty}
-.date{font-size:26px;margin:42px auto 24px}
 .action{display:inline-block;border:1px solid currentColor;padding:17px 22px;transition:background .3s,color .3s}
 .action:hover,.action[aria-pressed=true]{background:#602831;color:#fff7ef;text-decoration:none}
-#wir,#antwort{background:#efd5ce}
 figure{margin:0}
 main>section:not(#start) p.note{font:14px/1.6 Arial,sans-serif;max-width:455px;margin:0 auto;color:#724947}
-main>#ort:not(#start){padding:0;display:grid;grid-template-columns:55% 45%;align-items:center;background:#faf4ec}
+main>#ort:not(#start){padding:0;display:grid;grid-template-columns:55% 45%;align-items:center}
 #ort figure{position:relative}
 #ort img{width:100%;height:auto;display:block}
 #ort h2{font-style:normal;letter-spacing:.04em}
@@ -92,7 +90,7 @@ header.scrolled{background:#fffaf4f5;backdrop-filter:blur(16px);padding-block:10
  .front strong,.front small:last-of-type{animation-delay:.6s}
  .hint{animation-delay:.85s}
  .open .back>:is(p,h1,em,a){animation:appear .6s 1.17s both}
- .reveal{opacity:0;translate:0 30px;transition:opacity .85s,translate 1s cubic-bezier(.17,.8,.2,1),transform .5s}
+ .reveal{opacity:0;translate:0 30px;transition:opacity .72s,translate .84s cubic-bezier(.17,.8,.2,1),transform .5s}
  .reveal.visible{opacity:1;translate:0 0}
  .place figure img{transition:transform 1.6s cubic-bezier(.17,.8,.2,1)}
  .place figure:not(.visible) img{transform:scale(1.09)}
@@ -105,14 +103,13 @@ header.scrolled{background:#fffaf4f5;backdrop-filter:blur(16px);padding-block:10
 /* Stationen */
 main>#tag:not(#start) li p,main>.place:not(#start) p.travel{font:16px/1.65 Arial,sans-serif;margin:12px auto 0;max-width:450px}
 .textlink{display:block;text-decoration:underline;text-underline-offset:5px;font:14px/1.45 Arial,sans-serif;margin:20px auto 0}
-main>#kirche:not(#start){display:grid;grid-template-columns:45% 55%;align-items:center;padding:0;background:#f6e5dc}
-#kirche figure{grid-column:2;grid-row:1;mix-blend-mode:multiply}
+main>#kirche:not(#start){display:grid;grid-template-columns:45% 55%;align-items:center;padding:0}
+#kirche figure{grid-column:2;grid-row:2;mix-blend-mode:multiply}
 #kirche img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain}
 #kirche h2{font-size:clamp(34px,4vw,82px);hyphens:manual}
 .place figure{overflow:hidden}
 .place>div,#ort>div{padding:65px 8%}
 .place .action{margin-top:30px}
-#dresscode{background:#efd5ce}
 #dresscode em{display:block;font-size:1.4em;margin-top:18px}
 @media(max-width:760px){
  header{padding:14px 4%}
@@ -211,7 +208,6 @@ ol{margin:0;padding:0;list-style:none}
 @media(prefers-reduced-motion:no-preference){.open .close{animation:appear .35s 1.65s both}}
 
 /* Fotostrecke */
-#wir{background:linear-gradient(125deg,#ecd0c6,#f6e5db)}
 .spread{max-width:1070px;margin:auto;display:grid;grid-template-columns:47% 45%;grid-template-rows:auto 1fr;column-gap:8%;text-align:left}
 .intro{grid-column:2;align-self:end;margin-top:8%}
 .intro h2{font-style:normal;font-size:clamp(64px,7vw,100px);line-height:.9;letter-spacing:-.05em}
@@ -232,7 +228,6 @@ ol{margin:0;padding:0;list-style:none}
 .controls i{display:block;width:33.333%;height:2px;background:#783b3e;transform:translateX(calc(100% * var(--chapter,0)));transition:transform .65s ease}
 main>#wir:not(#start) p.note{font-size:13px;margin:0}
 /* Seidenmuster */
-#dresscode{background:linear-gradient(#f6e5dc,#efd5ce)}
 #dresscode p em{text-wrap:balance}
 .fabric{max-width:930px;margin:54px auto 0}
 .fabric small{display:flex;align-items:center;gap:18px}
@@ -273,7 +268,6 @@ main>#wir:not(#start) p.note{font-size:13px;margin:0}
 }
 
 /* Persönliche Rückmeldung */
-#antwort{background:linear-gradient(155deg,#f1d8d1,#e8c1b6)}
 .response{max-width:570px;margin:34px auto 0;padding:clamp(20px,4vw,48px);background:#fffaf2;box-shadow:0 12px 35px #68251712;text-align:left;font:15px/1.5 Arial,sans-serif}
 .response [hidden]{display:none}
 .response fieldset{margin:0;padding:0;border:0;min-width:0}
@@ -314,4 +308,93 @@ main>#wir:not(#start) p.note{font-size:13px;margin:0}
  .response .decision{gap:7px}
  .response .remove{font-size:12px}
  #draft{padding:14px}
+}
+
+/* V8 – Durchgehender Papiergrund */
+:root{--paper:#fbf5eb;--rose:#925b52;--hairline:#98645166}
+body{background:var(--paper)}
+main{overflow:clip;isolation:isolate;position:relative;background:var(--paper)}
+main:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-3;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' d='M0 0h164v164H0z'/%3E%3C/svg%3E")}
+main>section:not(#start){position:relative;padding-block:clamp(64px,7vw,114px)}
+main>section:not(#start)>small,.place small,.intro small{color:#80483f;letter-spacing:.24em}
+#start:after{content:'';position:absolute;inset:auto 0 -1px;height:clamp(8px,1.3vw,23px);background:var(--paper);clip-path:polygon(0 40%,7% 26%,15% 49%,23% 32%,32% 65%,44% 34%,52% 62%,63% 31%,70% 59%,81% 23%,91% 56%,100% 30%,100% 100%,0 100%);pointer-events:none}
+header.scrolled{background:#fbf5ebf0}
+nav a{position:relative;display:grid;align-items:center;min-height:44px}
+nav a:after{content:'';position:absolute;inset:auto 0 5px;height:1px;background:var(--rose);transform:scaleX(0);transition:transform .4s}
+nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
+nav a:hover{text-decoration:none}
+.action{border-color:var(--hairline);font-size:11px;letter-spacing:.16em}
+.date{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px auto 30px}
+.date span{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;min-width:80px}
+.date b{font:italic 48px/1 Wedding,serif;border-inline:1px solid var(--hairline);padding:0 20px 5px}
+.sprig,.wash{position:absolute;pointer-events:none;z-index:-1;mix-blend-mode:multiply}
+.wash{inset:-14% -12%;background:url(aquarell.webp) center/100% 100% no-repeat;opacity:.75;transform:rotate(-5deg);mask-image:radial-gradient(ellipse,#000 42%,transparent 72%)}
+.sprig{width:clamp(200px,29vw,520px);aspect-ratio:4/5;background:url(lisianthus.webp) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent);filter:saturate(.76)}
+.sprig.left{left:-6%;bottom:-24%;rotate:9deg}
+.sprig.right{right:-10%;top:0;rotate:183deg;width:clamp(180px,26vw,480px)}
+.sprig.edge{right:-8%;top:-9%;transform:scaleX(-1);rotate:-6deg;width:clamp(160px,24vw,390px)}
+.sprig.reply-flower{top:-11%;left:-6%;rotate:6deg}
+#wir:before,#dresscode:before,#antwort:before{content:'';position:absolute;inset:-14% 0;z-index:-2;pointer-events:none;background:linear-gradient(transparent,#f3dbd1b3 30%,#f0cec396 62%,transparent)}
+#dresscode .wash{rotate:173deg;opacity:.52}
+main>#antwort:before{inset:-10% 0 0;background:linear-gradient(transparent,#f2d5cbad 35%,#eac2b5)}
+.album{box-shadow:0 22px 40px -20px #481e1f70;outline:1px solid #fff9efb0;outline-offset:-10px}
+#wir .album.reveal{clip-path:inset(0 0 18%);transition:clip-path 1.15s cubic-bezier(.2,.8,.25,1),opacity .85s;translate:none}
+#wir .album.visible{clip-path:inset(-50px)}
+.chapters.reveal{transition-delay:.12s}
+#tag{background:radial-gradient(ellipse 52% 30% at 0% 50%,#ecc7b950,transparent),radial-gradient(ellipse 52% 30% at 100% 80%,#eec7b952,transparent)}
+#tag li{min-height:225px}
+#tag li small{display:block;color:#805047;margin-bottom:12px}
+#tag li p,.travel{color:#5d413a}
+#tag .marker{box-shadow:0 0 0 4px var(--paper)}
+#kirche,#ort{max-width:1360px;margin:auto}
+.place .destinations{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:20px;padding:14px 0 36px}
+.destinations a{font:italic 30px Wedding;min-width:82px;padding:6px 0}
+.destinations svg{width:90px;fill:none;stroke:var(--rose);stroke-width:1}
+#ort figure img{mask-image:radial-gradient(ellipse 66% 63%,#000 55%,transparent 86%)}
+#kirche img{max-height:650px;mask-image:linear-gradient(transparent,#000 4% 91%,transparent),linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask-composite:intersect}
+#ort figure{isolation:auto;mix-blend-mode:multiply}
+#ort figure img{mix-blend-mode:normal}
+.place>div:not(.destinations),#ort>div{padding-inline:7%}
+#dresscode em{color:#71373a}
+#fragen details:last-of-type{border-bottom:1px solid var(--hairline)}
+summary{gap:12px}
+summary:after{content:"";width:16px;height:16px;flex-shrink:0;background:linear-gradient(var(--rose),var(--rose)) center/100% 1px no-repeat,linear-gradient(var(--rose),var(--rose)) center/1px 100% no-repeat;transition:rotate .35s}
+details[open] summary:after{content:"";rotate:45deg}
+.response{position:relative;margin-top:62px;outline:1px solid #b2725e55;outline-offset:-9px;padding-top:50px}
+.emboss{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:#fffaf2;border:1px solid #c7917c;color:#8f5247;border-radius:50%;width:62px;height:62px;display:grid;place-items:center}
+.emboss .logo{font-size:32px;margin-top:-5px}
+footer{padding:130px 20px 72px;background:linear-gradient(#eac2b5 0%,#844f4566 37%,#39171cbd 80%),url(remstal.webp) center 70%/cover}
+footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
+@media(max-width:1050px){
+ .sprig.left,.sprig.reply-flower{left:-11%}
+ .sprig.right,.sprig.edge{right:-13%}
+ #kirche h2{font-size:4.35vw}
+}
+@media(max-width:760px){
+ .sprig.left{width:33vw;left:-9%;bottom:-18%}
+ .sprig.right{width:28vw;right:-12%;top:1%}
+ .sprig.edge{right:-10%;top:-3%;width:35vw}
+ .sprig.reply-flower{width:28vw;left:-9%;top:-7%}
+ .wash{inset:-9% -48%}
+ .place .destinations{gap:12px;padding:0 0 12px}
+ .destinations a{font-size:27px}
+ .destinations svg{width:64px}
+ #kirche img{max-height:385px}
+ #kirche h2{font-size:9.6vw}
+ main>#tag:not(#start){padding-bottom:40px}
+ #tag li,#tag li:nth-child(even){min-height:0;padding:24px 0 24px 12%;align-items:start;text-align:left}
+ #tag li .art{width:91px}
+ #tag li small{margin:8px 0 0}
+ #tag h3{margin:9px 0}
+ #tag li .textlink{margin:10px 0 0;padding:6px 0}
+ .trail{width:7%;left:0}
+ .rail{width:7%}
+ .date{gap:10px}
+ .date b{padding-inline:13px;font-size:43px}
+ main>#antwort:not(#start){padding-block:70px 48px}
+ .response{padding:44px 21px 24px}
+ .response .decision span{font-size:clamp(17px,5vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #wir .album.reveal{clip-path:none}
 }
