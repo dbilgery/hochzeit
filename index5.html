@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=3">
+<link rel="stylesheet" href="milo5.css?v=4">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -153,10 +153,10 @@ if ('IntersectionObserver' in window) {
    <h2 class="verse"><span>Unsere</span> <em>Geschichte</em></h2>
   </div>
   <button class="album" id="album" aria-haspopup="dialog" aria-label="Foto vergrößern">
-   <span class="print current" data-title="Das erste Treffen" data-note="Ein kleiner Anfang" data-copy="Hätten wir damals geahnt, dass wir einmal zusammen unsere Hochzeit planen würden?" data-alt="Zwei Menschen halten sich an den Händen"></span>
-   <span class="print" data-title="Unser gemeinsamer Weg" data-note="Seite an Seite" data-copy="Am liebsten sind uns die ganz gewöhnlichen Tage. Hauptsache, wir verbringen sie zusammen." data-alt="Ein Paar in den Weinbergen"></span>
-   <span class="print" data-title="Das erste Ja" data-note="Ein Wort genügt" data-copy="Ein Ja, das nur uns beiden gehörte. Das nächste möchten wir mit euch teilen." data-alt="Zwei Gläser beim Anstoßen"></span>
-   <span class="print" data-title="Für immer" data-note="24. Juli 2027" data-copy="Erst unser Ja in Kemnat. Dann ein langer Sommerabend mit euch im Remstal." data-alt="Festlich gedeckte Tafel im MILO"></span>
+   <span class="print current" data-title="Das erste Treffen" data-note="Du und ich" data-copy="Damals wussten wir nur eins. Wir wollten uns unbedingt wiedersehen." data-alt="Zwei Menschen halten sich an den Händen"></span>
+   <span class="print" data-title="Unser gemeinsamer Weg" data-note="Seite an Seite" data-copy="Aus „Wann sehen wir uns wieder?“ wurde irgendwann „Was kochen wir heute Abend?“" data-alt="Ein Paar in den Weinbergen"></span>
+   <span class="print" data-title="Das erste Ja" data-note="Auf uns!" data-copy="Ein Ja, ganz für uns. Beim nächsten möchten wir euch alle dabeihaben." data-alt="Zwei Gläser beim Anstoßen"></span>
+   <span class="print" data-title="Für immer" data-note="24. Juli 2027" data-copy="Von Kemnat bis zum letzten Tanz im MILO schreiben wir dieses Kapitel mit euch." data-alt="Festlich gedeckte Tafel im MILO"></span>
    <svg class="enlarge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
   </button>
   <div class="chapters">
@@ -167,18 +167,23 @@ if ('IntersectionObserver' in window) {
    </div>
    <div class="controls">
     <button aria-controls="album" aria-label="Vorheriges Kapitel"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2L9 1M2 8l7 7"/></svg></button>
-    <span aria-hidden="true"><i></i></span>
+    <div class="storyRail" role="group" aria-label="Kapitel auswählen">
+     <svg aria-hidden="true" viewBox="0 0 200 44" preserveAspectRatio="none"><path pathLength="1" d="M25 22 C40 -2 58 45 75 22 S103 9 125 22 S157 39 175 22"/></svg>
+    </div>
     <button aria-controls="album" aria-label="Nächstes Kapitel"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8H30L23 1M30 8l-7 7"/></svg></button>
    </div>
-   <a class="toDay" href="#tag" hidden>Weiter zu unserem Tag <span aria-hidden="true">↓</span></a>
-   <p class="note">Beispielbilder und Texte zur Vorschau.</p>
+   <div class="afterAlbum">
+    <a class="toDay" href="#tag" hidden>Weiter zu unserem Tag <svg aria-hidden="true" viewBox="0 0 20 24"><path d="M10 1v21m-7-7 7 7 7-7"/></svg></a>
+   </div>
+   <p class="note">Vorschau mit Beispielbildern und Texten</p>
   </div>
  </div>
 </section>
-<dialog id="viewer" aria-label="Fotoalbum · Beispielbilder">
+<dialog id="viewer" aria-label="Unsere Geschichte · Vorschau mit Beispielbildern und Texten">
  <button class="dismiss" aria-label="Fotoansicht schließen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
  <div class="zoomPhoto" role="img"></div>
  <div class="zoomTitle" aria-live="polite"></div>
+ <p class="zoomMemory"></p>
 </dialog>
 <section id="tag">
 
@@ -539,7 +544,7 @@ if('IntersectionObserver' in window && !motion.matches){
 
 </script>
 
-<script src="album.js?v=13.3"></script>
+<script src="album5.js?v=1"></script>
 <script src="invite.js?v=13.7"></script>
 <script>
 if(window.invitation?.single)hero.querySelector('.toast span').textContent='Wir haben dir';
