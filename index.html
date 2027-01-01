@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3e2d9">
+<title>Sophie &amp; Dominik · 24. Juli 2027</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
+  <nav><a href="#fest">Unser Fest</a><a href="#ort">Anfahrt</a></nav>
+</header>
+<main>
+<section id="start" aria-label="Unsere Hochzeit">
+ <div class="stage">
+  <div class="card">
+   <button class="face front" aria-label="Einladung von Sophie und Dominik öffnen" aria-expanded="false">
+    <svg class="frame" viewBox="0 0 400 550" aria-hidden="true">
+     <path id="border" d="M44 16H356Q356 44 384 44V506Q356 506 356 534H44Q44 506 16 506V44Q44 44 44 16Z"/>
+     <use href="#border" transform="translate(6 8.25) scale(.97)"/>
+     <g id="vine" transform="translate(200 108)">
+      <path d="M5 4Q-38 -18 -54 -48M-17 -9Q-41 -8 -56 -22M-30 -18Q-28 -29 -35 -42"/>
+      <path d="M-19 -9Q-11 -22 -23 -33Q-28 -19 -19 -9ZM-37 -25Q-57 -25 -63 -40Q-46 -39 -37 -25ZM-48 -39Q-44 -54 -59 -62Q-61 -49 -48 -39ZM-34 -11Q-50 0 -62 -7Q-46 -15 -34 -11ZM-9 -4Q-24 8 -34 3Q-27 -6 -9 -4Z"/>
+      <circle cx="-36" cy="-45" r="3"/><circle cx="-59" cy="-24" r="3"/>
+     </g>
+     <use href="#vine" transform="translate(400 0) scale(-1 1)"/>
+     <path d="M200 86Q178 70 200 53Q222 70 200 86ZM200 86V54M200 66Q185 55 182 67Q181 80 200 86Q219 80 218 67Q215 55 200 66"/>
+    </svg>
+    <small>Wir heiraten</small>
+    <em>Sophie</em><i>&amp;</i><em>Dominik</em>
+    <strong>24. Juli 2027</strong>
+    <small>Remshalden</small>
+    <span class="seal" aria-hidden="true"><span class="logo">S<span>D</span></span></span>
+   </button>
+   <div class="face back" inert>
+    <button class="close" aria-label="Einladung schließen">×</button>
+    <small>Für euch</small>
+    <h1>Ihr Lieben,</h1>
+    <p>wir sagen Ja! Und wenn wir uns vorstellen, wie wir an diesem Sommerabend an einer langen Tafel sitzen, lachen und anstoßen, dann sitzt ihr mit uns am Tisch.</p>
+    <p>Feiert mit uns am 24. Juli 2027<br>im MILO in Remshalden.</p>
+    <em>Sophie &amp; Dominik</em>
+    <a href="#fest">Zum Fest ↓</a>
+   </div>
+  </div>
+ </div>
+ <button class="hint">Einladung öffnen</button>
+</section>
+<section id="fest">
+ <small>Samstag · 24. Juli 2027</small>
+ <h2>Unser Fest</h2>
+ <p>Ein Sommertag im Remstal, unsere liebsten Menschen und eine volle Tanzfläche. Wir freuen uns auf euch!</p>
+ <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics">Im Kalender speichern</a>
+ <div id="ort">
+  <small>Hier feiern wir</small>
+  <h2>MILO</h2>
+  <p>Hölzlestraße 17<br>73630 Remshalden</p>
+  <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noopener noreferrer">Route planen ↗</a>
+ </div>
+ <a class="logo" href="#start" aria-label="Zum Anfang">S<span>D</span></a>
+</section>
+</main>
+<script>
+const stage=document.querySelector('.stage'), card=stage.firstElementChild;
+const front=card.querySelector('.front'), back=card.querySelector('.back');
+const closeButton=back.querySelector('button'), hint=document.querySelector('.hint');
+function flip(){
+ const open=card.classList.toggle('open');
+ front.inert=open;
+ back.inert=!open;
+ front.setAttribute('aria-expanded',open);
+ hint.textContent=open?'Einladung schließen':'Einladung öffnen';
+ (open?closeButton:front).focus({preventScroll:true});
+}
+for(const button of [front,closeButton,hint]) button.onclick=flip;
+document.onkeydown=e=>{if(e.key==='Escape' && front.inert) flip()};
+stage.onpointermove=e=>{
+ if(e.pointerType!=='mouse')return;
+ const r=stage.getBoundingClientRect();
+ stage.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*11+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*11+'deg)';
+};
+stage.onpointerleave=()=>stage.style.transform='';
+</script>
+</html>
