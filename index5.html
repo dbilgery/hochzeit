@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=1">
+<link rel="stylesheet" href="milo5.css?v=2">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -33,7 +33,7 @@ if ('IntersectionObserver' in window) {
    }
  },{rootMargin:'850px 0px'});
  document.addEventListener('DOMContentLoaded',()=>{
-   document.querySelectorAll('#fest,#tag,#dresscode').forEach(section=>nearby.observe(section));
+   document.querySelectorAll('#fest,#wir,#tag,#dresscode').forEach(section=>nearby.observe(section));
  });
  document.documentElement.classList.add('defer-art');
 }
@@ -48,7 +48,7 @@ if ('IntersectionObserver' in window) {
    <g mask="url(#inkS)"><path transform="translate(0 685) scale(1 -1)" d="M183 -12Q151 -12 119.5 -4.5Q88 3 53 22Q49 25 47.5 29.5Q46 34 47 41L61 173Q61 178 66.5 178.0Q72 178 72 173Q73 130 86.5 91.0Q100 52 130.0 28.0Q160 4 208 4Q238 4 265.5 15.5Q293 27 314.0 52.5Q335 78 342 121Q351 167 336.5 199.5Q322 232 294.0 256.5Q266 281 234 302Q203 324 175.5 347.5Q148 371 133.5 403.0Q119 435 127 481Q138 533 169.0 567.5Q200 602 243.0 619.0Q286 636 330 636Q355 636 382.0 630.5Q409 625 438 612Q451 605 450 595L437 484Q437 480 431.5 480.0Q426 480 425 484Q423 517 413.0 548.5Q403 580 380.0 600.5Q357 621 314 621Q275 621 249.5 604.0Q224 587 209.5 561.5Q195 536 190 508Q182 467 196.5 437.5Q211 408 238.0 386.0Q265 364 296 342Q329 321 358.0 296.5Q387 272 403.0 238.5Q419 205 411 158Q403 111 374.0 72.5Q345 34 297.0 11.0Q249 -12 183 -12Z"/></g>
    <g mask="url(#inkD)"><path transform="translate(312 855) scale(1 -1)" d="M236 -4Q212 -4 177.0 -1.0Q142 2 113 2Q82 2 57.0 1.0Q32 0 11 0Q8 0 8.0 6.0Q8 12 11 12Q42 12 59.0 17.0Q76 22 84.0 37.0Q92 52 97 81L179 544Q187 587 175.5 600.0Q164 613 118 613Q116 613 116.0 619.0Q116 625 118 625Q139 625 165.5 623.5Q192 622 222 622Q249 622 280.0 624.5Q311 627 335 627Q427 627 490.0 587.5Q553 548 580.0 479.0Q607 410 591 323Q578 248 543.5 187.5Q509 127 459.5 84.5Q410 42 352.5 19.0Q295 -4 236 -4ZM230 10Q300 10 359.5 43.5Q419 77 460.5 142.5Q502 208 519 301Q531 364 524.5 420.0Q518 476 495.5 519.5Q473 563 433.5 588.0Q394 613 338 613Q288 613 266.0 599.5Q244 586 236 542L157 92Q149 50 162.5 30.0Q176 10 230 10Z"/></g>
   </svg></a>
-  <nav><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Antwort</a></nav>
+  <nav><a href="#wir">Unsere Geschichte</a><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Antwort</a></nav>
  <button type="button" class="menu-toggle" aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">Menü<span></span></button>
  <span class="progress"></span>
 </header>
@@ -58,7 +58,7 @@ if ('IntersectionObserver' in window) {
   <div class="menu-signature"><a href="#start">Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
   <nav aria-label="Hochzeit">
    <a href="#fest">Unser Fest</a>
-   
+   <a href="#wir">Unsere Geschichte</a>
    <a href="#tag">Ablauf</a>
    <a href="#kirche">Anfahrt</a>
    <a href="#dresscode">Dresscode</a>
@@ -69,10 +69,7 @@ if ('IntersectionObserver' in window) {
 </dialog>
 <main>
 <section id="start" aria-label="Unsere Hochzeit">
- <div class="room" aria-hidden="true"><img class="show" src="tafel.avif" fetchpriority="high" alt=""><img src="saal.avif" alt=""><img src="lounge.avif" alt=""></div>
- <div class="editions" aria-label="MILO-Fotos">
-  <button type="button" aria-label="Vorheriges Hintergrundbild">←</button><span aria-live="polite">01 / 03</span><button type="button" aria-label="Nächstes Hintergrundbild">→</button>
- </div>
+ <div class="room" aria-hidden="true"><img src="tafel.avif" fetchpriority="high" alt=""></div>
  <span class="byline">MILO · Remshalden</span>
  <div class="stage">
   <div class="card">
@@ -109,12 +106,56 @@ if ('IntersectionObserver' in window) {
  <button class="hint" aria-controls="brief" aria-expanded="false">Einladung öffnen</button>
 </section>
 <section id="fest">
- <small id="days">Samstag · 24. Juli 2027</small>
- <h2>Ein Samstag <em>im Juli.</em></h2>
- <p>Die Kirchentür geht auf. Wir drehen uns um und sehen euch. Das ist einer dieser Momente, auf die wir uns jetzt schon freuen.</p>
- <time class="date" datetime="2027-07-24"><span>Samstag</span><b>24</b><span>Juli 2027</span></time>
- <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics?v=3">Im Kalender speichern</a>
+ <div class="vow">
+  <small>Wir heiraten</small>
+  <h2>Ein Samstag <em>im Juli.</em></h2>
+  <p>Die Kirchentür geht auf. Wir drehen uns um und sehen euch. Das ist einer dieser Momente, auf die wir uns jetzt schon freuen.</p>
+ </div>
+ <div class="july">
+  <small id="days">Samstag · 24. Juli 2027</small>
+  <time class="date" datetime="2027-07-24" aria-label="Samstag, 24. Juli 2027">Juli <em>2027</em></time>
+  <div class="month" aria-hidden="true">
+   <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+   <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><b>24<svg viewBox="0 0 60 52" aria-hidden="true"><path pathLength="1" d="M44 6C27-2 2 12 3 32S45 56 55 29C64 5 35 1 19 10"/></svg></b><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i>31</i>
+  </div>
+  <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics?v=3">Im Kalender speichern <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V11M3 6L8 11L13 6M1 14H15"/></svg></a>
+ </div>
 </section>
+<section id="wir">
+
+ <div class="spread" role="region" aria-label="Fotostrecke mit Beispielbildern" aria-roledescription="Karussell">
+  <div class="intro">
+   <small>Sophie &amp; Dominik</small>
+   <h2 class="verse"><span>Unsere</span> <em>Geschichte</em></h2>
+  </div>
+  <button class="album" id="album" aria-haspopup="dialog" aria-label="Foto vergrößern">
+   <span class="print current" data-title="Das erste Treffen" data-note="Ein kleiner Anfang" data-copy="Hätten wir damals geahnt, dass wir einmal zusammen unsere Hochzeit planen würden?" data-alt="Zwei Menschen halten sich an den Händen"></span>
+   <span class="print" data-title="Unser gemeinsamer Weg" data-note="Seite an Seite" data-copy="Am liebsten sind uns die ganz gewöhnlichen Tage. Hauptsache, wir verbringen sie zusammen." data-alt="Ein Paar in den Weinbergen"></span>
+   <span class="print" data-title="Das erste Ja" data-note="Ein Wort genügt" data-copy="Ein Ja, das nur uns beiden gehörte. Das nächste möchten wir mit euch teilen." data-alt="Zwei Gläser beim Anstoßen"></span>
+   <span class="print" data-title="Für immer" data-note="24. Juli 2027" data-copy="Erst unser Ja in Kemnat. Dann ein langer Sommerabend mit euch im Remstal." data-alt="Festlich gedeckte Tafel im MILO"></span>
+   <svg class="enlarge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+  </button>
+  <div class="chapters">
+   <div aria-live="polite" aria-atomic="true">
+    <small id="number">Kapitel 01 / 04</small>
+    <h3 id="caption">Das erste Treffen</h3>
+    <div class="memory"></div>
+   </div>
+   <div class="controls">
+    <button aria-controls="album" aria-label="Vorheriges Kapitel"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2L9 1M2 8l7 7"/></svg></button>
+    <span aria-hidden="true"><i></i></span>
+    <button aria-controls="album" aria-label="Nächstes Kapitel"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8H30L23 1M30 8l-7 7"/></svg></button>
+   </div>
+   <a class="toDay" href="#tag" hidden>Weiter zu unserem Tag <span aria-hidden="true">↓</span></a>
+   <p class="note">Beispielbilder und Texte zur Vorschau.</p>
+  </div>
+ </div>
+</section>
+<dialog id="viewer" aria-label="Fotoalbum · Beispielbilder">
+ <button class="dismiss" aria-label="Fotoansicht schließen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+ <div class="zoomPhoto" role="img"></div>
+ <div class="zoomTitle" aria-live="polite"></div>
+</dialog>
 <section id="tag">
 
  <small>Unser Ablauf</small>
@@ -360,7 +401,7 @@ const header=document.querySelector('header');
 const hero=document.querySelector('#start');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const menuLinks=[...document.querySelectorAll('header nav a')];
-const regions=[...document.querySelectorAll('#tag,#kirche,#dresscode,#fragen,#antwort')];
+const regions=[...document.querySelectorAll('#wir,#tag,#kirche,#dresscode,#fragen,#antwort')];
 let currentSection;
 function markSection(){
  const line=Math.max(100,innerHeight*.28);
@@ -428,13 +469,14 @@ if('IntersectionObserver' in window && !motion.matches){
    observer.unobserve(entry.target);
   }
  },{rootMargin:'0px 0px -5% 0px'});
- document.querySelectorAll('h2, footer em, .look, .fabric, li, .place figure, .directions>small, .directions>p:not(.travel), #dresscode p').forEach(el=>{
+ document.querySelectorAll('h2, footer em, .july, .album, .chapters, .look, .fabric, li, .place figure, .directions>small, .directions>p:not(.travel), #dresscode p').forEach(el=>{
   el.classList.add('reveal');observer.observe(el);
  });
 }
 
 </script>
 
+<script src="album.js?v=13.3"></script>
 <script src="invite.js?v=13.7"></script>
 <script>
 const tracks=[];
@@ -487,33 +529,6 @@ function turnInvitation(open){
 motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
-
-(()=>{
- const bg=document.querySelector('.room'), images=bg.querySelectorAll('img'),counter=document.querySelector('.editions span');
- let i=0;
- function slide(delta){
-  i=(i+delta+images.length)%images.length;
-  images.forEach((img,n)=>img.classList.toggle('show',n===i));
-  counter.textContent='0'+(i+1)+' / 03';
- }
- document.querySelectorAll('.editions button').forEach((button,j)=>button.onclick=()=>slide(j?1:-1));
- let start,swiped=0;
- hero.addEventListener('pointerdown',e=>{
-   if(e.isPrimary && !e.target.closest('.back,.editions,.hint'))start={x:e.clientX,y:e.clientY,id:e.pointerId};
- });
- hero.addEventListener('pointercancel',()=>start=null);
- hero.addEventListener('pointerup',e=>{
-   if(!start||start.id!==e.pointerId)return;
-   const dx=e.clientX-start.x,dy=e.clientY-start.y;
-   start=null;
-   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6){
-    swiped=performance.now();slide(dx<0?1:-1);
-   }
- });
- front.addEventListener('click',e=>{
-   if(e.detail&&swiped&&performance.now()-swiped<350)e.stopImmediatePropagation();
- },true);
-})();
 </script>
 <script src="rsvp.js?v=13.3"></script>
 
