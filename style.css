@@ -185,11 +185,6 @@ ol{margin:0;padding:0;list-style:none}
 .intro{grid-column:2;align-self:end;margin-top:8%}
 .intro h2{font-style:normal;font-size:clamp(64px,7vw,100px);line-height:.9;letter-spacing:-.05em}
 .intro em{display:block;color:#894d4a;padding-left:.6em}
-.album{grid-area:1/1/3/2;position:relative;overflow:hidden;aspect-ratio:3/4;align-self:center;background:#e4cfc5}
-.album>div{position:absolute;inset:0;background:url(momente.webp) left center/304% 100%;opacity:0;transform:scale(1.055);transition:opacity .7s ease,transform 1.2s ease}
-.album>div:nth-child(2){background-position:center}
-.album>div:last-child{background-position:right}
-.album>div.current{opacity:1;transform:scale(1)}
 .chapters{align-self:center;padding:20px 0}
 .chapters small{color:#7d4946}
 .chapters h3{margin:12px 0 20px;font:italic clamp(28px,3.2vw,45px)/1.1 Wedding;letter-spacing:-.035em}
@@ -198,7 +193,7 @@ ol{margin:0;padding:0;list-style:none}
 .controls button:focus-visible,.controls button:hover{background:#622f32;color:#fff4ea}
 .controls svg{width:24px;stroke:currentColor;fill:none;stroke-width:1.4}
 .controls span{flex:1;background:#89594c44;height:1px}
-.controls i{display:block;width:33.333%;height:2px;background:#783b3e;transform:translateX(calc(100% * var(--chapter,0)));transition:transform .65s ease}
+.controls i{display:block;width:25%;height:2px;background:#783b3e;transform:translateX(calc(100% * var(--chapter,0)));transition:transform .65s ease}
 main>#wir:not(#start) p.note{font-size:13px;margin:0}
 /* Seidenmuster */
 #dresscode p em{text-wrap:balance}
@@ -310,9 +305,6 @@ nav a:hover{text-decoration:none}
 #wir:before,#dresscode:before,#antwort:before{content:'';position:absolute;inset:-14% 0;z-index:-2;pointer-events:none;background:linear-gradient(transparent,#f3dbd1b3 30%,#f0cec396 62%,transparent)}
 #dresscode .wash{rotate:173deg;opacity:.52}
 main>#antwort:before{inset:-10% 0 0;background:linear-gradient(transparent,#f2d5cbad 35%,#eac2b5)}
-.album{box-shadow:0 22px 40px -20px #481e1f70;outline:1px solid #fff9efb0;outline-offset:-10px}
-#wir .album.reveal{clip-path:inset(0 0 18%);transition:clip-path 1.15s cubic-bezier(.2,.8,.25,1),opacity .85s;translate:none}
-#wir .album.visible{clip-path:inset(-50px)}
 .chapters.reveal{transition-delay:.12s}
 #tag{background:radial-gradient(ellipse 52% 30% at 0% 50%,#ecc7b950,transparent),radial-gradient(ellipse 52% 30% at 100% 80%,#eec7b952,transparent)}
 #tag li{min-height:225px}
@@ -369,7 +361,7 @@ footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
  .response .decision span{font-size:clamp(17px,5vw,22px)}
 }
 @media(prefers-reduced-motion:reduce){
- #wir .album.reveal{clip-path:none}
+
 }
 
 /* V9 — Landschaft, Siegel und Brief */
@@ -558,8 +550,75 @@ header .logo mask path{fill:none;stroke:white;stroke-width:210;stroke-linecap:ro
  .front:active .wax{scale:.95;filter:drop-shadow(0 2px 2px #481e1f70)}
 }
 @media screen{
- .defer-art #wir:not(.nearby) .album>div,
+ .defer-art #wir:not(.nearby) .print:before,
  .defer-art #tag:not(.nearby) .scene,
  .defer-art #tag:not(.nearby) .chapel:before,
  .defer-art #dresscode:not(.nearby) .palette figure div:before{background-image:none}
+}
+
+/* Album */
+.album,.zoomPhoto{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.album{grid-area:1/1/3/2;position:relative;display:block;width:93%;margin:auto;aspect-ratio:3/4;align-self:center;perspective:1150px;container-type:inline-size;cursor:zoom-in;rotate:-2deg;isolation:isolate}
+.print{position:absolute;inset:0;display:flex;align-items:end;justify-content:space-between;padding:3.4% 5%;pointer-events:none;background:#fffaf0;color:#69403c;box-shadow:0 2px 3px #411c151c,0 16px 34px -11px #57282047;opacity:0;transform-origin:50% 85%}
+.print:before,.zoomPhoto{background:#e8c7b1 url(momente.webp) left center/304% 100% no-repeat}
+.print:before{content:"";position:absolute;inset:2.6% 3.5% 12.5%}
+.print:nth-child(2):before,.zoomPhoto[data-index="1"]{background-position:center}
+.print:nth-child(3):before,.zoomPhoto[data-index="2"]{background-position:right}
+.print:nth-child(4):before,.zoomPhoto[data-index="3"]{background:url(remstal.webp) center/cover}
+.print.current{opacity:1;z-index:2}
+.print.under{opacity:1;transform:rotate(5deg) scale(.99);z-index:1}
+.print span{font:italic 6.6cqw/1.5 Wedding,serif}
+.print svg{width:21%;fill:none;stroke:#9c4a4b;stroke-width:1.55}
+.enlarge,.dismiss{position:absolute;width:44px;height:44px;display:grid;place-items:center;z-index:5;right:6%;top:4.5%;color:white;background:#2c111459;backdrop-filter:blur(8px);border-radius:50%;pointer-events:none}
+.enlarge,.dismiss svg{fill:none;stroke:currentColor;stroke-width:1.4;padding:11px}
+.dismiss svg{width:44px}
+.album:focus-visible,.dismiss:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.spread .intro{margin:0}
+.spread .intro h2{margin-bottom:20px}
+.chapters{align-self:start;padding:14px 0 0}
+.chapters h3{margin:10px 0 12px;font-size:clamp(28px,3vw,42px)}
+.memory{max-width:39ch;min-height:4.35em;font:clamp(19px,1.56vw,23px)/1.45 Wedding,serif;text-wrap:pretty}
+.controls{margin:18px 0 15px}
+.toDay:not([hidden]){display:inline-block;font:italic 22px Wedding,serif;border-bottom:1px solid var(--hairline);margin:0 0 14px;padding-block:6px}
+.toDay span{font:16px Arial,sans-serif;margin-left:8px}
+html:has(#viewer[open]){overflow:hidden}
+#viewer{margin:auto;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:transparent;color:#fff4ea;padding:0;border:0;text-align:center;overflow:auto;overscroll-behavior:contain}
+#viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}
+#viewer::backdrop{background:#281617f5;backdrop-filter:blur(14px)}
+#viewer .dismiss{pointer-events:auto;top:max(10px,env(safe-area-inset-top));right:12px;background:#ffffff14}
+.zoomPhoto{flex:none;width:min(92vw,calc((100dvh - 196px)*.75),680px);aspect-ratio:3/4;box-shadow:0 16px 42px #19090955}
+.zoomTitle{font:italic clamp(22px,4vw,36px) Wedding,serif;margin-top:16px}
+#viewer .controls{width:min(78vw,340px);margin:14px auto 0}
+#viewer .controls button{border-color:#ffead580}
+#viewer .controls span{background:#ffead54d}
+#viewer .controls i{background:#ffead5}
+@media(max-width:760px){
+ .spread .intro h2{margin:10px auto 26px}
+ .album{width:min(74vw,35svh,310px)}
+ .chapters{padding-top:27px}
+ .chapters h3{margin:5px auto 7px;font-size:clamp(26px,7vw,32px)}
+ .memory{margin:auto;max-width:34ch;font-size:clamp(18px,4.85vw,21px);line-height:1.3;min-height:3.9em;text-wrap:balance}
+ .controls{margin:10px auto 12px}
+ .enlarge{width:36px;height:36px;padding:8px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #viewer[open]{display:grid;grid-template-columns:45% 45%;grid-template-rows:1fr 1fr;gap:12px}
+ .zoomPhoto{grid-row:1/3;width:min(100%,68dvh);justify-self:center}
+ .zoomTitle{align-self:end}
+ #viewer .controls{width:100%;align-self:start}
+}
+@media(prefers-reduced-motion:no-preference){
+ .album.visible .current svg path{stroke-dasharray:1;animation:draw 1.15s .26s both}
+ .enlarge{transition:scale .3s,background .3s}
+ .album:hover .enlarge{scale:1.08;background:#2c111490}
+ @supports (animation-timeline:view()){
+   #wir .wash{animation:driftWash linear both;animation-timeline:view()}
+   @keyframes driftWash{from{translate:0 -4%}to{translate:0 4%}}
+ }
+}
+#wir{scroll-margin-top:-48px}
+.print:not(:nth-child(4)):before{background-size:304% 109.5%}
+@media(max-width:760px){
+ #wir{scroll-margin-top:-52px}
+ .album{width:min(74vw,33svh,310px)}
 }

@@ -22,7 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -101,27 +101,36 @@ if ('IntersectionObserver' in window) {
  <div class="spread" role="region" aria-label="Fotostrecke mit Beispielbildern" aria-roledescription="Karussell">
   <div class="intro">
    <small>Sophie &amp; Dominik</small>
-   <h2>Wie alles <em>begann</em></h2>
+   <h2>Unsere <em>Geschichte</em></h2>
   </div>
-  <div class="album" id="album">
-   <div role="img" aria-label="Beispielbild eines Paars, das sich an den Händen hält" class="current"></div>
-   <div role="img" aria-hidden="true" aria-label="Beispielbild eines Paars in den Weinbergen"></div>
-   <div role="img" aria-hidden="true" aria-label="Beispielbild von zwei Sektgläsern beim Anstoßen"></div>
-  </div>
+  <button class="album" id="album" aria-haspopup="dialog" aria-label="Foto vergrößern">
+   <span class="print current" data-title="Das erste Treffen" data-note="Ein kleiner Anfang" data-copy="Hätten wir damals geahnt, dass wir einmal zusammen unsere Hochzeit planen würden?" data-alt="Zwei Menschen halten sich an den Händen"></span>
+   <span class="print" data-title="Unser gemeinsamer Weg" data-note="Seite an Seite" data-copy="Am liebsten sind uns die ganz gewöhnlichen Tage. Hauptsache, wir verbringen sie zusammen." data-alt="Ein Paar in den Weinbergen"></span>
+   <span class="print" data-title="Das erste Ja" data-note="Ein Wort genügt" data-copy="Ein Ja, das nur uns beiden gehörte. Das nächste möchten wir mit euch teilen." data-alt="Zwei Gläser beim Anstoßen"></span>
+   <span class="print" data-title="Für immer" data-note="24. Juli 2027" data-copy="Erst unser Ja in Kemnat. Dann ein langer Sommerabend mit euch im Remstal." data-alt="Aquarell des Remstals im Abendlicht"></span>
+   <svg class="enlarge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+  </button>
   <div class="chapters">
    <div aria-live="polite" aria-atomic="true">
-    <small id="number">Kapitel 01 / 03</small>
+    <small id="number">Kapitel 01 / 04</small>
     <h3 id="caption">Das erste Treffen</h3>
+    <div class="memory"></div>
    </div>
    <div class="controls">
     <button aria-controls="album" aria-label="Vorheriges Kapitel"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2L9 1M2 8l7 7"/></svg></button>
     <span aria-hidden="true"><i></i></span>
     <button aria-controls="album" aria-label="Nächstes Kapitel"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8H30L23 1M30 8l-7 7"/></svg></button>
    </div>
-   <p class="note">Beispielbilder · Unsere Fotos und Geschichten folgen.</p>
+   <a class="toDay" href="#tag" hidden>Weiter zu unserem Tag <span aria-hidden="true">↓</span></a>
+   <p class="note">Beispielbilder und Texte zur Vorschau.</p>
   </div>
  </div>
 </section>
+<dialog id="viewer" aria-label="Fotoalbum · Beispielbilder">
+ <button class="dismiss" aria-label="Fotoansicht schließen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+ <div class="zoomPhoto" role="img"></div>
+ <div class="zoomTitle" aria-live="polite"></div>
+</dialog>
 <section id="tag">
  <div class="sprig edge" aria-hidden="true"></div>
  <small>Samstag · 24. Juli 2027</small>
@@ -341,7 +350,7 @@ function flip(){
  (open?closeButton:front).focus({preventScroll:true});
 }
 for(const button of [front,closeButton,hint]) button.onclick=flip;
-document.onkeydown=e=>{if(e.key==='Escape' && front.inert) flip()};
+document.onkeydown=e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]') && front.inert) flip()};
 stage.onpointermove=e=>{
  if(e.pointerType!=='mouse')return;
  const r=stage.getBoundingClientRect();
@@ -515,41 +524,6 @@ if('IntersectionObserver' in window && !motion.matches){
  });
 }
 
-// The guest controls the pace. Touch gestures leave vertical scrolling intact.
-const spread=document.querySelector('.spread');
-const slides=[...spread.querySelectorAll('[role="img"]')];
-const captions=['Das erste Treffen','Unser gemeinsamer Weg','Das erste Ja'];
-let chapter=0;
-function turnPage(delta){
- chapter=(chapter+delta+slides.length)%slides.length;
- slides.forEach((slide,index)=>{
-  slide.classList.toggle('current',index===chapter);
-  slide.setAttribute('aria-hidden',index!==chapter);
- });
- spread.querySelector('#caption').textContent=captions[chapter];
- spread.querySelector('#number').textContent='Kapitel 0'+(chapter+1)+' / 03';
- spread.style.setProperty('--chapter',chapter);
-}
-spread.querySelectorAll('button').forEach((button,index)=>{
- button.addEventListener('click',()=>turnPage(index?1:-1));
-});
-spread.addEventListener('keydown',event=>{
- if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
-  event.preventDefault();
-  turnPage(event.key==='ArrowRight'?1:-1);
- }
-});
-let startTouch;
-spread.addEventListener('touchstart',event=>{
- startTouch=event.touches.length===1?event.touches[0]:null;
-},{passive:true});
-spread.addEventListener('touchend',event=>{
- if(!startTouch)return;
- const end=event.changedTouches[0], dx=end.clientX-startTouch.clientX;
- if(Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(end.clientY-startTouch.clientY))turnPage(dx<0?1:-1);
- startTouch=null;
-},{passive:true});
-
 // Timelines share one clock. Changing direction preserves the current pose.
 const tracks=[];
 const duration=2360;
@@ -602,7 +576,8 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="invite.js?v=12"></script>
-<script src="rsvp.js?v=12"></script>
+<script src="album.js?v=13"></script>
+<script src="invite.js?v=13"></script>
+<script src="rsvp.js?v=13"></script>
 </body>
 </html>
