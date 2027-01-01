@@ -4,11 +4,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3e2d9">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Sophie &amp; Dominik · 24. Juli 2027">
+<meta property="og:description" content="Wir heiraten! Von unserem Ja in Kemnat bis zum letzten Tanz im Remstal – wie schön, wenn ihr dabei seid.">
+<meta property="og:url" content="https://dbilgery.github.io/hochzeit/">
+<meta property="og:image" content="https://dbilgery.github.io/hochzeit/einladung.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Einladung zur Hochzeit von Sophie und Dominik am 24. Juli 2027">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="remstal.webp" as="image" fetchpriority="high">
+<link rel="preload" href="papier.webp" as="image" fetchpriority="high">
+<link rel="preload" href="CormorantGaramond_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=12">
+<script>
+if ('IntersectionObserver' in window) {
+ const nearby=new IntersectionObserver(entries=>{
+   for(const entry of entries) if(entry.isIntersecting){
+     entry.target.classList.add('nearby');
+     nearby.unobserve(entry.target);
+   }
+ },{rootMargin:'850px 0px'});
+ document.addEventListener('DOMContentLoaded',()=>{
+   document.querySelectorAll('#wir,#tag,#dresscode').forEach(section=>nearby.observe(section));
+ });
+ document.documentElement.classList.add('defer-art');
+}
+</script>
 <body>
 <header>
-  <a class="logo" href="#start" aria-label="Sophie und Dominik">S<span>D</span></a>
+  <a class="logo" href="#start" aria-label="Sophie und Dominik"><svg viewBox="0 0 960 920" aria-hidden="true" fill="currentColor">
+   <defs>
+    <mask id="inkS" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="760"><path pathLength="1" d="M430 215L435 95C235 -18 13 228 253 380S360 724 54 660L65 514"/></mask>
+    <mask id="inkD" maskUnits="userSpaceOnUse" x="300" y="150" width="680" height="800"><path pathLength="1" d="M341 855L431 816L530 251L430 235C1050 114 921 941 432 835"/></mask>
+   </defs>
+   <g mask="url(#inkS)"><path transform="translate(0 685) scale(1 -1)" d="M183 -12Q151 -12 119.5 -4.5Q88 3 53 22Q49 25 47.5 29.5Q46 34 47 41L61 173Q61 178 66.5 178.0Q72 178 72 173Q73 130 86.5 91.0Q100 52 130.0 28.0Q160 4 208 4Q238 4 265.5 15.5Q293 27 314.0 52.5Q335 78 342 121Q351 167 336.5 199.5Q322 232 294.0 256.5Q266 281 234 302Q203 324 175.5 347.5Q148 371 133.5 403.0Q119 435 127 481Q138 533 169.0 567.5Q200 602 243.0 619.0Q286 636 330 636Q355 636 382.0 630.5Q409 625 438 612Q451 605 450 595L437 484Q437 480 431.5 480.0Q426 480 425 484Q423 517 413.0 548.5Q403 580 380.0 600.5Q357 621 314 621Q275 621 249.5 604.0Q224 587 209.5 561.5Q195 536 190 508Q182 467 196.5 437.5Q211 408 238.0 386.0Q265 364 296 342Q329 321 358.0 296.5Q387 272 403.0 238.5Q419 205 411 158Q403 111 374.0 72.5Q345 34 297.0 11.0Q249 -12 183 -12Z"/></g>
+   <g mask="url(#inkD)"><path transform="translate(312 855) scale(1 -1)" d="M236 -4Q212 -4 177.0 -1.0Q142 2 113 2Q82 2 57.0 1.0Q32 0 11 0Q8 0 8.0 6.0Q8 12 11 12Q42 12 59.0 17.0Q76 22 84.0 37.0Q92 52 97 81L179 544Q187 587 175.5 600.0Q164 613 118 613Q116 613 116.0 619.0Q116 625 118 625Q139 625 165.5 623.5Q192 622 222 622Q249 622 280.0 624.5Q311 627 335 627Q427 627 490.0 587.5Q553 548 580.0 479.0Q607 410 591 323Q578 248 543.5 187.5Q509 127 459.5 84.5Q410 42 352.5 19.0Q295 -4 236 -4ZM230 10Q300 10 359.5 43.5Q419 77 460.5 142.5Q502 208 519 301Q531 364 524.5 420.0Q518 476 495.5 519.5Q473 563 433.5 588.0Q394 613 338 613Q288 613 266.0 599.5Q244 586 236 542L157 92Q149 50 162.5 30.0Q176 10 230 10Z"/></g>
+  </svg></a>
   <nav><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Antwort</a></nav>
  <span class="progress"></span>
 </header>
@@ -156,7 +194,7 @@
   <svg aria-hidden="true" viewBox="0 0 94 18"><path d="M1 9h36m20 0h36M47 2Q47 9 40 9Q47 9 47 16Q47 9 54 9Q47 9 47 2Z"/></svg>
   <a href="#ort" aria-label="Direkt zum MILO in Remshalden">MILO</a>
  </div>
- <figure><img src="kemnat.webp" alt="Aquarell der Bartholomäuskirche in Kemnat mit ihrem markanten Uhrturm" width="840" height="1050"></figure>
+ <figure><img loading="lazy" decoding="async" src="kemnat.webp" alt="Aquarell der Bartholomäuskirche in Kemnat mit ihrem markanten Uhrturm" width="840" height="1050"></figure>
  <div>
   <small>Die Trauung · Kemnat</small>
   <h2>Bartholomäus&shy;kirche</h2>
@@ -166,7 +204,7 @@
  </div>
 </section>
 <section id="ort" class="place">
- <figure><img src="tafel.webp" alt="Aquarell der langen Tafeln im MILO unter warmen Pendelleuchten">
+ <figure><img loading="lazy" decoding="async" width="1080" height="1080" src="tafel.webp" alt="Aquarell der langen Tafeln im MILO unter warmen Pendelleuchten">
  <figcaption><a href="milo.webp" target="_blank" rel="noreferrer">Saalfoto ansehen&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> · <a href="https://www.milo-location.de/galerie/" rel="noreferrer">Galerie des MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></figcaption></figure>
  <div>
   <small>Die Feier · Remshalden</small>
@@ -564,7 +602,7 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="invite.js?v=11"></script>
-<script src="rsvp.js?v=11"></script>
+<script src="invite.js?v=12"></script>
+<script src="rsvp.js?v=12"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-@font-face{font-family:Wedding;src:url(CormorantGaramond_400Regular.woff)}
-@font-face{font-family:Wedding;font-style:italic;src:url(CormorantGaramond_400Regular_Italic.woff)}
+@font-face{font-display:swap;font-family:Wedding;src:url(CormorantGaramond_400Regular.woff)}
+@font-face{font-display:swap;font-family:Wedding;font-style:italic;src:url(CormorantGaramond_400Regular_Italic.woff)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:#48272a;background:#faf4ec;font:20px Wedding,serif;text-align:center}
@@ -542,3 +542,24 @@ main>#tag:not(#start) .illustrated li p{margin:0;max-width:405px}
 .maker #result{border-top:1px solid #d6bdb0}
 .maker #url{margin:16px auto}
 .maker #status{font-size:14px}
+
+/* The header signature draws alongside the card, without blocking interaction. */
+header .logo{padding:0;display:grid;place-items:center;min-width:40px;min-height:44px}
+header .logo svg{width:1em;display:block;overflow:visible}
+header .logo mask path{fill:none;stroke:white;stroke-width:210;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){
+ header .logo mask path{stroke-dasharray:1;animation:draw .76s ease-in-out both}
+ header .logo #inkD path{animation-delay:.38s}
+ header{transition:background .4s,padding .4s,box-shadow .45s}
+ .decision span{transition:background .25s,color .25s,box-shadow .25s}
+ .decision input:checked+span{box-shadow:0 5px 14px #50212926}
+ .action:active{transform:translateY(1px) scale(.985)}
+ .wax{transition:scale .4s,filter .4s}
+ .front:active .wax{scale:.95;filter:drop-shadow(0 2px 2px #481e1f70)}
+}
+@media screen{
+ .defer-art #wir:not(.nearby) .album>div,
+ .defer-art #tag:not(.nearby) .scene,
+ .defer-art #tag:not(.nearby) .chapel:before,
+ .defer-art #dresscode:not(.nearby) .palette figure div:before{background-image:none}
+}
