@@ -22,7 +22,8 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=13.3.1">
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=13.4">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -88,7 +89,6 @@ if ('IntersectionObserver' in window) {
 </section>
 <section id="fest">
  <div aria-hidden="true" class="sprig left"></div>
- <div aria-hidden="true" class="sprig right"></div>
  <small id="days">Samstag · 24. Juli 2027</small>
  <h2>Unser Fest</h2>
  <p>Von unserem Ja in Kemnat bis zum letzten Tanz im Remstal möchten wir diesen Tag mit euch verbringen.</p>
@@ -131,7 +131,6 @@ if ('IntersectionObserver' in window) {
  <div class="zoomTitle" aria-live="polite"></div>
 </dialog>
 <section id="tag">
- <div class="sprig edge" aria-hidden="true"></div>
  <small>Samstag · 24. Juli 2027</small>
  <h2>Unser Tag</h2>
  <div class="journey">
@@ -267,13 +266,15 @@ if ('IntersectionObserver' in window) {
  </div>
 </section>
 <section id="fragen">
- <small>Für eure Planung</small>
- <h2>Gut zu wissen</h2>
+ <div class="faq-title"><small>Für eure Planung</small>
+ <h2>Gut zu wissen</h2></div>
+ <div class="faq-list">
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
  <details><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
  <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kirche">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#ort">MILO</a> gibt es 28 Stellplätze.</p></details>
  <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
  <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
+ </div>
 </section>
 <section id="antwort">
  <div class="sprig reply-flower" aria-hidden="true"></div>
@@ -635,8 +636,8 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="album.js?v=13.3"></script>
-<script src="invite.js?v=13.3"></script>
-<script src="rsvp.js?v=13.3"></script>
+<script src="album.js?v=13.4"></script>
+<script src="invite.js?v=13.4"></script>
+<script src="rsvp.js?v=13.4"></script>
 </body>
 </html>
