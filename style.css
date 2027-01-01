@@ -89,8 +89,6 @@ header.scrolled{background:#fffaf4f5;backdrop-filter:blur(16px);padding-block:10
  .hint{animation-delay:.85s}
  .reveal{opacity:0;translate:0 30px;transition:opacity .72s,translate .84s cubic-bezier(.17,.8,.2,1),transform .5s}
  .reveal.visible{opacity:1;translate:0 0}
- .place figure img{transition:transform 1.6s cubic-bezier(.17,.8,.2,1)}
- .place figure:not(.visible) img{transform:scale(1.09)}
  details[open] p{animation:appear .45s both}
 }
 @keyframes arrive{from{opacity:0;translate:0 65px;rotate:y -24deg}to{opacity:1;translate:0;rotate:none}}
@@ -602,10 +600,6 @@ html:has(#viewer[open]){overflow:hidden}
  .album.visible .current svg path{stroke-dasharray:1;animation:draw 1.15s .26s both}
  .enlarge{transition:scale .3s,background .3s}
  .album:hover .enlarge{scale:1.08;background:#2c111490}
- @supports (animation-timeline:view()){
-   #wir .wash{animation:driftWash linear both;animation-timeline:view()}
-   @keyframes driftWash{from{translate:0 -4%}to{translate:0 4%}}
- }
 }
 #wir{scroll-margin-top:-48px}
 .print:not(:nth-child(4)):before{background-size:304% 109.5%}
@@ -779,4 +773,46 @@ html.menu-open{overflow:hidden;overscroll-behavior:none}
  .menu-sheet{padding-block:20px;gap:14px}
  #mobile-menu nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px;justify-items:center;font-size:25px}
  #mobile-menu nav a:last-child{grid-column:1/-1;margin-top:8px;padding:12px 24px}
+}
+
+/* V13.6 – Bewegungen folgen dem natürlichen Scrollen. */
+@media screen and (prefers-reduced-motion:no-preference){
+ /* Keep links, map pins and form fields stationary and immediately usable. */
+ .place figure.reveal,h2.verse.reveal{opacity:1;translate:none;transition:none}
+ h2.reveal:not(.verse),footer em.reveal{
+  translate:0 .45em;clip-path:inset(-.35em -.4em 100%);
+  transition:clip-path .82s cubic-bezier(.17,.8,.2,1),translate .84s cubic-bezier(.17,.8,.2,1),opacity .56s
+ }
+ h2.reveal.visible:not(.verse),footer em.reveal.visible{translate:none;clip-path:inset(-.35em -.4em -.4em)}
+ .verse.reveal>*{display:inline-block;opacity:0;translate:0 .52em;transition:opacity .55s,translate .82s cubic-bezier(.17,.8,.2,1)}
+ .verse.reveal.visible>*{opacity:1;translate:none}
+ .verse.reveal em{transition-delay:.12s}
+ .directions>p.reveal{transition-delay:.08s}
+ @media(min-width:761px){.intro h2.verse em{display:block}}
+ @media(max-width:760px){#kirche .atlas h2.verse em{display:block}}
+
+ /* The image alone opens, leaving the full caption and links outside the mask. */
+ @keyframes openPainting{
+  from{clip-path:inset(5% 34% round 48% 48% 6% 6%);transform:translateY(3%) scale(1.075);opacity:.28}
+  to{clip-path:inset(0 round 0);transform:none;opacity:1}
+ }
+ @keyframes driftWash{from{translate:0 -4%}to{translate:0 4%}}
+ @keyframes driftFlowers{from{translate:0 -24px}to{translate:0 24px}}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% entry 75%){
+  .place>figure{overflow:clip}
+  .place>figure img{
+   animation:openPainting cubic-bezier(.32,.08,.28,1) both;
+   animation-timeline:view();
+   animation-range:entry 0% entry 85%
+  }
+  .sprig,.wash{
+   animation:driftFlowers linear both;
+   animation-timeline:view()
+  }
+  .wash{animation-name:driftWash}
+ }
+ @supports not ((animation-timeline:view()) and (animation-range:entry 0% entry 75%)){
+  .place>figure.reveal.visible img{animation:openPainting 1.15s cubic-bezier(.17,.8,.2,1) both}
+  .place>figure.reveal:not(.visible) img{opacity:0}
+ }
 }

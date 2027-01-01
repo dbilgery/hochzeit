@@ -22,7 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=13.5">
+<link rel="stylesheet" href="style.css?v=13.6">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -116,7 +116,7 @@ if ('IntersectionObserver' in window) {
  <div class="spread" role="region" aria-label="Fotostrecke mit Beispielbildern" aria-roledescription="Karussell">
   <div class="intro">
    <small>Sophie &amp; Dominik</small>
-   <h2>Unsere <em>Geschichte</em></h2>
+   <h2 class="verse"><span>Unsere</span> <em>Geschichte</em></h2>
   </div>
   <button class="album" id="album" aria-haspopup="dialog" aria-label="Foto vergrößern">
    <span class="print current" data-title="Das erste Treffen" data-note="Ein kleiner Anfang" data-copy="Hätten wir damals geahnt, dass wir einmal zusammen unsere Hochzeit planen würden?" data-alt="Zwei Menschen halten sich an den Händen"></span>
@@ -222,7 +222,7 @@ if ('IntersectionObserver' in window) {
 <section id="kirche" class="place">
  <section class="atlas" id="karte" aria-labelledby="map-title">
   <small>Eure Anfahrt</small>
-  <h2 id="map-title">Von Kemnat <em>ins Remstal</em></h2>
+  <h2 id="map-title" class="verse"><span>Von Kemnat</span> <em>ins Remstal</em></h2>
   <div class="painting">
    <img loading="lazy" decoding="async" width="1536" height="1024" src="remstal-karte.webp" alt="Illustrierte Übersicht mit der Kirche in Kemnat, dem MILO in Remshalden und der S-Bahn in Grunbach">
    <svg class="trails" viewBox="0 0 1536 1024" aria-hidden="true">
@@ -594,7 +594,7 @@ if('IntersectionObserver' in window && !motion.matches){
    observer.unobserve(entry.target);
   }
  },{rootMargin:'0px 0px -5% 0px'});
- document.querySelectorAll('h2, #fest p, .album, .chapters, .fabric, li, .place figure, .place>div:not(.destinations), #dresscode p, .sprig, .date').forEach(el=>{
+ document.querySelectorAll('h2, footer em, #fest p, .album, .chapters, .fabric, li, .place figure, .directions>small, .directions>p:not(.travel), #dresscode p, .date').forEach(el=>{
   el.classList.add('reveal');observer.observe(el);
  });
 }
@@ -652,7 +652,7 @@ motion.addEventListener('change',()=>{
 });
 </script>
 <script src="album.js?v=13.3"></script>
-<script src="invite.js?v=13.5"></script>
+<script src="invite.js?v=13.6"></script>
 <script src="rsvp.js?v=13.3"></script>
 
 
