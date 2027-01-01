@@ -426,8 +426,8 @@ footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
 .window:before,.window:after{content:'';position:absolute;border-radius:inherit;pointer-events:none;z-index:2}
 .window:before{inset:-7px;border:1px solid #ac735f85}
 .window:after{inset:6px;border:1px solid #ffe4c880}
-.scene{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:url(reise.webp) left top/203% 203% no-repeat;opacity:0;transition:opacity .65s ease}
-.scene.active{opacity:1;z-index:1}
+.scene{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:url(reise.webp) left top/203% 203% no-repeat;opacity:0}
+.scene.active{opacity:1}
 .scene.chapel{background:#f8eddd url(kemnat.webp) center 12%/auto 97% no-repeat;background-blend-mode:multiply}
 .scene.toast{background-position:right top}
 .scene.dinner{background:#f4d0ac url(tafel.webp) center/116% no-repeat;background-blend-mode:multiply}
@@ -677,3 +677,29 @@ main>#dresscode:not(#start) p{text-wrap:balance}
 @media(max-width:760px){
  #kirche figure img{width:auto;max-width:100%;margin-inline:auto}
 }
+
+/* Lichtwechsel und Tiefenstaffelung */
+@media(prefers-reduced-motion:no-preference){
+ #start:before{scale:calc(1 + .09 * var(--exit,0));transform-origin:50% 62%}
+ .stage{scale:calc(1 - .13 * var(--exit,0))}
+ .garden{scale:calc(1 + .14 * var(--exit,0));transform-origin:20% 65%}
+ .garden:after{content:"";position:absolute;inset:75% -3% -5%;background:linear-gradient(transparent,#261211b8 72%);opacity:calc(var(--exit,0) * 1.3)}
+ #start:after{height:calc(10px + 2.5% * var(--exit,0));background:linear-gradient(transparent,var(--paper) 97%);clip-path:none;z-index:6}
+}
+.lens{position:absolute;inset:0;border-radius:inherit;overflow:hidden;isolation:isolate;clip-path:inset(0 round 50% 50% 2px 2px)}
+.lens .scene{border-radius:0}
+.panorama{isolation:isolate}
+.horizon{position:absolute;pointer-events:none;z-index:-1;inset:-14% -13% 0 -45%;overflow:hidden;mask-image:radial-gradient(ellipse 54% 50% at 45% 50%,black 42%,transparent 100%);background:#f8e1c0}
+.horizon>div{position:absolute;inset:0}
+.landscape{background:url(remstal.webp) center 50%/cover;transform:translateX(calc(var(--pan,0) * -6%)) scale(1.16);opacity:.41}
+.sunset{background:radial-gradient(ellipse at 23% 41%,#ffe499 0%,#ffb16c77 19%,transparent 48%),linear-gradient(#935076aa,#df776877 45%,#913444aa);mix-blend-mode:multiply;opacity:var(--gold,0)}
+.starlight{background:linear-gradient(#141932,#322644e8 45%,#884d57b0 75%,#4c2835a8);opacity:var(--dusk,0)}
+.starlight svg{width:100%;height:100%;transform:translateY(calc(5% - 5% * var(--pan,0)))}
+.window{box-shadow:0 12px 30px -14px #34182d77,0 1px 5px #34182d22}
+.window:before{border-color:#b78463;box-shadow:inset 0 0 0 1px #fff3da55}
+@media(max-width:760px){
+ .horizon{inset:-6px -9% 32px;mask-image:linear-gradient(transparent,#000 17% 58%,transparent 100%)}
+ .panorama:before{inset:-8px -9% -8px}
+}
+
+.lens .blending{mask-image:linear-gradient(166deg,#000 35%,transparent 65%);mask-size:100% 400%;mask-position:center var(--sweep);mask-repeat:no-repeat}
