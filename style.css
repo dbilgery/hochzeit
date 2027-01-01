@@ -121,9 +121,6 @@ main>#kirche:not(#start){display:grid;grid-template-columns:45% 55%;align-items:
 }
 
 /* Briefpapier und Kuvert */
-.tilt{position:absolute;bottom:1.2%;color:white;font:11px Arial;letter-spacing:.06em;text-shadow:0 1px 4px #321;padding:9px}
-#start:has(.tilt:not([hidden])) .hint{bottom:6.5%}
-@media(max-height:740px){#start:has(.tilt:not([hidden])) .stage{width:min(80vw,42svh);min-width:250px}}
 @media(prefers-reduced-motion:no-preference){
  .front{transition:box-shadow .45s}
  .front:hover{box-shadow:0 35px 52px -10px #29120f75}
@@ -403,7 +400,7 @@ footer .logo,footer em,footer small{text-shadow:0 2px 12px #37100c8c}
 @media(max-width:760px){
  .blossom{width:min(54vw,245px);bottom:-3%;left:-19%;filter:saturate(.7) brightness(.77) blur(.65px)}
  .light{background:radial-gradient(ellipse 52% 42% at 0% 57%,#ffe4ad52,transparent)}
- .hint,.tilt{text-shadow:0 1px 5px #210f0b,0 1px 10px #210f0b}
+ .hint{text-shadow:0 1px 5px #210f0b,0 1px 10px #210f0b}
 }
 @media(prefers-reduced-motion:no-preference){
  .garden .blossom{will-change:rotate}

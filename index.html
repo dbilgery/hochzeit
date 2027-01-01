@@ -22,7 +22,7 @@
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=13.3">
+<link rel="stylesheet" href="style.css?v=13.3.1">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -84,7 +84,6 @@ if ('IntersectionObserver' in window) {
   </div>
  </div>
  <div class="shade" aria-hidden="true"></div>
- <button class="tilt" hidden aria-pressed="false">Neigung aktivieren</button>
  <button class="hint" aria-controls="brief" aria-expanded="false">Einladung öffnen</button>
 </section>
 <section id="fest">
@@ -399,30 +398,6 @@ function resetAngle(){
  hero.style.removeProperty('--rise');
 }
 stage.onpointerleave=e=>{if(e.pointerType==='mouse')resetAngle()};
-// Device tilt is opt-in. The invitation works without motion access.
-const tilt=document.querySelector('.tilt');
-let baseline;
-function follow(e){
- if(e.beta==null || e.gamma==null || motion.matches || window.scrollY>innerHeight)return;
- baseline??={x:e.gamma,y:e.beta};
- const limit=n=>Math.max(-5,Math.min(5,n*.28));
- setAngle(limit(e.gamma-baseline.x),limit(baseline.y-e.beta));
-}
-function stopTilt(){
- removeEventListener('deviceorientation',follow);
- baseline=null;resetAngle();
- tilt.setAttribute('aria-pressed','false');tilt.textContent='Neigung aktivieren';
-}
-tilt.onclick=async()=>{
- if(tilt.getAttribute('aria-pressed')==='true')return stopTilt();
- try{
-  if(DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission()!=='granted'){
-    tilt.hidden=true;return;
-  }
-  addEventListener('deviceorientation',follow);
-  tilt.setAttribute('aria-pressed','true');tilt.textContent='Neigung aus';
- }catch{tilt.hidden=true}
-};
 function countdown(){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
  const days=(Date.UTC(2027,6,24)-Date.parse(today))/86400000;
@@ -436,12 +411,7 @@ const timeline=document.querySelector('.journey');
 const curve=timeline.querySelector("#route");
 const point=timeline.querySelector(".marker");
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-function configureTilt(){
- stopTilt();
- tilt.hidden=motion.matches || !window.isSecureContext || !window.DeviceOrientationEvent || !matchMedia('(pointer:coarse)').matches;
-}
-configureTilt();
-motion.addEventListener('change',configureTilt);
+motion.addEventListener("change",resetAngle);
 const menuLinks=[...document.querySelectorAll('header nav a')];
 const regions=[...document.querySelectorAll('#tag,#kirche,#dresscode,#fragen,#antwort')];
 let currentSection;
