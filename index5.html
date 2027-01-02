@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=33">
+<link rel="stylesheet" href="milo5.css?v=34">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -65,7 +65,7 @@ if ('IntersectionObserver' in window) {
 <dialog id="mobile-menu" aria-label="Menü">
  <div class="menu-sheet stationery-sheet">
   <button type="button" class="menu-dismiss" aria-label="Menü schließen" autofocus><span></span></button>
-  <div class="menu-signature"><a href="#start"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg>Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
+  <div class="menu-signature"><a href="#start"><img class="initial" alt="" src="bilgery.svg">Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
   <nav aria-label="Hochzeit">
    <a href="#fest">Unser Fest</a>
    <a href="#wir">Unsere Geschichte</a>
@@ -463,11 +463,16 @@ if ('IntersectionObserver' in window) {
 </main>
 <footer id="abschluss" class="stationery-sheet">
  <a href="#start" aria-label="Zum Anfang" class="logo">
-  <svg class="initial" aria-hidden="true" viewBox="0 0 120 120">
+  <svg class="initial" aria-hidden="true" viewBox="0 -3 120 128">
+   <g class="crest-lines" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+    <path pathLength="1" d="M49 10 Q28 20 9 19 V57 C9 89 27 103 61 117 C73 122 78 103 65 103 C56 103 55 113 61 117"/>
+    <path pathLength="1" transform="translate(120 0) scale(-1 1)" d="M49 10 Q28 20 9 19 V57 C9 89 27 103 61 117 C73 122 78 103 65 103 C56 103 55 113 61 117"/>
+   </g>
+   <path fill="currentColor" d="M60 0 Q61 9 69 10 Q61 11 60 20 Q59 11 51 10 Q59 9 60 0Z"/>
    <defs><mask id="pen-b" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
     <path pathLength="1" fill="none" stroke="white" stroke-width="17" stroke-linecap="round" d="M36 31C10 64 1 11 67 13C120 14 103 58 48 57C109 44 120 115 51 105C-12 87 12 78 21 91L8 106C52 108 49 34 74 17M11 103C37 84 80 134 111 87"/>
    </mask></defs>
-   <use href="#initial" mask="url(#pen-b)"/>
+   <g transform="translate(24 23) scale(.62)"><use href="#initial" width="120" height="120" mask="url(#pen-b)"/></g>
   </svg>
  </a>
  <em>Wir können es <span>kaum erwarten.</span></em>
