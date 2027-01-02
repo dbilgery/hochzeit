@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=15">
+<link rel="stylesheet" href="milo5.css?v=16">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -88,7 +88,8 @@ if ('IntersectionObserver' in window) {
   <div class="guide-stop"><a data-route="#kemnat .action">Zur Kirche <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hauptstraße 15 · Ostfildern-Kemnat</address><a href="#kemnat">Parken &amp; Zugang</a></div>
   <div class="guide-stop"><a data-route="#remshalden .action">Zum MILO <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hölzlestraße 17 · Remshalden</address><a href="#remshalden">Parken &amp; S-Bahn</a></div>
   <div class="guide-links"><a href="#tag">Ablauf</a><a href="#heimweg">Heimfahrt</a></div>
-  <div class="guide-times" aria-label="Die Feier im MILO">
+  <div class="guide-times" aria-label="Unser Tagesablauf">
+   <a href="#trauen"><time datetime="2027-07-24T14:00:00+02:00">14:00</time>Trauung</a>
    <a href="#milo"><time datetime="2027-07-24T16:00:00+02:00">16:00</time>Empfang</a>
    <a href="#abendessen"><time datetime="2027-07-24T18:00:00+02:00">18:00</time>Essen</a>
    <a href="#tanzen"><time datetime="2027-07-24T20:00:00+02:00">20:00</time>Tanzen</a>
@@ -171,7 +172,7 @@ if ('IntersectionObserver' in window) {
    <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
    <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><b>24<svg viewBox="0 0 60 52" aria-hidden="true"><path pathLength="1" d="M44 6C27-2 2 12 3 32S45 56 55 29C64 5 35 1 19 10"/></svg></b><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i>31</i>
   </div>
-  <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics?v=3">Im Kalender speichern <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V11M3 6L8 11L13 6M1 14H15"/></svg></a>
+  <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics?v=4">Im Kalender speichern <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V11M3 6L8 11L13 6M1 14H15"/></svg></a>
  </div>
 </section>
 <section id="wir">
@@ -219,8 +220,8 @@ if ('IntersectionObserver' in window) {
  <ol>
   <li id="trauen">
    <figure><img loading="lazy" decoding="async" src="kemnat-foto.webp" alt="Turm der Bartholomäuskirche in Kemnat"></figure>
-   <div><small><i>01</i> Kemnat</small><h3>Kirchliche Trauung</h3>
-    <p>In der Bartholomäuskirche sagen wir Ja. Die Uhrzeit geben wir euch noch bekannt. Anschließend fahrt ihr selbst zum MILO.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div>
+   <div><small><i>01</i> <time datetime="2027-07-24T14:00:00+02:00">14:00 Uhr</time></small><h3>Kirchliche Trauung</h3>
+    <p>In der Bartholomäuskirche in Kemnat sagen wir Ja. Anschließend fahrt ihr selbst zum MILO.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div>
   </li>
   <li id="milo">
    <figure><img loading="lazy" decoding="async" src="terrasse.webp" alt="Die Terrasse des MILO mit Olivenbaum und Stehtischen"></figure>
@@ -300,7 +301,7 @@ if ('IntersectionObserver' in window) {
  </section>
  <figure class="travel-photo"><img loading="lazy" decoding="async" width="750" height="989" src="kemnat-foto.webp" alt="Die Bartholomäuskirche mit ihrem Kirchturm in Kemnat"></figure>
  <div class="directions" id="kemnat">
-  <small>01 <i></i> Trauung · Kemnat</small>
+  <small>01 <i></i> Trauung · <time datetime="2027-07-24T14:00:00+02:00">14:00 Uhr</time></small>
   <h2>Bartholomäus&shy;kirche</h2>
   <address>Hauptstraße 15<br>73760 Ostfildern-Kemnat</address>
   <div class="route-tools"><a class="action" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bartholom%C3%A4uskirche,+Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat">Route zur Kirche&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>

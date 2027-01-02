@@ -3,13 +3,14 @@ VERSION:2.0
 PRODID:-//SD//Hochzeit//DE
 BEGIN:VEVENT
 UID:20270724@dbilgery.github.io
-DTSTAMP:20270101T070000Z
-DTSTART;VALUE=DATE:20270724
-DTEND;VALUE=DATE:20270725
+DTSTAMP:20270102T070000Z
+DTSTART:20270724T120000Z
+DTEND:20270725T010000Z
 SUMMARY:Hochzeit von Sophie und Dominik
-SEQUENCE:1
+SEQUENCE:2
 LOCATION:Bartholomäuskirche\, Hauptstraße 15\, 73760 Ostfildern-Kemnat
-DESCRIPTION:Beginn folgt. Danach eigene Anreise zum MILO\, Hölzlestraße
-  17\, Remshalden. Ende am 25.07. um 03:00 Uhr.
+DESCRIPTION:14:00 Uhr Kirchliche Trauung in Kemnat. Danach eigene Anreise
+  zum MILO\, Hölzlestraße 17\, Remshalden.\n16:00 Uhr Sektempfang
+ \n18:00 Uhr Abendessen\nAb 20:00 Uhr Tanzen\n03:00 Uhr Ende
 END:VEVENT
 END:VCALENDAR
