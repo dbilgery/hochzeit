@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=36">
+<link rel="stylesheet" href="milo5.css?v=37">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -65,7 +65,7 @@ if ('IntersectionObserver' in window) {
 <dialog id="mobile-menu" aria-label="Menü">
  <div class="menu-sheet stationery-sheet">
   <button type="button" class="menu-dismiss" aria-label="Menü schließen" autofocus><span></span></button>
-  <div class="menu-signature"><a href="#start"><img class="initial" alt="" src="bilgery.svg?v=36">Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
+  <div class="menu-signature"><a href="#start"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg>Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
   <nav aria-label="Hochzeit">
    <a href="#fest">Unser Fest</a>
    <a href="#wir">Unsere Geschichte</a>
@@ -462,9 +462,6 @@ if ('IntersectionObserver' in window) {
  </aside>
 </main>
 <footer id="abschluss" class="stationery-sheet">
- <a href="#start" aria-label="Zum Anfang" class="logo">
-  <img class="initial" alt="" src="bilgery.svg?v=36">
- </a>
  <em>Wir können es <span>kaum erwarten.</span></em>
  <div class="autograph">Sophie &amp; Dominik</div><svg class="flourish" aria-hidden="true" viewBox="0 0 222 38"><path pathLength="1" d="M2 23C50 26 94 18 115 10C147 -3 120 38 102 31C86 24 105 13 123 19C152 29 197 24 220 16"/></svg>
  <small>24 · 07 · 2027</small>
@@ -697,7 +694,7 @@ if('IntersectionObserver' in window && !motion.matches){
  });
  watch('.photo-note, .response','sunlit');
  watch('#wir h2, .album, .chapters, .july','reveal');
- watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .directions>p:not(.travel), .attire>p, .swatches, footer em, footer .logo, .last-dance blockquote, .flourish','cue');
+ watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .directions>p:not(.travel), .attire>p, .swatches, footer em, .last-dance blockquote, .flourish','cue');
  document.addEventListener('focusin',event=>{
   const box=event.target.closest('.cue,.reveal');
   if(box&&!box.classList.contains('visible'))show(box);
