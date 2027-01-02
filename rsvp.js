@@ -55,6 +55,8 @@
    fields.hidden=false;
    decision.hidden=page!==0;
    party.hidden=page===2;
+   const menuNote=$('#menu-choice-note');
+   if(menuNote)menuNote.hidden=page!==1;
    $('.personal').hidden=page!==2;
    $('#add').hidden=page!==0||invited;
    prev.hidden=page===0;
