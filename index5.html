@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=14">
+<link rel="stylesheet" href="milo5.css?v=15">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -88,7 +88,12 @@ if ('IntersectionObserver' in window) {
   <div class="guide-stop"><a data-route="#kemnat .action">Zur Kirche <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hauptstraße 15 · Ostfildern-Kemnat</address><a href="#kemnat">Parken &amp; Zugang</a></div>
   <div class="guide-stop"><a data-route="#remshalden .action">Zum MILO <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hölzlestraße 17 · Remshalden</address><a href="#remshalden">Parken &amp; S-Bahn</a></div>
   <div class="guide-links"><a href="#tag">Ablauf</a><a href="#heimweg">Heimfahrt</a></div>
-  <small>Letzter Tanz · Sonntag um 3 Uhr</small>
+  <div class="guide-times" aria-label="Die Feier im MILO">
+   <a href="#milo"><time datetime="2027-07-24T16:00:00+02:00">16:00</time>Empfang</a>
+   <a href="#abendessen"><time datetime="2027-07-24T18:00:00+02:00">18:00</time>Essen</a>
+   <a href="#tanzen"><time datetime="2027-07-24T20:00:00+02:00">20:00</time>Tanzen</a>
+   <a href="#heimweg"><time datetime="2027-07-25T03:00:00+02:00">03:00</time>Ende</a>
+  </div>
   <a id="exit-preview" href="index5.html#unterwegs" hidden>Vorschau schließen</a>
  </div>
 </aside>
@@ -211,13 +216,34 @@ if ('IntersectionObserver' in window) {
  <a class="jump" href="#kirche">Direkt zur Anfahrt <span aria-hidden="true">↓</span></a>
  <div class="journey">
  <svg class="thread" aria-hidden="true" fill="none"><path/><path pathLength="1"/></svg>
- <ol><li><figure><img loading="lazy" src="kemnat-foto.webp" alt=""></figure><div><small><i>01</i> Kemnat</small><h3>Kirchliche Trauung</h3><p>In der Bartholomäuskirche sagen wir Ja. Die Uhrzeit geben wir euch noch bekannt.</p></div></li>
-<li><figure><img loading="lazy" src="lounge.avif" alt=""></figure><div><small><i>02</i> Nach der Trauung</small><h3>Ins Remstal</h3><p>Ihr fahrt selbst zum MILO. Vielleicht findet ihr schon vorab eine Fahrgemeinschaft.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div></li>
-<li><figure><img loading="lazy" src="terrasse.webp" alt=""></figure><div><small><i>03</i> MILO · Remshalden</small><h3>Sektempfang</h3><p>Auf euch, auf uns und auf alles, was vor uns liegt.</p></div></li>
-<li><figure><img loading="lazy" src="tafel.avif" alt=""></figure><div><small><i>04</i> Am Abend</small><h3>An der langen Tafel</h3><p>Wir freuen uns auf gutes Essen und lange Gespräche mit euch.</p></div></li>
-<li><figure><img loading="lazy" src="love.avif" alt=""></figure><div><small><i>05</i> Nach dem Essen</small><h3>Auf die Tanzfläche</h3><p>Schiebt die Stühle zurück und tanzt mit uns in den Sonntag!</p></div></li>
-<li><figure><img loading="lazy" src="saal.avif" alt=""></figure><div><small><i>06</i> Sonntag · 25. Juli</small><h3>Der letzte Tanz</h3><p>Um 3 Uhr endet unsere Feier mit dem letzten Lied. Plant bitte eure Heimfahrt für Sonntagmorgen ein.</p><a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div></li>
-</ol></div>
+ <ol>
+  <li id="trauen">
+   <figure><img loading="lazy" decoding="async" src="kemnat-foto.webp" alt="Turm der Bartholomäuskirche in Kemnat"></figure>
+   <div><small><i>01</i> Kemnat</small><h3>Kirchliche Trauung</h3>
+    <p>In der Bartholomäuskirche sagen wir Ja. Die Uhrzeit geben wir euch noch bekannt. Anschließend fahrt ihr selbst zum MILO.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div>
+  </li>
+  <li id="milo">
+   <figure><img loading="lazy" decoding="async" src="terrasse.webp" alt="Die Terrasse des MILO mit Olivenbaum und Stehtischen"></figure>
+   <div><small><i>02</i> <time datetime="2027-07-24T16:00:00+02:00">16:00 Uhr</time></small><h3>Sektempfang</h3>
+    <p>Im MILO stoßen wir zum ersten Mal als Ehepaar mit euch an.</p></div>
+  </li>
+  <li id="abendessen">
+   <figure><img loading="lazy" decoding="async" src="saal.avif" alt="Die langen, festlich gedeckten Tafeln im MILO"></figure>
+   <div><small><i>03</i> <time datetime="2027-07-24T18:00:00+02:00">18:00 Uhr</time></small><h3>Abendessen</h3>
+    <p>Wir sitzen mit euch an den langen Tafeln. Mittendrin, genau da, wo wir sein möchten.</p></div>
+  </li>
+  <li id="tanzen">
+   <figure><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben an der Tanzfläche im MILO"></figure>
+   <div><small><i>04</i> <time datetime="2027-07-24T20:00:00+02:00">Ab 20:00 Uhr</time></small><h3>Auf die Tanzfläche</h3>
+    <p>Schiebt die Stühle zurück und tanzt mit uns in den Sonntag!</p></div>
+  </li>
+ </ol></div>
+ <div class="last-dance">
+  <small class="chapter-label"><time datetime="2027-07-25T03:00:00+02:00">Sonntag · 03:00 Uhr</time></small>
+  <h3>Der letzte Tanz</h3>
+  <p>Mit dem letzten Lied endet unsere Feier. Kommt gut nach Hause!</p>
+  <a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a>
+ </div>
  <aside id="unterwegs" aria-labelledby="pocket-title">
   <img src="touch5.png" width="72" height="72" loading="lazy" alt="">
   <small>24. Juli 2027</small>
@@ -309,30 +335,13 @@ if ('IntersectionObserver' in window) {
   </dl>
  </div>
 </section>
-<section id="milo" aria-label="Unsere Feier im MILO" aria-roledescription="Fotogalerie">
- <div class="milo-screen">
-  <div class="milo-scenes">
-   <figure class="current"><img loading="lazy" decoding="async" src="terrasse.webp" alt="Sommerlicht auf der Terrasse des MILO"><figcaption>Ein <em>Sommerabend.</em></figcaption></figure>
-   <figure aria-hidden="true"><img loading="lazy" decoding="async" src="saal.avif" alt="Festlich gedeckte Holztafeln unter warmen Pendelleuchten"><figcaption>Eine <em>lange Tafel.</em></figcaption></figure>
-   <figure aria-hidden="true"><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben neben der Hochzeitstafel"><figcaption>Und all unsere<br><em>Lieblingsmenschen.</em></figcaption></figure>
-  </div>
-  <div class="milo-location">MILO <span>Remshalden</span></div>
- <div class="hall-switch" hidden>
-  <button type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M31 10H2m9-9-9 9 9 9"/></svg></button>
-  <span aria-live="polite" aria-atomic="true">01 / 03</span>
-  <button type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h29m-9-9 9 9-9 9"/></svg></button>
- </div>
- </div>
-</section>
 <section id="dresscode">
-
- <figure class="look"><img loading="lazy" src="abendgarderobe.webp" alt="Outfit-Inspiration mit einem fließenden roséfarbenen Kleid und einem dunkelblauen Anzug" width="1122" height="1402"></figure>
  <div class="attire">
  <small class="chapter-label">Dresscode</small>
  <h2 class="phrase"><span>Festlich</span> <em>in Farbe.</em></h2>
- <p>Wählt ein Outfit, in dem ihr euch wohlfühlt und bis drei Uhr morgens mit uns tanzen könnt. <em>Bitte verzichtet auf Weiß, Schwarz und Grün.</em></p>
+ <p>Tragt etwas Festliches, in dem ihr euch wohlfühlt.<br>Bitte verzichtet auf <b>Weiß, Schwarz und Grün.</b></p>
  <div class="fabric">
-  <small>Farben zur Inspiration</small>
+  <small>Zur Inspiration</small>
   <div class="palette">
    <figure style="--dye:#cf908c"><div></div><figcaption>Rosé</figcaption></figure>
    <figure style="--dye:#782d40"><div></div><figcaption>Bordeaux</figcaption></figure>
@@ -792,61 +801,6 @@ motion.addEventListener('change',()=>{
  mobile.addEventListener('change',()=>{if(!mobile.matches)dismiss()});
  window.addEventListener('popstate',()=>dismiss());
  trigger.classList.add('ready');
-})();
-</script>
-<script>
-(()=>{
- const hall=document.getElementById('milo');
- const controls=hall.querySelector('.hall-switch');
- const scenes=[...hall.querySelectorAll('figure')];
- const screen=hall.querySelector('.milo-screen');
- const count=controls.querySelector('span');
- let start,active=0,zone=-1,queued=false;
- function show(index){
-  if(index===active)return;
-  scenes[active].classList.remove('current');
-  scenes[active].setAttribute('aria-hidden','true');
-  active=index;
-  scenes[active].classList.add('current');
-  scenes[active].removeAttribute('aria-hidden');
-  count.textContent='0'+(index+1)+' / 03';
- }
- function step(delta){show((active+delta+scenes.length)%scenes.length)}
- controls.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>step(i?1:-1));
- controls.onkeydown=e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
- };
- screen.onpointerdown=e=>{start=e.isPrimary&&!e.target.closest('button')?e:null};
- screen.onpointercancel=()=>{start=null};
- screen.onpointerup=e=>{
-  if(start&&start.pointerId===e.pointerId){
-   const dx=e.clientX-start.clientX;
-   if(Math.abs(dx)>48&&Math.abs(dx)>1.6*Math.abs(e.clientY-start.clientY))step(dx<0?1:-1);
-  }
-  start=null;
- };
- // Manual choices hold until the visitor scrolls into a different scene.
- function sync(){
-  queued=false;
-  const box=hall.getBoundingClientRect();
-  const travel=box.height-screen.offsetHeight;
-  if(travel<=1){zone=-1;return}
-  const t=-box.top/travel;
-  const next=t<.22?0:t<.72?1:2;
-  if(next!==zone){zone=next;show(next)}
- }
- function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
- if('IntersectionObserver' in window){
-  hall.classList.add('film');
-  new IntersectionObserver(([entry])=>{
-   if(entry.isIntersecting){
-    addEventListener('scroll',schedule,{passive:true});
-    schedule();
-   }else removeEventListener('scroll',schedule);
-  },{rootMargin:'250px'}).observe(hall);
-  new ResizeObserver(schedule).observe(hall);
- }
- controls.hidden=false;
 })();
 </script>
 <script src="begleiter5.js?v=1"></script>

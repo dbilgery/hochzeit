@@ -30,7 +30,6 @@ main>#kirche:not(#start){display:grid;grid-template-columns:1fr 1fr;padding:clam
 #ort figure img{width:100%;height:100%;max-height:none;mask-image:none;object-fit:cover;aspect-ratio:1.1}
 #ort figure figcaption{padding:12px 0}
 main>#ort:not(#start){padding:6% 4% 2%}
-#dresscode .palette figure div{border-radius:0}
 #antwort{background:var(--paper)}
 .response{background:#fffdfa;outline:0;box-shadow:0 15px 55px #4e33170c;border:1px solid var(--hairline);color:var(--ink)}
 .response .primary{background:var(--night);color:white}
@@ -48,38 +47,13 @@ header{transition:transform .28s cubic-bezier(.22,.65,.25,1)}
 header.scrolled{backdrop-filter:none;background:#faf6f0}
 header.away{transform:translateY(-110%)}
 header.away:has(:focus-visible){transform:none;background:var(--paper);color:var(--ink);text-shadow:none}
-main>#dresscode:not(#start){display:grid;grid-template-columns:45% 48%;gap:7%;align-items:center;max-width:1460px;margin:auto}
-.look{overflow:clip}
-.look img{width:100%;height:auto;display:block}
-.attire small,.faq-intro small{color:var(--rose)}
-.attire h2{font-size:clamp(42px,5.6vw,88px)}
-main>#dresscode:not(#start) p{font:16px/1.7 Arial,sans-serif;max-width:38ch;text-wrap:balance}
-main>#dresscode:not(#start) p em{font:italic 24px/1.2 Wedding,serif;color:var(--wine)}
-.fabric{margin-top:32px}
-.fabric small{font-size:10px;justify-content:center}
-#dresscode .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:24px}
-#dresscode .palette figure{width:100%;min-width:0}
-#dresscode .palette figure div{aspect-ratio:3/1}
-#dresscode .palette figure div:before{display:none}
-.palette figcaption{font-size:clamp(14px,1.3vw,20px)}
+.faq-intro small{color:var(--rose)}
 @media(min-width:761px){
  main>#fragen:not(#start){display:grid;grid-template-columns:35% 58%;gap:7%;align-items:start;text-align:left;padding-inline:max(7%,(100vw - 1200px)/2)}
  #fragen h2{font-size:clamp(64px,7vw,104px);max-width:8ch}
  .faq-intro{padding-top:18px}
  .faq-items details{max-width:none}
  #fragen summary{font-size:clamp(23px,2.1vw,32px);padding:26px 0}
-}
-@media(max-width:980px){
- main>#dresscode:not(#start){display:flex;flex-direction:column;gap:40px;padding-top:0}
- .look{width:calc(100% + 13.64%)}
- .look img{height:clamp(280px,52svh,560px);object-fit:cover;object-position:50% 45%}
- .attire{width:min(100%,520px)}
- .attire h2{font-size:clamp(42px,12vw,66px)}
- .palette figcaption{font-size:clamp(12px,3.55vw,18px)}
-}
-@media(max-width:410px){
- #dresscode .palette{grid-template-columns:1fr 1.32fr .9fr 1.32fr 1.63fr;gap:3px}
- #dresscode .palette figure div{aspect-ratio:auto;height:25px}
 }
 #antwort .response{max-width:600px;background:#fffcf6;box-shadow:0 12px 50px #65462510;outline:1px solid #856e4e40;outline-offset:-10px}
 #antwort .response :is(input[type=text],select,textarea){border:0;border-bottom:1px solid var(--hairline);border-radius:0;background:transparent;padding-inline:0;color:var(--ink);font-size:16px}
@@ -95,15 +69,6 @@ main>#dresscode:not(#start) p em{font:italic 24px/1.2 Wedding,serif;color:var(--
 #delivery .post .pocket{background:linear-gradient(145deg,#ede2d3,#d5aeb1)}
 #delivery .post .pocket:after{background:linear-gradient(#e9ded0,#fff9f0)}
 .response #step:after,.response #step:before{width:auto}
-@media(max-width:760px){
- .look img{height:clamp(220px,39svh,440px);object-position:center 55%}
- main>#dresscode:not(#start){gap:26px}
- .attire h2{margin:14px auto 18px;font-size:min(11.5vw,56px)}
- main>#dresscode:not(#start) p{font-size:15px;line-height:1.55;margin-bottom:0}
- main>#dresscode:not(#start) p em{font-size:21px;margin-top:12px}
- .fabric{margin-top:24px}
- #dresscode .palette{margin-top:16px}
-}
 #tag .jump{display:inline-flex;align-items:center;gap:12px;font:11px/1.5 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--wine);padding:10px 0 6px;border-bottom:1px solid #b26c5059}
 #tag .jump span{font-size:16px;transition:translate .3s}
 #tag .jump:hover span{translate:0 3px}
@@ -158,13 +123,11 @@ main>#tag:not(#start){max-width:none;padding:clamp(65px,8vw,120px) 6%;background
 .journey figure{margin:0;rotate:-4deg;background:#fffcf6;padding:2.6% 2.6% 6%;box-shadow:0 10px 24px #572e1b21,0 1px 3px #4f332b1a;transition:rotate .7s}
 .journey li:nth-child(even) figure{rotate:4deg}
 .journey figure img{display:block;width:100%;aspect-ratio:1.36;object-fit:cover}
-.journey li:first-child img{object-position:center 22%}
+.journey li:first-child img{object-position:center 10%}
 #tag .journey h3{font:italic clamp(40px,4.6vw,74px)/.98 Wedding,serif;letter-spacing:-.045em;margin:12px 0}
 main>#tag:not(#start) li p{font:16px/1.65 Arial,sans-serif;color:var(--ink);margin:16px 0 0}
 #tag .textlink{margin:10px 0 0;color:var(--wine)}
 @media(hover:hover){.journey li:hover figure{rotate:0deg}}
-#dresscode .palette figure div:before{display:block}
-#dresscode .palette figure div{height:clamp(45px,6vw,90px);aspect-ratio:auto}
 #antwort{background:linear-gradient(125deg,#faf6f0,#efdcdc)}
 footer{color:white;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:14px;padding:72px 5%}
 footer:before{content:none}
@@ -354,41 +317,9 @@ main>#fest:not(#start) p{max-width:35ch;margin:0;font:400 clamp(21px,1.9vw,30px)
 @keyframes tableLight{0%,32%,100%{opacity:0}58%,80%{opacity:.47}}
 @keyframes paperFade{from{opacity:0}to{opacity:1}}
 
-/* Summer on the terrace, the long table, the last dance. */
-main>#milo:not(#start){display:block;overflow:visible;height:auto;scroll-margin-top:0;background:#493121}
-.milo-screen{width:100%;position:relative;isolation:isolate;height:100svh;min-height:320px;overflow:clip;display:grid;place-items:end center;color:#fff9ed}
-.milo-scenes,.milo-scenes figure,.milo-scenes figure:after,.milo-scenes img{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.milo-scenes{z-index:-1}
-.milo-scenes figure{opacity:0}
-.milo-scenes .current{opacity:1;z-index:1}
-.milo-scenes img{object-fit:cover;object-position:55% 48%}
-.milo-scenes figure:after{content:'';background:linear-gradient(#1e120997,transparent 30%,#2918110a 40%,#1d100ab0 74%,#160c08c4)}
-.milo-scenes figcaption{position:absolute;bottom:16%;width:100%;padding-inline:3%;z-index:1;text-align:center;font:clamp(36px,min(10.7vw,10svh),112px)/1 Wedding,serif;letter-spacing:-.043em;text-shadow:0 2px 20px #23100666}
-.milo-location{position:absolute;top:11%;display:flex;align-items:center;gap:16px;font:24px Wedding,serif;letter-spacing:.14em;text-shadow:0 1px 5px #341a11}
-.milo-location span{display:flex;align-items:center;gap:16px;font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.25em}
-.milo-location span:before{content:'';width:38px;height:1px;background:currentColor}
-#milo .hall-switch:not([hidden]){justify-self:center;margin:0 0 max(3svh,env(safe-area-inset-bottom))}
-@media(max-aspect-ratio:4/5){
- .milo-scenes figure:last-child{background:#1b100b}
- .milo-scenes figure:last-child img{width:131%;height:auto;left:48%;top:41%;translate:-50% -50%;mask-image:linear-gradient(transparent,#000 22% 78%,transparent)}
-}
-@media(max-height:520px){.milo-location{top:7%}.milo-scenes figcaption{bottom:23%;font-size:8svh}}
-@media(prefers-reduced-motion:no-preference){
- .milo-scenes figure{transition:opacity .8s ease}
- .milo-scenes figcaption{transition:transform .65s,opacity .28s;opacity:0;transform:translateY(14px)}
- .milo-scenes .current figcaption{opacity:1;transform:none;transition-delay:.28s}
- .milo-scenes img{transition:transform 2.8s cubic-bezier(.15,.55,.3,1)}
- .milo-scenes .current img{transform:scale(1.05)}
- @media(min-height:540px){
-  main>#milo.film:not(#start){height:206svh}
-  .film .milo-screen{position:sticky;top:0}
- }
-}
-
 /* Motion for the invitation's interior. The album keeps its own page turns. */
 :root{--settle:cubic-bezier(.19,.76,.22,1);--turn-page:.76s;--beat:105ms}
 h2.phrase>*,#map-title>span{display:inline-block}
-#dresscode h2 em{margin-top:.08em}
 @media screen and (prefers-reduced-motion:no-preference){
  /* Preserve the final type metrics and allow room for italic flourishes. */
  :is(h2.phrase,#map-title).cue>*,h2.cue:not(.phrase,#map-title),footer em.cue{
@@ -420,13 +351,12 @@ h2.phrase>*,#map-title>span{display:inline-block}
  .fabric.cue figure:nth-child(3){--delay:.215s}
  .fabric.cue figure:nth-child(4){--delay:.27s}
  .fabric.cue figure:nth-child(5){--delay:.325s}
- #dresscode .palette figure div:before{transition:scale .7s var(--settle)}
  /* Original crop at rest, including browsers with view timelines. */
- .place>figure.travel-photo.cue img,.look.cue img{
+ .place>figure.travel-photo.cue img{
   animation:none;transition:clip-path .94s var(--settle),transform 1.24s var(--settle),opacity .55s;
   clip-path:inset(0)
  }
- .place>figure.travel-photo.cue:not(.visible) img,.look.cue:not(.visible) img{
+ .place>figure.travel-photo.cue:not(.visible) img{
   transform:scale(1.055);clip-path:inset(6% 8%);opacity:.2
  }
  .cue:focus-within *{transition-delay:0s!important}
@@ -435,8 +365,8 @@ h2.phrase>*,#map-title>span{display:inline-block}
   a[target="_blank"]:is(.action,.textlink):hover .arrow{translate:2px -2px}
   a[download]:hover svg,.journey a[href="#heimweg"]:hover .arrow{translate:0 3px}
  }
- .action:active,.hall-switch button:active{scale:.98}
- .action,.hall-switch button{transition:scale .18s,background-color .3s,color .3s,transform .3s var(--settle)}
+ .action:active{scale:.98}
+ .action{transition:scale .18s,background-color .3s,color .3s,transform .3s var(--settle)}
  #fragen summary:after{transition:rotate .38s var(--settle)}
  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
   #fragen details::details-content{
@@ -679,4 +609,38 @@ main #tag #unterwegs .install-note{font-size:13px;color:var(--wine);margin:14px 
  .guide-stop+.guide-stop{border:0;border-top:1px solid var(--hairline)}
  .guide-stop address{margin:0 auto;font-size:14px}
  .guide-links{margin:14px auto 18px}
+}
+
+
+/* One photograph per stop, with the time beside the chapter number. */
+.journey li{scroll-margin-top:16px}
+#tag .journey small time,.last-dance time{font:500 13px/1.5 Arial,sans-serif;letter-spacing:.15em;font-variant-numeric:tabular-nums}
+#tag .journey #abendessen img{aspect-ratio:1.75;object-position:50% 56%}
+#tag .journey #tanzen img{aspect-ratio:1.5}
+.last-dance{padding-top:32px}
+#tag .last-dance h3{margin:12px auto;font-size:clamp(36px,4.5vw,68px)}
+main #tag .last-dance p{max-width:37ch;font:16px/1.6 Arial,sans-serif;text-wrap:balance;margin:0 auto}
+#tag .last-dance a{display:inline-flex;align-items:center;padding:12px 0}
+.guide-times{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto;width:min(100%,520px)}
+.guide-times a{font:13px/1.4 Arial,sans-serif;color:var(--wine);padding-block:3px}
+.guide-times a+a{border-left:1px solid var(--hairline)}
+.guide-times time{display:block;color:var(--ink);font:clamp(22px,6.6vw,32px)/1.2 Wedding,serif;font-variant-numeric:lining-nums;margin-bottom:4px}
+@media(max-width:380px){.guide-times a{font-size:12px}}
+/* Compact dress note. */
+main>#dresscode:not(#start){display:block;background:var(--paper);text-align:center;margin:auto;max-width:1180px;padding:0 6% clamp(48px,5vw,76px)}
+.attire{border-top:1px solid var(--hairline);padding-top:clamp(42px,5vw,72px)}
+#dresscode .attire h2{font-size:clamp(36px,5vw,68px);line-height:1.04;margin:16px auto}
+#dresscode .attire h2 em{font-size:inherit;margin:0;display:inline-block}
+main>#dresscode:not(#start) p{font:16px/1.6 Arial,sans-serif;margin:0 auto;max-width:52ch}
+#dresscode .fabric{margin:26px auto 0;max-width:500px}
+#dresscode .fabric small{font-size:10px;color:var(--rose);justify-content:center}
+#dresscode .palette{display:flex;flex-wrap:nowrap;justify-content:center;align-items:start;gap:clamp(10px,2.4vw,36px);margin:17px auto 0}
+#dresscode .palette figure{width:auto;min-width:0}
+#dresscode .palette figure div{width:clamp(24px,3vw,34px);height:auto;aspect-ratio:1;border-radius:50%;margin:auto}
+#dresscode .palette figure div:before{display:none;content:none}
+#dresscode .palette figcaption{font-size:clamp(14px,1.4vw,18px);margin-top:7px}
+@media(max-width:540px){
+ main>#dresscode:not(#start) p{font-size:15px;text-wrap:balance}
+ #dresscode .palette{gap:0;justify-content:space-between}
+ #dresscode .palette figcaption{font-size:clamp(12px,3.8vw,16px)}
 }
