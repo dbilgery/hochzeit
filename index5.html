@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=8">
+<link rel="stylesheet" href="milo5.css?v=9">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -132,7 +132,7 @@ if ('IntersectionObserver' in window) {
 <section id="fest">
  <div class="vow">
   <small>Wir heiraten</small>
-  <h2>Ein Samstag <em>im Juli.</em></h2>
+  <h2 class="phrase"><span>Ein Samstag</span> <em>im Juli.</em></h2>
   <p>Die Kirchentür geht auf. Wir drehen uns um und sehen euch. Das ist einer dieser Momente, auf die wir uns jetzt schon freuen.</p>
  </div>
  <div class="july">
@@ -183,7 +183,7 @@ if ('IntersectionObserver' in window) {
 <section id="tag">
 
  <small>Unser Ablauf</small>
- <h2>Vom Ja <em>bis drei.</em></h2>
+ <h2 class="phrase"><span>Vom Ja</span> <em>bis drei.</em></h2>
  <a class="jump" href="#kirche">Direkt zur Anfahrt <span aria-hidden="true">↓</span></a>
  <div class="journey">
  <svg class="thread" aria-hidden="true" fill="none"><path/><path pathLength="1"/></svg>
@@ -270,7 +270,7 @@ if ('IntersectionObserver' in window) {
  <figure class="look"><img loading="lazy" src="abendgarderobe.webp" alt="Outfit-Inspiration mit einem fließenden roséfarbenen Kleid und einem dunkelblauen Anzug" width="1122" height="1402"></figure>
  <div class="attire">
  <small>Dresscode</small>
- <h2>Festlich <em>in Farbe.</em></h2>
+ <h2 class="phrase"><span>Festlich</span> <em>in Farbe.</em></h2>
  <p>Wählt ein Outfit, in dem ihr euch wohlfühlt und bis drei Uhr morgens mit uns tanzen könnt. <em>Bitte verzichtet auf Weiß, Schwarz und Grün.</em></p>
  <div class="fabric">
   <small>Farben zur Inspiration</small>
@@ -285,7 +285,7 @@ if ('IntersectionObserver' in window) {
 </section>
 <section id="fragen">
  <div class="faq-intro"><small>Für eure Planung</small>
- <h2>Gut zu <em>wissen</em></h2></div>
+ <h2 class="phrase"><span>Gut zu</span> <em>wissen</em></h2></div>
  <div class="faq-items">
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
  <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
@@ -308,7 +308,7 @@ if ('IntersectionObserver' in window) {
 <section id="antwort">
 
  <div class="reply-intro"><small>24. Juli 2027</small>
- <h2>Seid ihr <em>dabei?</em></h2>
+ <h2 class="phrase"><span>Seid ihr</span> <em>dabei?</em></h2>
  <p class="note">Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.</p></div>
  <div class="response">
   <div class="emboss" aria-hidden="true"><span class="logo">S<span>D</span></span></div>
@@ -532,16 +532,30 @@ addEventListener('scroll',update,{passive:true});
 addEventListener('resize',update);
 addEventListener('load',update);
 draw();
+// Observe the stationary layout boxes once. Only their contents move.
 if('IntersectionObserver' in window && !motion.matches){
+ const show=el=>{
+  el.classList.add('visible');
+  observer.unobserve(el);
+ };
  const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries) if(entry.isIntersecting){
-   entry.target.classList.add('visible');
-   observer.unobserve(entry.target);
-  }
- },{rootMargin:'0px 0px -5% 0px'});
- document.querySelectorAll('h2, footer em, .july, .album, .chapters, .look, .fabric, li, .place figure, .directions>small, .directions>p:not(.travel), #dresscode p').forEach(el=>{
-  el.classList.add('reveal');observer.observe(el);
+  for(const entry of entries)if(entry.isIntersecting)show(entry.target);
+ },{rootMargin:'0px 0px 20px'});
+ const watch=(selector,kind)=>document.querySelectorAll(selector).forEach(el=>{
+  el.classList.add(kind);
+  observer.observe(el);
  });
+ watch('#wir h2, .album, .chapters, .july','reveal');
+ watch('h2:not(#wir h2), .vow p, .journey li, #unterwegs, #ort>figure, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em','cue');
+ document.addEventListener('focusin',event=>{
+  const box=event.target.closest('.cue,.reveal');
+  if(box&&!box.classList.contains('visible'))show(box);
+ });
+ motion.addEventListener('change',()=>{
+  if(!motion.matches)return;
+  observer.disconnect();
+  document.querySelectorAll('.cue,.reveal').forEach(el=>el.classList.add('visible'));
+ },{once:true});
 }
 
 </script>
@@ -549,6 +563,17 @@ if('IntersectionObserver' in window && !motion.matches){
 <script src="album.js?v=13.3"></script>
 <script src="invite.js?v=13.7"></script>
 <script>
+// The shared invitation script sets plain text for addressed replies.
+const question=document.querySelector('#antwort h2');
+if(!question.querySelector('em')){
+ const [opening,ending]=question.textContent.split(' dabei');
+ if(ending==='?'){
+  const lead=document.createElement('span'),closing=document.createElement('em');
+  lead.textContent=opening;
+  closing.textContent='dabei?';
+  question.replaceChildren(lead,' ',closing);
+ }
+}
 // Reuse the greeting already prepared by invite.js, including custom salutations.
 const seat=document.querySelector('#platz');
 const inscription=seat.querySelector('.placecard em');

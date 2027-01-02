@@ -91,11 +91,6 @@ main>#dresscode:not(#start) p em{font:italic 24px/1.2 Wedding,serif;color:var(--
 #delivery .post .cover:after{background:linear-gradient(#fffaf2,#decebb)}
 #delivery .post .pocket{background:linear-gradient(145deg,#ede2d3,#cbb9a2)}
 #delivery .post .pocket:after{background:linear-gradient(#e9ded0,#fff9f0)}
-@media(prefers-reduced-motion:no-preference){
- @supports(animation-timeline:view()){
-  .look img{animation:hallZoom linear both;animation-timeline:view()}
- }
-}
 .response #step:after,.response #step:before{width:auto}
 @media(max-width:760px){
  .look img{height:clamp(220px,39svh,440px);object-position:center 55%}
@@ -400,5 +395,67 @@ main>#milo:not(#start){display:block;overflow:visible;height:auto;scroll-margin-
  @media(min-height:540px){
   main>#milo.film:not(#start){height:206svh}
   .film .milo-screen{position:sticky;top:0}
+ }
+}
+
+/* Motion for the invitation's interior. The album keeps its own page turns. */
+:root{--settle:cubic-bezier(.19,.76,.22,1);--turn-page:.76s;--beat:105ms}
+h2.phrase>*,#map-title>span{display:inline-block}
+#dresscode h2 em{margin-top:.08em}
+@media screen and (prefers-reduced-motion:no-preference){
+ /* Preserve the final type metrics and allow room for italic flourishes. */
+ :is(h2.phrase,#map-title).cue>*,h2.cue:not(.phrase,#map-title),footer em.cue{
+  transition:transform var(--turn-page) var(--settle),clip-path var(--turn-page) var(--settle),opacity .45s;
+  clip-path:inset(-.35em -.38em -.4em)
+ }
+ :is(h2.phrase,#map-title).cue:not(.visible)>*,h2.cue:not(.phrase,#map-title,.visible),footer em.cue:not(.visible){
+  transform:translateY(.36em);opacity:0;clip-path:inset(-.35em -.38em 100%)
+ }
+ :is(h2.phrase,#map-title).cue>em{transition-delay:var(--beat)}
+ /* Only move the print and typography. Never shift the measured route or its links. */
+ .journey .cue figure,#unterwegs.cue .pocket-preview{
+  transform-origin:50% 80%;transition:transform .88s var(--settle),opacity .5s,rotate .55s var(--settle),scale .45s
+ }
+ .journey .cue:not(.visible) figure,#unterwegs.cue:not(.visible) .pocket-preview{
+  opacity:0;transform:translateY(25px) rotate(4deg) scale(.965)
+ }
+ .journey .cue:nth-child(even):not(.visible) figure{transform:translateY(25px) rotate(-4deg) scale(.965)}
+ .journey .cue div>:is(small,h3,p),p.cue,.fabric.cue figure{
+  transition:opacity .46s var(--delay,var(--beat)),translate .68s var(--settle) var(--delay,var(--beat))
+ }
+ .journey .cue div>small{display:block}
+ .journey .cue div>h3{--delay:.15s}
+ .journey .cue div>p{--delay:.2s}
+ .journey .cue:not(.visible) div>:is(small,h3,p),p.cue:not(.visible),.fabric.cue:not(.visible) figure{
+  opacity:0;translate:0 12px
+ }
+ .fabric.cue figure:nth-child(2){--delay:.16s}
+ .fabric.cue figure:nth-child(3){--delay:.215s}
+ .fabric.cue figure:nth-child(4){--delay:.27s}
+ .fabric.cue figure:nth-child(5){--delay:.325s}
+ #dresscode .palette figure div:before{transition:scale .7s var(--settle)}
+ /* Original crop at rest, including browsers with view timelines. */
+ #ort>figure.cue img,.look.cue img{
+  animation:none;transition:clip-path .94s var(--settle),transform 1.24s var(--settle),opacity .55s;
+  clip-path:inset(0)
+ }
+ #ort>figure.cue:not(.visible) img,.look.cue:not(.visible) img{
+  transform:scale(1.055);clip-path:inset(6% 8%);opacity:.2
+ }
+ .cue:focus-within *{transition-delay:0s!important}
+ .action .arrow,.textlink .arrow,#unterwegs .action svg{transition:translate .32s var(--settle)}
+ @media(hover:hover){
+  a[target="_blank"]:is(.action,.textlink):hover .arrow{translate:2px -2px}
+  a[download]:hover svg,.journey a[href="#heimweg"]:hover .arrow{translate:0 3px}
+ }
+ .action:active,.hall-switch button:active{scale:.98}
+ .action,.hall-switch button{transition:scale .18s,background-color .3s,color .3s,transform .3s var(--settle)}
+ #fragen summary:after{transition:rotate .38s var(--settle)}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  #fragen details::details-content{
+   interpolate-size:allow-keywords;block-size:0;overflow:clip;
+   transition:block-size .38s var(--settle),content-visibility .38s allow-discrete
+  }
+  #fragen details[open]::details-content{block-size:auto}
  }
 }
