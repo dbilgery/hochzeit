@@ -51,8 +51,8 @@
   if(live){
    get('today-date').textContent=(preview?'Vorschau · ':'')+(next==='day'?'Samstag · 24. Juli 2027':'Sonntag · 25. Juli 2027');
    if(next==='night')get('today-title').textContent='Bis zum letzten Tanz!';
-   get('welcome-guest').textContent=next==='night'?'Kommt gut nach Hause!':greetingText;
-   get('pocket-title').textContent='Euer Begleiter für heute';
+   get('welcome-guest').textContent=next==='night'?(single?'Komm gut nach Hause!':'Kommt gut nach Hause!'):greetingText;
+   get('pocket-title').textContent=single?'Dein Begleiter für heute':'Euer Begleiter für heute';
    get('promise').textContent='Alle Wege, der Ablauf und die Heimfahrt auf einen Blick.';
    get('days').textContent=next==='day'?'Heute heiraten wir':'Unser Hochzeitswochenende';
   }else if(after){
