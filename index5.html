@@ -600,15 +600,33 @@ function line(){
      d+=' C'+xy(-21,-26)+' '+xy(21,-26)+' '+xy(21,0);
      d+=' a14 14 0 1 1 -28 0 a14 14 0 1 1 28 0';
      d+=' C'+xy(21,19)+' '+xy(0,20)+' '+xy(0,42);
-   }else if(i===1){
-     // A single loose loop. Incoming and outgoing tangents match at every join.
-     d+=' C'+xy(0,-19)+' '+xy(-18,-5)+' '+xy(-18,9);
-     d+=' C'+xy(-18,33)+' '+xy(18,9)+' '+xy(18,-9);
-     d+=' C'+xy(18,-34)+' '+xy(0,-11)+' '+xy(0,42);
    }else{
-     const bend=i===2?11:-12;
-     d+=' C'+xy(0,-25)+' '+xy(bend,-20)+' '+xy(bend,0);
-     d+=' C'+xy(bend,26)+' '+xy(0,23)+' '+xy(0,42);
+     // Local pen coordinates keep the motifs upright on alternating sides of the album.
+     const ink=path=>path.replace(/(-?[0-9.]+),(-?[0-9.]+)/g,(_,u,v)=>xy(side*Number(u),Number(v)));
+     if(i===1){
+       // Champagne flute, from the rolled rim to the foot.
+       d+=ink(` C0,-32 -10,-32 -10,-22
+         C-10,-25 10,-25 10,-22 C10,-19 -10,-19 -10,-22
+         C-9,-10 -9,3 0,3 C9,3 9,-10 10,-22
+         L9,-12 Q0,-9 -9,-12 C-8,-4 -7,3 0,3
+         L0,19 Q0,22 -9,23 C-13,25 13,25 9,23 Q0,22 0,19
+         C0,26 0,32 0,42`);
+     }else if(i===2){
+       // Fork and knife cross at the handles.
+       d+=ink(` C0,-31 -24,-30 -18,-20
+         L-11,-10 Q-7,-5 -3,-9 L-13,-23 L-3,-9
+         Q2,-12 -1,-16 L-8,-26 L-1,-16 Q2,-12 -3,-9
+         L15,18 Q17,22 14,23 Q12,24 10,20 L0,-2
+         Q-3,-6 4,-15 Q10,-23 17,-23 Q19,-23 17,-20 L3,1
+         L-12,22 Q-14,25 -16,22 Q-17,21 -15,18 L0,-2
+         L-15,18 C-22,27 0,29 0,42`);
+     }else{
+       // A pair of beamed notes.
+       d+=ink(` C0,-32 15,-34 15,-23
+         L-8,-17 L-8,15 C-8,22 -22,25 -21,18 C-20,12 -10,10 -8,14
+         L-8,-11 L15,-17 L15,-23 L15,9
+         C15,16 1,19 2,12 C3,6 13,4 15,8 C20,18 0,23 0,42`);
+     }
    }
    point(y+42*scale);
    const end=top+h;
