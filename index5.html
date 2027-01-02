@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=37">
+<link rel="stylesheet" href="milo5.css?v=38">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -212,7 +212,7 @@ if ('IntersectionObserver' in window) {
 <section id="tag">
 
  <small class="chapter-label">Unser Ablauf</small>
- <h2 class="phrase"><span>Vom Ja</span> <em>bis drei.</em></h2>
+ <h2 class="phrase"><span>Vom ersten Blick</span> <em>bis zum letzten Tanz.</em></h2>
  <a class="jump" href="#kirche">Direkt zur Anfahrt <span aria-hidden="true">↓</span></a>
  <div class="journey">
  <svg class="thread" aria-hidden="true" fill="none"><defs><linearGradient id="silk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#aa6e78"/><stop offset=".90" stop-color="#a66070"/><stop offset=".97" stop-color="#995968"/></linearGradient></defs><path/><path pathLength="1"/></svg>
@@ -571,7 +571,7 @@ if(location.hash==='#heimweg')homeTrip.open=true;
 const steps=[...document.querySelectorAll('.journey li')],trail=document.querySelector('.thread');
 let lastY=0;
 // Measure the route only after layout changes. Loops consume more thread than straight sections.
-let knots=[], prints=[];
+let knots=[], prints=[], slopes=[];
 function line(){
  const rect=trail.getBoundingClientRect(), w=rect.width, mid=w/2;
  if(!w||!rect.height)return;
@@ -592,7 +592,7 @@ function line(){
    const scale=narrow?Math.min(1,w/370):Math.min(w/750,1.24);
    const xy=(u,v)=>(x+u*scale*side)+' '+(y+v*scale);
    prints.push([step.querySelector('img'),top,step.querySelector('figure').offsetHeight]);
-   d+=' C'+(narrow&&i?w-x:mid)+' '+(top+h*.23)+' '+xy(0,-95)+' '+xy(0,-42);
+   d+=' C'+(narrow&&i?w-x+side*12*scale:mid)+' '+(top+h*.23)+' '+xy(0,-95)+' '+xy(0,-42);
    point(y-42*scale);
    if(i===0){
      d+=' C'+xy(0,-24)+' '+xy(-21,-20)+' '+xy(-21,0);
@@ -601,19 +601,25 @@ function line(){
      d+=' a14 14 0 1 1 -28 0 a14 14 0 1 1 28 0';
      d+=' C'+xy(21,19)+' '+xy(0,20)+' '+xy(0,42);
    }else if(i===1){
-     d+=' C'+xy(2,-12)+' '+xy(-34,16)+' '+xy(-13,15)+' C'+xy(18,13)+' '+xy(28,-24)+' '+xy(6,-11)+' S'+xy(0,23)+' '+xy(0,42);
-   }else if(i===2){
-     d+=' C'+xy(0,-15)+' '+xy(-16,17)+' '+xy(-10,42);
+     // A single loose loop. Incoming and outgoing tangents match at every join.
+     d+=' C'+xy(0,-19)+' '+xy(-18,-5)+' '+xy(-18,9);
+     d+=' C'+xy(-18,33)+' '+xy(18,9)+' '+xy(18,-9);
+     d+=' C'+xy(18,-34)+' '+xy(0,-11)+' '+xy(0,42);
    }else{
-     d+=' C'+xy(0,-28)+' '+xy(-34,-6)+' '+xy(-13,-7)+' S'+xy(21,-34)+' '+xy(12,-15)+' S'+xy(-33,34)+' '+xy(-9,24)+' S'+xy(22,0)+' '+xy(0,42);
+     const bend=i===2?11:-12;
+     d+=' C'+xy(0,-25)+' '+xy(bend,-20)+' '+xy(bend,0);
+     d+=' C'+xy(bend,26)+' '+xy(0,23)+' '+xy(0,42);
    }
    point(y+42*scale);
    const end=top+h;
-   d+=' C'+xy(17,88)+' '+(narrow?x:mid)+' '+(end-40)+' '+(narrow?x:mid)+' '+end;
+   const reach=(end-y-42*scale)*.38;
+   const exit=narrow?x-side*(i===3?26:12)*scale:mid;
+   const turn=narrow && i===steps.length-1;
+   d+=' C'+x+' '+(y+42*scale+reach)+' '+(turn?exit-17:exit)+' '+(end-(turn?34:reach))+' '+exit+' '+end;
    point(end);
  });
  const end=rect.height-18;
- d+=' C'+(narrow?w*.07:mid)+' '+(end-(narrow?53:88))+' '+(mid-50)+' '+(end-85)+' '+(mid-22)+' '+(end-37);
+ d+=' C'+(narrow?w*.07+26*Math.min(1,w/370)+17:mid)+' '+(end-(narrow?58:88))+' '+(mid-50)+' '+(end-85)+' '+(mid-22)+' '+(end-37);
  point(end-37);
  d+=' C'+(mid-8)+' '+(end-13)+' '+(mid+5)+' '+(end-10)+' '+mid+' '+end;
  d+=' C'+(mid+8)+' '+(end-13)+' '+(mid+42)+' '+(end-32)+' '+(mid+24)+' '+(end-45);
@@ -623,6 +629,14 @@ function line(){
  trail.lastElementChild.setAttribute('d',d);
  const length=knots[knots.length-1][1];
  knots.forEach(k=>k[1]/=length);
+ // Monotone cubic interpolation lets the pen accelerate into loops without jumping.
+ const rates=knots.slice(1).map(([y,v],i)=>(v-knots[i][1])/(y-knots[i][0]));
+ slopes=knots.map((_,i)=>{
+   if(!i)return rates[0];
+   if(i===rates.length)return rates[i-1];
+   const left=rates[i-1],right=rates[i];
+   return 2*left*right/(left+right);
+ });
 }
 let highlighted;
 function stitch(y){
@@ -638,7 +652,10 @@ function stitch(y){
  }
  for(let i=1;i<knots.length;i++){
    const [b,v]=knots[i], [a,u]=knots[i-1];
-   if(y<=b)return u+(v-u)*clamp((y-a)/(b-a));
+   if(y<=b){
+     const t=clamp((y-a)/(b-a)),r=1-t;
+     return u+(v-u)*t*t*(3-2*t)+(b-a)*t*r*(r*slopes[i-1]-t*slopes[i]);
+   }
  }
  return 1;
 }

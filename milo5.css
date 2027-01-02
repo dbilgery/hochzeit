@@ -1075,3 +1075,6 @@ main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 24
  .swatches.cue:not(.visible) path{stroke-dashoffset:1}
 }
 
+
+#tag>h2.phrase{font-size:clamp(30px,10.6vw,84px);line-height:1.04}
+#tag>h2.phrase>*{display:block;text-wrap:balance}
