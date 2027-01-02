@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=17">
+<link rel="stylesheet" href="milo5.css?v=18">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -856,4 +856,123 @@ motion.addEventListener('change',()=>{
 })();
 </script>
 <script src="begleiter5.js?v=1"></script>
+<dialog id="tour-view" aria-label="Bilder zum Tagesablauf">
+ <div class="photo-top">
+  <small></small>
+  <button type="button" class="photo-zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6.5 10h7"/><path class="plus" d="M10 6.5v7"/></svg></button>
+  <button type="button" class="photo-close" autofocus aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ </div>
+ <div class="photo-stage"><img alt="" draggable="false"></div>
+ <div class="photo-nav">
+  <button type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7M4 12l7 7"/></svg></button>
+  <div aria-live="polite" aria-atomic="true"><small></small><em></em></div>
+  <button type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16l-7-7M20 12l-7 7"/></svg></button>
+ </div>
+</dialog>
+<script>
+(()=>{
+ const view=document.querySelector('#tour-view');
+ if(!view.showModal)return;
+ const stage=view.querySelector('.photo-stage'), photo=stage.querySelector('img');
+ const zoom=view.querySelector('.photo-zoom'), close=view.querySelector('.photo-close');
+ const [prev,next]=view.querySelectorAll('.photo-nav button');
+ const cards=[...document.querySelectorAll('.journey figure')];
+ const fingers=new Map();
+ let index=0,scale=1,x=0,y=0,start,lastTap,opener,origin;
+ const bound=(v,limit)=>Math.max(-limit,Math.min(v,limit));
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ function paint(){
+   x=bound(x,Math.max(0,(photo.offsetWidth*scale-stage.clientWidth)/2));
+   y=bound(y,Math.max(0,(photo.offsetHeight*scale-stage.clientHeight)/2));
+   photo.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
+   const large=scale>1;
+   if(view.classList.contains('large')!==large){
+     view.classList.toggle('large',large);
+     zoom.setAttribute('aria-label',large?'Ganzes Foto zeigen':'Vergrößern');
+   }
+ }
+ function reset(){scale=1;x=y=0;lastTap=null;fingers.clear();paint()}
+ function toggle(at={x:0,y:0}){
+   if(scale>1)return reset();
+   scale=2.5;x=-at.x*1.5;y=-at.y*1.5;paint();
+ }
+ function show(i){
+   index=(i+cards.length)%cards.length;
+   const card=cards[index], source=card.querySelector('img'), row=card.closest('li');
+   photo.alt=source.alt;photo.src=source.currentSrc||source.src;
+   view.querySelector('.photo-top small').textContent=row.querySelector('time').textContent;
+   view.querySelector('.photo-nav small').textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+   view.querySelector('.photo-nav em').textContent=row.querySelector('.moment-label').textContent.split(' · ')[0];
+   reset();
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)photo.animate([{opacity:.3},{opacity:1}],{duration:240});
+ }
+ cards.forEach((card,i)=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='photo-open';
+   button.setAttribute('aria-haspopup','dialog');
+   button.setAttribute('aria-label','Foto vergrößern – '+card.querySelector('img').alt);
+   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+   card.append(button);
+   button.onclick=()=>{
+     opener=button;origin={width:innerWidth,y:scrollY};view.showModal();document.documentElement.classList.add('tour-open');show(i);
+   };
+ });
+ view.onclose=()=>{
+   document.documentElement.classList.remove('tour-open');
+   opener.focus({preventScroll:true});
+   if(innerWidth===origin.width)window.scrollTo({top:origin.y,behavior:'instant'});
+   else opener.scrollIntoView({block:'center',behavior:'instant'});
+   reset();
+ };
+ close.onclick=()=>view.close();
+ prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);
+ zoom.onclick=()=>toggle();
+ view.onkeydown=e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));
+   }
+ };
+ const point=e=>{
+   const r=stage.getBoundingClientRect();
+   return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};
+ };
+ function gesture(){
+   const [a,b]=fingers.values();
+   if(!b)return a;
+   return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.max(1,distance(a,b))};
+ }
+ function begin(multi){
+   start={...gesture(),scale,x0:x,y0:y,multi};
+ }
+ stage.onpointerdown=e=>{
+   if(e.button!==0||fingers.size>=2)return;
+   stage.setPointerCapture(e.pointerId);fingers.set(e.pointerId,point(e));begin(fingers.size>1);
+ };
+ stage.onpointermove=e=>{
+   if(!fingers.has(e.pointerId))return;
+   fingers.set(e.pointerId,point(e));
+   const p=gesture();
+   if(p.span)scale=Math.min(5,Math.max(1,start.scale*p.span/start.span));
+   x=p.x+(start.x0-start.x)*scale/start.scale;
+   y=p.y+(start.y0-start.y)*scale/start.scale;
+   paint();
+ };
+ stage.onpointerup=e=>{
+   if(!fingers.delete(e.pointerId))return;
+   if(fingers.size){begin(true);return}
+   if(start.multi){lastTap=null;return}
+   const p=point(e),dx=p.x-start.x,dy=p.y-start.y;
+   if(scale===1&&Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3){show(index-Math.sign(dx));return}
+   if(distance(p,start)>9){lastTap=null;return}
+   if(scale===1&&(Math.abs(p.x)>photo.offsetWidth/2||Math.abs(p.y)>photo.offsetHeight/2)){view.close();return}
+   const now=performance.now();
+   if(e.pointerType==='mouse'||(lastTap&&now-lastTap.t<330&&distance(p,lastTap)<36)){
+     toggle(p);lastTap=null;
+   }else lastTap={...p,t:now};
+ };
+ stage.onpointercancel=()=>{fingers.clear();lastTap=null};
+ new ResizeObserver(()=>{if(view.open)paint()}).observe(stage);
+})();
+</script>
 </body></html>
