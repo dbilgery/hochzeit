@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=31">
+<link rel="stylesheet" href="milo5.css?v=33">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -309,7 +309,13 @@ if ('IntersectionObserver' in window) {
  <div class="attire">
  <small class="chapter-label">Dresscode</small>
  <h2 class="phrase"><span>Eine Bitte</span> <em>von uns.</em></h2>
- <p>Bitte verzichtet auf<br><strong>Weiß, Schwarz und Grün.</strong><br>Das gilt auch für Anzüge.<br>Weiße Hemden sind natürlich erlaubt.</p>
+ <p>Bitte verzichtet auf diese drei Farben.</p>
+ <ul class="swatches" role="list">
+  <li><span aria-hidden="true"><svg viewBox="0 0 80 100"><path pathLength="1" d="M-3 102 Q39 48 83 -2"/></svg></span>Weiß</li>
+  <li><span aria-hidden="true"><svg viewBox="0 0 80 100"><path pathLength="1" d="M-3 102 Q39 48 83 -2"/></svg></span>Schwarz</li>
+  <li><span aria-hidden="true"><svg viewBox="0 0 80 100"><path pathLength="1" d="M-3 102 Q39 48 83 -2"/></svg></span>Grün</li>
+ </ul>
+ <p>Das gilt auch für Anzüge.<br>Weiße Hemden sind natürlich erlaubt.</p>
  </div>
 </section>
 <section id="fragen">
@@ -696,7 +702,7 @@ if('IntersectionObserver' in window && !motion.matches){
  });
  watch('.photo-note, .response','sunlit');
  watch('#wir h2, .album, .chapters, .july','reveal');
- watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .directions>p:not(.travel), .attire>p, footer em, footer .logo, .last-dance blockquote, .flourish','cue');
+ watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .directions>p:not(.travel), .attire>p, .swatches, footer em, footer .logo, .last-dance blockquote, .flourish','cue');
  document.addEventListener('focusin',event=>{
   const box=event.target.closest('.cue,.reveal');
   if(box&&!box.classList.contains('visible'))show(box);
@@ -756,7 +762,7 @@ if(window.invitation?.single){
  setCopy('#tanzen p','Das Licht wird wärmer, die Musik lauter. Den Rest überlassen wir dir.');
  for(const item of document.querySelectorAll('#album .print'))item.dataset.copy=item.dataset.copy.replace('mit euch','mit dir');
  const dress=document.querySelector('.attire p');
- dress.firstChild.textContent='Bitte verzichte auf ';
+ dress.textContent='Bitte verzichte auf diese drei Farben.';
  setCopy('#heimweg summary','Wie komme ich nachts heim?');
  setCopy('#heimweg + details summary','Darf ich fotografieren und Bilder teilen?');
  setCopy('#menu-choice-note','Dominik liebt Rinderfilet, Sophie Spaghetti aus dem Parmesanlaib (vegetarisch). Wähle dein Lieblingsgericht.');
