@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=21">
+<link rel="stylesheet" href="milo5.css?v=22">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -281,68 +281,58 @@ if ('IntersectionObserver' in window) {
   <p id="saved-app" hidden>Ihr könnt die Seite am Hochzeitstag direkt über das B auf eurem Home-Bildschirm öffnen.</p>
  </aside>
 </section>
-<section id="kirche" class="place">
- <section class="atlas" id="karte" aria-labelledby="map-title">
+<section id="kirche" class="route-guide" aria-labelledby="map-title">
+ <div class="route-intro" id="karte">
   <small class="chapter-label">Eure Anfahrt</small>
-  <h2 id="map-title" class="verse"><span>Von Kemnat</span> <em>ins Remstal</em></h2>
-  <div class="destinations" role="group" aria-label="Direkt zu den Adressen">
-   <a href="#kemnat">01 · Kirche</a>
-   <svg viewBox="0 0 220 40" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="5" cy="21" r="4"/><path pathLength="1" d="M9 21C51 21 54 43 102 21S167 7 211 21"/><circle cx="215" cy="21" r="4"/></svg>
-   <a href="#remshalden">02 · MILO</a>
-  </div>
-  <details class="overview"><summary>Übersichtskarte</summary><div class="painting">
-   <img loading="lazy" decoding="async" width="1536" height="1024" src="remstal-karte.webp" alt="Illustrierte Übersicht mit der Kirche in Kemnat, dem MILO in Remshalden und der S-Bahn in Grunbach">
-   <svg class="trails" viewBox="0 0 1536 1024" aria-hidden="true">
-    <defs>
-     <path id="bridle" pathLength="1" d="M365 631C430 701 590 644 591 595S675 517 733 511C802 505 833 521 884 536C1045 585 1050 434 1165 386"/>
-     <path id="footway" pathLength="1" d="M1245 722C1290 633 1449 658 1444 528Q1446 445 1398 383"/>
-    </defs>
-    <g class="ride"><use href="#bridle"/><use href="#bridle"/></g>
-    <g class="walk"><use href="#footway"/><use href="#footway"/></g>
-    <g class="waypoints"><circle cx="365" cy="631" r="13"/><circle cx="1165" cy="386" r="13"/><circle cx="1245" cy="722" r="11"/><circle cx="1398" cy="383" r="11"/></g>
-   </svg>
-   <a class="pin start-pin" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bartholom%C3%A4uskirche,+Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat" target="_blank" rel="noreferrer" aria-label="Route zur Bartholomäuskirche in Google Maps öffnen"><span>Kirche <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></span></a>
-   <a class="pin end-pin" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noreferrer" aria-label="Route zum MILO in Google Maps öffnen"><span>MILO <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></span></a>
-   <a class="pin rail-pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bahnhof+Grunbach,+Remshalden&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=walking" target="_blank" rel="noreferrer" aria-label="Fußweg vom Bahnhof Grunbach zum MILO in Google Maps öffnen"><span>S2 Grunbach <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></span></a>
-  </div>
-  <div class="map-key">Illustration · Nicht maßstabsgetreu</div></details>
- </section>
- <figure class="travel-photo"><img loading="lazy" decoding="async" width="750" height="989" src="kemnat-foto.webp" alt="Die Bartholomäuskirche mit ihrem Kirchturm in Kemnat"></figure>
- <div class="directions" id="kemnat">
-  <small>01 <i></i> Trauung · <time datetime="2027-07-24T14:00:00+02:00">14:00 Uhr</time></small>
-  <h2>Bartholomäus&shy;kirche</h2>
-  <address>Hauptstraße 15<br>73760 Ostfildern-Kemnat</address>
-  <div class="route-tools"><a class="action" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bartholom%C3%A4uskirche,+Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat">Route zur Kirche&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+  <h2 id="map-title" class="phrase"><span>Von Kemnat</span> <em>ins Remstal.</em></h2>
+ </div>
+ <div class="route-itinerary">
+  <article class="directions route-stop" id="kemnat" aria-labelledby="church-name">
+   <div class="stop-heading">
+    <div class="route-thumb church-thumb"><img loading="lazy" decoding="async" width="750" height="989" src="kemnat-foto.webp" alt="Die Bartholomäuskirche in Kemnat"></div>
+    <div>
+     <small class="stop-time"><time datetime="2027-07-24T13:45:00+02:00">13:45 Uhr</time> · Ankommen</small>
+     <h3 id="church-name">Bartholomäus&shy;kirche</h3>
+     <address>Hauptstraße 15<br>73760 Ostfildern-Kemnat</address>
+    </div>
+   </div>
+   <div class="route-tools"><a class="action" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bartholom%C3%A4uskirche,+Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat">Route zur Kirche&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
     <button type="button" class="copy-place" aria-label="Adresse der Kirche kopieren" hidden><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="6" y="5" width="11" height="14" rx="1.5"/><path d="M12 3V1H1V15H4"/></svg>Adresse kopieren</button>
     <span role="status"></span>
    </div>
-  <dl>
-   <dt>Parken</dt><dd>In der Pfarrstraße gibt es nur vier Plätze. Plant bitte etwas Zeit für die Parkplatzsuche ein.</dd>
-   <dt>Ankommen</dt><dd>Bitte seid spätestens um <b>13:45 Uhr</b> in der Kirche. Es gibt freie Platzwahl.</dd>
-   <dt>Zugang</dt><dd>Über den Pfarrhof kommt ihr barrierefrei in die Kirche.</dd>
-  </dl>
- </div>
- <aside class="onward">
-  <em>Nach der Trauung</em>
-  <span>Ihr fahrt selbst zum MILO. Bildet gerne Fahrgemeinschaften.</span>
-  <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=driving" target="_blank" rel="noreferrer">Von der Kirche zum MILO <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
- </aside>
-</section>
-<section id="ort" class="place">
- <figure class="travel-photo"><img loading="lazy" decoding="async" width="1277" height="1919" src="lounge.avif" alt="Die Lounge im MILO mit Sesseln und beleuchtetem Blumenkranz">
- <figcaption><a href="saal.avif" target="_blank" rel="noreferrer">Saalfoto ansehen&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> · <a target="_blank" href="https://www.milo-location.de/galerie/" rel="noreferrer">Galerie des MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></figcaption></figure>
- <div class="directions" id="remshalden">
-  <small>02 <i></i> Feier · Remshalden</small>
-  <h2><em>MILO</em></h2>
-  <address>Hölzlestraße 17<br>73630 Remshalden</address>
-  <div class="route-tools"><a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noopener noreferrer">Route zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+   <dl class="stop-details">
+    <div><dt>Trauung</dt><dd>Beginn um <b>14:00 Uhr</b>. Bitte seid bis 13:45 Uhr da. Freie Platzwahl.</dd></div>
+    <div><dt>Parken</dt><dd>Vier Plätze in der Pfarrstraße. Plant bitte etwas Zeit für die Parkplatzsuche ein.</dd></div>
+    <div><dt>Zugang</dt><dd>Barrierefreier Zugang über den Pfarrhof.</dd></div>
+   </dl>
+  </article>
+  <div class="route-transfer">
+   <div class="route-thread" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><i></i></div>
+   <div class="route-handoff"><small>Nach der Trauung</small>
+    <p>Ihr fahrt selbst zum MILO. Bildet gerne Fahrgemeinschaften.</p>
+    <a class="route-between" aria-label="Route von der Kirche zum MILO öffnen" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=driving" target="_blank" rel="noreferrer">Route öffnen <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+   </div>
+  </div>
+  <article class="directions route-stop" id="remshalden" aria-labelledby="milo-name">
+   <span id="ort" class="route-anchor" aria-hidden="true"></span>
+   <div class="stop-heading">
+    <div class="route-thumb milo-thumb"><img loading="lazy" decoding="async" width="1277" height="1919" src="lounge.avif" alt="Lounge im MILO mit Sesseln und Blumenkranz"></div>
+    <div>
+     <small class="stop-time"><time datetime="2027-07-24T16:00:00+02:00">16:00 Uhr</time> · Sektempfang</small>
+     <h3 id="milo-name">MILO</h3>
+     <address>Hölzlestraße 17<br>73630 Remshalden</address>
+    </div>
+   </div>
+   <div class="route-tools"><a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=MILO%2C+H%C3%B6lzlestra%C3%9Fe+17%2C+73630+Remshalden" target="_blank" rel="noopener noreferrer">Route zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
     <button type="button" class="copy-place" aria-label="Adresse des MILO kopieren" hidden><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="6" y="5" width="11" height="14" rx="1.5"/><path d="M12 3V1H1V15H4"/></svg>Adresse kopieren</button>
     <span role="status"></span>
    </div>
-  <dl>
-   <dt>Parken</dt><dd>Direkt am MILO gibt es 28 Parkplätze.</dd>
-   <dt>S-Bahn</dt><dd>Ab Stuttgart mit der <b>S2 Richtung Schorndorf</b> bis <b>Grunbach</b>. Von dort geht ihr zu Fuß weiter.<br><a class="textlink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bahnhof+Grunbach,+Remshalden&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=walking" target="_blank" rel="noreferrer">Fußweg ab Grunbach&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></dd>
-  </dl>
+   <dl class="stop-details">
+    <div><dt>Parken</dt><dd>Direkt am MILO gibt es <b>28 Parkplätze</b>.</dd></div>
+    <div><dt>S-Bahn</dt><dd>Ab Stuttgart mit der <b>S2 Richtung Schorndorf</b> bis <b>Grunbach</b>. Von dort zu Fuß weiter.<br><a class="textlink" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bahnhof+Grunbach,+Remshalden&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden&amp;travelmode=walking" target="_blank" rel="noreferrer">Fußweg ab Grunbach&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></dd></div>
+    <div><dt>Location</dt><dd><a class="route-gallery" href="https://www.milo-location.de/galerie/" target="_blank" rel="noreferrer">Galerie des MILO <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></dd></div>
+   </dl>
+  </article>
  </div>
 </section>
 <section id="dresscode">

@@ -741,3 +741,69 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 @media(min-width:761px){#antwort .reply-deadline{margin-inline:0;text-align:left}}
 
 #antwort .meal-description:not([hidden]){display:block;color:var(--wine);font:13px/1.55 Arial,sans-serif;margin:0 auto 18px;max-width:45ch;text-wrap:pretty}
+
+/* Two destinations, a single clear itinerary. */
+main>#kirche.route-guide:not(#start){display:block;max-width:none;padding:clamp(58px,7vw,100px) max(5%,calc((100vw - 1300px)/2));background:var(--paper);text-align:center}
+#kirche.route-guide #karte{padding:0;margin:0 auto clamp(35px,5vw,62px)}
+#kirche.route-guide #map-title{font-size:clamp(44px,6.1vw,82px);margin:16px auto 0;max-width:16ch}
+#kirche .route-itinerary{display:grid;grid-template-columns:minmax(0,1fr) clamp(124px,12vw,165px) minmax(0,1fr);align-items:stretch;gap:clamp(14px,2.4vw,36px);max-width:1300px;padding:0;margin:auto}
+#kirche.route-guide :is(#kemnat,#remshalden){position:relative;min-width:0;margin:0;padding:24px clamp(16px,2.4vw,30px) 18px;border:1px solid #b89a704d;background:linear-gradient(134deg,#fffdfa,#fbf3ef);box-shadow:0 10px 35px #58323809;text-align:left;scroll-margin-top:80px}
+#kirche .stop-heading{display:grid;grid-template-columns:clamp(84px,9vw,122px) minmax(0,1fr);align-items:center;gap:clamp(14px,1.8vw,22px);min-height:120px}
+#kirche .route-thumb{aspect-ratio:4/5;overflow:hidden;background:#eaddcf}
+#kirche .route-thumb img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;mask-image:none;mix-blend-mode:normal}
+#kirche .church-thumb img{object-position:55% 0%;filter:sepia(.4) saturate(.62) brightness(1.11) contrast(.94)}
+#kirche .milo-thumb img{object-position:50% 50%}
+#kirche .stop-time{font:500 11px/1.5 Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--wine);display:block;text-wrap:pretty}
+#kirche .stop-heading h3{font:400 clamp(29px,3vw,42px)/1 Wedding,serif;letter-spacing:-.045em;margin:8px 0;overflow-wrap:anywhere;hyphens:manual}
+#kirche #milo-name{font-style:italic;color:var(--rose);font-size:clamp(35px,3.8vw,50px)}
+#kirche .stop-heading address{font:400 clamp(17px,1.5vw,21px)/1.28 Wedding,serif;user-select:text;overflow-wrap:anywhere}
+#kirche .route-tools{display:flex;flex-flow:row wrap;align-items:center;gap:4px 16px;margin:20px 0 12px}
+#kirche .route-tools .action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;margin:0;padding:13px 15px;background:var(--wine);color:#fffaf6;border:1px solid var(--wine);font:500 11px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0}
+#kirche .route-tools .action:hover{background:#5b2c37;border-color:#5b2c37}
+#kirche .route-tools .copy-place{min-height:44px;font-size:12px}
+#kirche .route-tools [role=status]{position:static;flex-basis:100%;font:13px/1.45 Arial,sans-serif;color:var(--wine)}
+#kirche .route-tools [role=status]:empty{display:none}
+#kirche .stop-details{margin:0}
+#kirche .stop-details>div{display:grid;grid-template-columns:minmax(66px,max-content) minmax(0,1fr);gap:12px;border-top:1px solid var(--hairline);padding:13px 0}
+#kirche .stop-details dt,#kirche .stop-details dd{margin:0;min-width:0;float:none;border:0;padding:0;width:auto}
+#kirche .stop-details dt{font:italic 20px/1.15 Wedding,serif;color:var(--wine)}
+#kirche .stop-details dd{font:14px/1.55 Arial,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+#kirche .stop-details a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 0;margin:0;font:13px/1.5 Arial,sans-serif;color:var(--wine);text-decoration:underline;text-underline-offset:4px;text-wrap:pretty}
+#kirche .stop-details a svg,#kirche .route-between svg{width:12px;flex:none}
+#kirche .route-transfer{display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:center;color:var(--wine);text-align:center}
+#kirche .route-thread{display:flex;align-items:center;justify-content:center;width:100%;gap:3px}
+#kirche .route-thread i{height:1px;background:var(--gold);flex:1}
+#kirche .route-thread svg{width:26px;height:26px;stroke:var(--wine);fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#kirche .route-handoff small{display:block;font:500 10px/1.5 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+#kirche .route-handoff p{max-width:22ch;margin:9px auto 7px;font:13px/1.55 Arial,sans-serif;text-wrap:balance;color:var(--ink)}
+#kirche .route-between{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;font:13px/1.4 Arial,sans-serif;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#kirche .route-anchor{position:absolute;top:0;scroll-margin-top:80px}
+@media(min-width:1001px){
+ #kirche .stop-details>div:last-child{padding-bottom:0}
+}
+@media(max-width:1000px){
+ #kirche .route-itinerary{grid-template-columns:minmax(0,1fr);gap:0;max-width:620px}
+ #kirche.route-guide :is(#kemnat,#remshalden){padding:20px clamp(14px,4vw,24px) 10px}
+ #kirche .stop-heading{grid-template-columns:clamp(76px,20vw,108px) minmax(0,1fr);min-height:0;gap:16px}
+ #kirche .stop-heading h3{font-size:clamp(28px,6.4vw,38px)}
+ #kirche .stop-time{font-size:10px;letter-spacing:.09em}
+ #kirche .stop-details>div{padding-block:11px}
+ #kirche .route-transfer{padding:16px 0;flex-direction:row;gap:16px;text-align:left;justify-content:center}
+ #kirche .route-thread{width:26px;height:92px;flex-direction:column;flex:none}
+ #kirche .route-thread i{width:1px;height:auto;flex:1}
+ #kirche .route-thread svg{rotate:90deg;flex:none}
+ #kirche .route-handoff p{max-width:31ch;margin:6px 0 0;text-wrap:pretty}
+ #kirche .route-between{justify-content:flex-start;min-height:38px}
+ #kirche .route-tools{margin:15px 0 8px;gap:4px 12px}
+}
+@media(max-width:360px){
+ #kirche.route-guide :is(#kemnat,#remshalden){padding:16px 12px 8px}
+ #kirche .stop-heading{grid-template-columns:72px minmax(0,1fr);gap:11px}
+ #kirche .stop-heading h3{font-size:28px}
+ #kirche .stop-details>div{grid-template-columns:64px minmax(0,1fr);gap:10px}
+ #kirche .route-tools{gap:4px 10px}
+}
+@media(min-width:1001px){
+ #kirche.route-guide #map-title{font-size:clamp(54px,5.5vw,76px);max-width:none}
+ #kirche.route-guide #karte{margin-bottom:44px}
+}
