@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=30">
+<link rel="stylesheet" href="milo5.css?v=31">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -325,11 +325,11 @@ if ('IntersectionObserver' in window) {
  <div class="faq-intro"><small class="chapter-label">Zur Planung</small>
  <h2 class="phrase"><span>Gut zu</span> <em>wissen</em></h2></div>
  <div class="faq-items">
- <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Die Weiterfahrt von Kemnat zum <a href="#remshalden">MILO in Remshalden</a> organisiert jeder selbst. Fahrgemeinschaften sind herzlich willkommen. <a href="#parken">Parken und Zugang</a></p></details>
- <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Wir feiern bis Sonntag, 25. Juli, um 3 Uhr. Die Heimfahrt organisiert jeder selbst. Die Verbindungen ab Grunbach für Sonntagmorgen stehen in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a>. Alternativ empfiehlt es sich, vorab ein Taxi zu bestellen.</p></details>
+ <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Nach der Trauung geht es in eigener Regie zum <a href="#remshalden">MILO in Remshalden</a>. Vielleicht findet sich schon vorab eine Fahrgemeinschaft? <a href="#parken">Parken und Zugang</a></p></details>
+ <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Um 3 Uhr am Sonntag endet die Feier. Bitte die Heimfahrt selbst organisieren. Am besten schon vorab ein Taxi bestellen oder die Verbindung ab Grunbach für Sonntagmorgen in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> prüfen.</p></details>
  <details><summary>Dürfen wir fotografieren und Bilder teilen?</summary><p>Sehr gerne! Fotos sind bei der Trauung und bei der Feier willkommen und dürfen auch auf Social Media geteilt werden.</p></details>
- <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Reden, Überraschungen und weitere Beiträge bitte ausschließlich mit unseren Trauzeugen <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b> abstimmen.</p></details>
- <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Das schönste Geschenk ist die gemeinsame Zeit. Darüber hinaus freuen wir uns über ein Geldgeschenk.</p></details>
+ <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Unsere Trauzeugen halten die Überraschungen für uns geheim. Bitte alle Beiträge ausschließlich mit <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b> abstimmen.</p></details>
+ <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Das größte Geschenk ist die gemeinsame Zeit. Wer uns darüber hinaus eine Freude machen möchte, kann mit einem Geldgeschenk zu unserer gemeinsamen Zukunft beitragen.</p></details>
 </div></section>
 <section id="antwort" class="reply-edition">
  <div class="reply-layout">
@@ -348,7 +348,7 @@ if ('IntersectionObserver' in window) {
 <div class="reply-content">
 
  <div class="reply-intro"><small class="chapter-label">24. Juli 2027</small>
- <h2 class="phrase"><span>Seid ihr</span> <em>dabei?</em></h2>
+ <h2><span>Seid ihr</span> <em>dabei?</em></h2>
  <p class="reply-deadline">Rückmeldung bis zum <time datetime="2027-03-02">2. März 2027</time></p>
  <p class="note">Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.</p></div>
  <div class="response stationery-sheet" id="reply-form">
@@ -382,10 +382,10 @@ if ('IntersectionObserver' in window) {
    <div id="paper">
     <div id="draft" dir="auto"></div>
     <button class="change" type="button">Angaben ändern</button>
-    <button class="action primary" id="seal">Brief falten</button>
+    <button class="action primary" id="seal">Brief falten &amp; versiegeln</button>
    </div>
    <div id="delivery" hidden>
-    <div class="post" aria-hidden="true"><div class="insert">Sophie &amp; Dominik</div><div class="pocket"></div><div class="cover"></div><img src="siegel.webp" alt=""></div>
+    <div class="post" aria-hidden="true"><div class="insert"><span class="letter-face">Liebe Sophie, lieber Dominik,</span><span class="letter-fold"><i>Sophie &amp; Dominik</i></span></div><div class="pocket"></div><div class="cover"></div><img src="siegel.webp" alt=""></div>
     <button class="backstep" id="unseal">Brief noch einmal lesen</button>
    <div class="instructions" id="recipient">Wählt in WhatsApp den Chat mit Sophie oder Dominik und tippt dort auf „Senden“.</div>
    <button class="action primary" id="whatsapp">WhatsApp öffnen</button>
@@ -635,7 +635,14 @@ function line(){
  const length=knots[knots.length-1][1];
  knots.forEach(k=>k[1]/=length);
 }
+let highlighted;
 function stitch(y){
+ const current=prints.findIndex((entry,i)=>y>=entry[1] && y<(prints[i+1]?.[1]??knots.at(-2)[0]));
+ if(current!==highlighted){
+   steps[highlighted]?.classList.remove('in-view');
+   steps[current]?.classList.add('in-view');
+   highlighted=current;
+ }
  for(const [img,top,h] of prints){
    const t=(y-top-.21*innerHeight)/h;
    if(t>-1.2 && t<2.2)img.style.setProperty('--drift',((clamp(t*.7+.15)-.5)*6).toFixed(2)+'%');
@@ -655,7 +662,12 @@ function draw(){
  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
  const y=Math.min(max,Math.max(0,scrollY));
  const box=trail.getBoundingClientRect();
- const progress=motion.matches?0:1-stitch(innerHeight*.71-box.top);
+ const inTour=box.bottom>0 && box.top<innerHeight;
+ const progress=motion.matches||box.bottom<=0?0:box.top>=innerHeight?1:1-stitch(innerHeight*.71-box.top);
+ if(!inTour || motion.matches){
+   steps[highlighted]?.classList.remove('in-view');
+   highlighted=undefined;
+ }
  markSection();
  compose(y);
  if(progress!==lastDraw){trail.style.setProperty('--draw',progress);lastDraw=progress}
@@ -691,6 +703,7 @@ if('IntersectionObserver' in window && !motion.matches){
   el.classList.add(kind);
   observer.observe(el);
  });
+ watch('.photo-note, .response','sunlit');
  watch('#wir h2, .album, .chapters, .july','reveal');
  watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, footer .logo, .last-dance blockquote, .flourish','cue');
  document.addEventListener('focusin',event=>{
@@ -700,7 +713,7 @@ if('IntersectionObserver' in window && !motion.matches){
  motion.addEventListener('change',()=>{
   if(!motion.matches)return;
   observer.disconnect();
-  document.querySelectorAll('.cue,.reveal').forEach(el=>el.classList.add('visible'));
+  document.querySelectorAll('.cue,.reveal,.sunlit').forEach(el=>el.classList.add('visible'));
  },{once:true});
 }
 
@@ -725,6 +738,21 @@ const seat=document.querySelector('#platz');
 const inscription=seat.querySelector('.placecard em');
 const greeting=front.querySelector('.dedication')?.textContent;
 if(greeting)inscription.textContent=greeting;
+// Keep custom salutations intact. Only use first names as a vocative.
+const guestsForTable=window.invitation;
+if(guestsForTable?.names.length){
+ const {names,extra}=guestsForTable;
+ const count=names.length+extra;
+ const places=['','ein Platz','zwei Plätze','drei Plätze','vier Plätze','fünf Plätze','sechs Plätze'];
+ const mealIntro=document.querySelector('#abendessen p');
+ mealIntro.textContent=count===1?'An der langen Tafel haben wir einen Platz für dich freigehalten.':
+   count<=6?'An der langen Tafel sind '+places[count]+' für euch reserviert.':'Wir haben euch einen Platz an unserer langen Tafel freigehalten.';
+ const firstNames=names.map(n=>n.split(' ')[0]).join(' & ');
+ if(!extra && names.length<=3 && firstNames.length<=32 && greeting==='Für '+firstNames){
+   const lead=question.querySelector('span');
+   if(lead)lead.textContent=firstNames+', '+(count===1?'bist du':'seid ihr');
+ }
+}
 if(window.invitation?.single){
  hero.querySelector('.toast span').textContent='Wir haben dir';
  seat.querySelector('p span').textContent='dich';
@@ -744,6 +772,11 @@ if(window.invitation?.single){
  setCopy('#menu-choice-note','Dominik liebt Rinderfilet, Sophie Spaghetti aus dem Parmesanlaib (vegetarisch). Wähle dein Lieblingsgericht.');
  setCopy('#promise','Am 24. Juli wird diese Seite zu deinem persönlichen Begleiter: mit Tagesablauf, Anfahrt und Tipps für die Heimfahrt.');
  if(greeting==='Für euch')inscription.textContent='Für dich';
+}
+const signOff=document.querySelector('#abschluss em');
+if(guestsForTable?.names.length){
+ signOff.firstChild.textContent='Wie schön, diesen Tag ';
+ signOff.querySelector('span').textContent=guestsForTable.single?'mit dir zu teilen.':'mit euch zu teilen.';
 }
 inscription.classList.toggle('long',inscription.textContent.length>19);
 if('IntersectionObserver' in window && !motion.matches){
@@ -823,6 +856,12 @@ motion.addEventListener('change',()=>{
 });
 </script>
 <script src="rsvp.js?v=15"></script>
+<script>
+document.getElementById('seal').addEventListener('click',()=>{
+ const message=document.getElementById('draft').textContent;
+ document.querySelector('.letter-face').textContent=message.split('\n').slice(0,3).join('\n');
+});
+</script>
 
 
 

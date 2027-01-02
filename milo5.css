@@ -964,3 +964,100 @@ footer .top-link{min-height:44px;bottom:calc(var(--inset) + 10px);font-size:11px
  #kirche .route-tools :is(a,button){font-size:12px;gap:4px}
  #kirche .route-tools{column-gap:9px}
 }
+
+/* Bilgery stationery. Keep the original opening scene independent. */
+main>:is(section,aside):not(#start),#abschluss,#mobile-menu{
+ --paper:#faf6f0;--sand:#f3e1e2;--dusty:#d5a2ac;--blush-ink:#ae7784;--ink:#362b29;
+ --night:var(--ink);--rose:#885260;--wine:#774753;--hairline:#ae77844d;
+ --stock:linear-gradient(125deg,#fffdfaeb,#faf6f0ed 62%,#f3e1e2de),url(papier.webp) center/cover
+}
+main>section:not(#start),#mobile-menu{color:var(--ink)}
+#wir .print,#tag .journey figure{background:linear-gradient(135deg,#fffdf9,#fff9f4)}
+#fest .chapter-label,#wir .chapter-label,#tag .chapter-label,#kirche .chapter-label,#dresscode .chapter-label,#fragen .chapter-label,#antwort .chapter-label{
+ font:500 clamp(11px,.85vw,13px)/1.6 Arial,sans-serif;letter-spacing:.17em;color:var(--rose)
+}
+#tag .journey figure time{position:relative;color:var(--wine)}
+#tag .photo-note time:after{content:'';position:absolute;inset:auto 0 -.06em;height:3px;border-top:1.2px solid var(--blush-ink);border-radius:50%;transform:rotate(-3deg) scaleX(0);transform-origin:left}
+#tag .in-view .photo-note time:after{transform:rotate(-3deg) scaleX(1)}
+#tag .journey figure .photo-note{overflow:visible}
+#tag .last-dance blockquote em,#abschluss em span{color:var(--rose)}
+#antwort .reply-intro h2{overflow-wrap:anywhere;text-wrap:balance}
+#antwort .reply-intro h2 span{display:inline}
+#antwort .reply-intro h2 em{white-space:nowrap}
+#abschluss em{max-width:16ch}
+#abschluss .initial{color:var(--rose)}
+#antwort .response .primary,#mobile-menu nav a:last-child{background:var(--ink);color:var(--paper)}
+#antwort .response :is(.privacy,.instructions){font:14px/1.55 Arial,sans-serif;color:#614849}
+#antwort .response #seal{white-space:normal;line-height:1.6;letter-spacing:.09em}
+#antwort .response :is(.change,.backstep,#copy,#share){min-height:44px}
+#fragen .faq-items details{border-color:var(--hairline)}
+#fragen summary{gap:20px;line-height:1.2;padding-block:clamp(20px,2.1vw,32px);text-wrap:pretty}
+main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 24px;max-width:56ch;color:#493735;text-align:left;text-wrap:pretty}
+#fragen summary:after,.route-notes summary:after{width:15px;height:15px}
+#fragen details[open] summary{color:var(--rose)}
+#fragen details p a{text-underline-offset:4px;text-decoration-color:var(--blush-ink)}
+#mobile-menu .menu-sheet{background:var(--stock)}
+#mobile-menu nav a:not(:last-child){position:relative;display:grid;place-items:center;min-height:44px}
+#mobile-menu nav a[aria-current]:not(:last-child):after{
+ content:'';position:absolute;display:block;inset:auto 5% 0;width:90%;height:5px;border-top:1.5px solid var(--blush-ink);border-radius:50%;transform:rotate(-2deg);background:none
+}
+#mobile-menu nav a:last-child{min-width:205px;text-align:center}
+@media(max-height:680px){
+ #mobile-menu .menu-sheet{gap:10px;padding-block:44px 30px}
+ #mobile-menu nav{gap:2px}
+ #mobile-menu nav a:last-child{margin-top:8px}
+}
+@media(max-height:540px) and (min-width:520px){
+ #mobile-menu .menu-sheet{padding-block:26px}
+ #mobile-menu .menu-signature small{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #mobile-menu[open] .menu-sheet{transform-origin:top;animation:open-sheet .48s var(--settle) backwards}
+ @keyframes open-sheet{from{transform:perspective(1100px) rotateX(-4deg) translateY(-12px);opacity:.45}}
+ #mobile-menu[open] nav a[aria-current]:after{animation:stroke-in .5s .42s var(--settle) backwards}
+ #tag .photo-note time:after{transition:transform .43s var(--settle)}
+ #tag .photo-note.sunlit:not(.visible){opacity:0}
+ #tag .photo-note.sunlit.visible{animation:stroke-in .85s .16s var(--settle) backwards}
+ @keyframes stroke-in{from{clip-path:inset(-50% 102% -50% -6%)}to{clip-path:inset(-50% -8% -50% -6%)}}
+ #tag .journey figcaption:has(.visible) svg path{stroke-dasharray:1;animation:draw .76s .65s backwards}
+ #tag .journey figcaption:has(.sunlit:not(.visible)) svg{opacity:0}
+ #tag #tanzen figure img{filter:sepia(.07) saturate(1.05)}
+ .july:after,#wir .print.current:after,#dresscode .palette figure div:after,#antwort .response:after{
+  content:'';display:block;position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;
+  background:linear-gradient(115deg,transparent 28%,#fffdf7a3 51%,transparent 73%) 100% 0 / 320% 100% no-repeat
+ }
+ .july.visible:after,#wir .album.visible .print.current:after,#dresscode .fabric.visible .palette figure div:after,#antwort .response.visible:after{animation:window-light 1.8s .18s ease-out}
+ #dresscode .palette figure div{position:relative}
+ #dresscode .fabric.visible .palette figure div:after{animation-delay:var(--delay,0s)}
+ @keyframes window-light{0%{background-position:100% 0;opacity:0}40%{opacity:.36}100%{background-position:0 0;opacity:0}}
+ #fragen summary:after{transition:rotate .4s var(--settle)}
+}
+
+/* The reply folds towards the guest, slides in and is sealed. */
+#delivery .post{
+ width:min(88%,290px);margin:clamp(108px,25vw,142px) auto 22px;
+ background:#bc8793;box-shadow:0 2px 3px #57363d19,0 13px 26px -10px #67364055;perspective:900px;container-type:inline-size
+}
+#delivery .post .pocket{background:linear-gradient(105deg,#efd0d4,#dba5b1);z-index:3}
+#delivery .post .pocket:after{background:linear-gradient(160deg,#f3d9dc,#e8bac2)}
+#delivery .post .cover{z-index:4;filter:drop-shadow(0 2px 2px #67323835)}
+#delivery .post .cover:after{background:linear-gradient(160deg,#f7e3e3,#e7b6bf)}
+#delivery .post .insert{inset:6%;z-index:2;background:var(--stock);transform-style:preserve-3d;box-shadow:0 0 3px #47313920}
+.letter-face,.letter-fold{position:absolute;inset:0;display:grid;place-content:center;background:var(--stock);padding:8%;white-space:pre-line;font:italic 6cqw/1.25 Wedding,serif;color:var(--ink);text-align:center;overflow:hidden}
+.letter-fold{transform-origin:top;backface-visibility:hidden;box-shadow:0 1px 5px #4731391a}
+.letter-fold i{font:9cqw/1.1 Signature,Wedding,serif;color:var(--wine);rotate:-3deg}
+#delivery .post img{z-index:5;width:26%}
+@media(prefers-reduced-motion:no-preference){
+ #delivery .post .insert{animation:send-letter 2.45s both}
+ #delivery .letter-fold{animation:fold-letter 2.45s both}
+ #delivery .post .cover{animation:seal-flap 2.45s both}
+ #delivery .post img{animation:press-seal 2.45s both}
+ @keyframes fold-letter{0%,12%{transform:rotateX(179deg)}38%,100%{transform:rotateX(0)}}
+ @keyframes send-letter{0%,39%{transform:translateY(-76%)}62%,100%{transform:none}}
+ @keyframes seal-flap{0%,59%{transform:rotateX(-145deg);z-index:1}60%{z-index:4}82%,100%{transform:rotateX(0)}}
+ @keyframes press-seal{0%,78%{opacity:0;transform:scale(1.65) rotate(-12deg)}93%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ #delivery .post{margin-top:26px}
+ #mobile-menu *,#fragen *,#tag *{transition:none!important;animation:none!important}
+}
