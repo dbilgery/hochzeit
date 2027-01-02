@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=42">
+<link rel="stylesheet" href="milo5.css?v=43">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -58,7 +58,8 @@ if ('IntersectionObserver' in window) {
 </defs></svg>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></a>
-  <nav><a href="#wir">Unsere Geschichte</a><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Rückmeldung</a></nav>
+  <nav><a href="#wir">Unsere Geschichte</a><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a class="reply-link" href="#rueckmeldung">Zu- oder absagen</a></nav>
+ <a class="quick-reply" href="#rueckmeldung">Zu- oder absagen</a>
  <button type="button" class="menu-toggle" aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">Menü<span></span></button>
  <span class="progress"></span>
 </header>
@@ -73,7 +74,7 @@ if ('IntersectionObserver' in window) {
    <a href="#kirche">Anfahrt</a>
    <a href="#dresscode">Dresscode</a>
    <a href="#fragen">Gut zu wissen</a>
-   <a href="#antwort">Rückmeldung</a>
+   <a class="reply-link" href="#rueckmeldung">Zu- oder absagen</a>
   </nav>
  </div>
 </dialog>
@@ -342,35 +343,36 @@ if ('IntersectionObserver' in window) {
  <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Damit wir uns überraschen lassen können, stimmt bitte alle Beiträge ausschließlich mit unseren Trauzeugen <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b> ab.</p></details>
  <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Dass ihr mit uns feiert, ist für uns das schönste Geschenk. Wenn ihr uns noch etwas schenken möchtet, freuen wir uns über ein Geldgeschenk.</p></details>
 </div></section>
-<section id="antwort" class="reply-edition">
+<section id="antwort" class="reply-edition" aria-labelledby="reply-label reply-question">
  <div class="reply-layout">
 <div id="platz">
  <img src="milo.webp" loading="lazy" decoding="async" alt="">
  <p>Unser schönster Tag<br><em>wäre ohne <span>euch</span></em><br>nicht derselbe.</p>
- <a href="#rueckmeldung" aria-label="Zur persönlichen Rückmeldung">
+ <a href="#rueckmeldung" aria-label="Zur Antwortkarte für die Zu- oder Absage">
   <span class="placecard stationery-sheet">
    <span class="logo" aria-hidden="true"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span>
    <em>Für euch</em>
    <small aria-hidden="true">24 · 07 · 2027</small>
   </span>
-  <span class="to-reply">Zur Rückmeldung <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 1V21M1 14L8 21 15 14"/></svg></span>
+  <span class="to-reply">Zur Antwortkarte <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 1V21M1 14L8 21 15 14"/></svg></span>
  </a>
 </div>
 <div class="reply-content">
 
- <div class="reply-intro" id="rueckmeldung">
- <h2><span>Seid ihr</span> <em>dabei?</em></h2>
- <p class="reply-deadline">Rückmeldung bis zum <time datetime="2027-03-02">2. März 2027</time></p>
- <p class="note">Ihr könnt gemeinsam antworten und für jede Person einzeln auswählen, wann sie dabei ist.</p></div>
+ <div class="reply-intro" id="rueckmeldung" tabindex="-1">
+ <small class="chapter-label" id="reply-label">Zu- oder Absage</small>
+ <h2 id="reply-question"><span>Seid ihr</span> <em>dabei?</em></h2>
+ <p class="reply-deadline">Bitte antwortet bis zum <time datetime="2027-03-02">2. März 2027</time></p>
+ <p class="note" id="reply-help">Wenn nur ein Teil von euch kommt, wählt „Zusagen“. Danach gebt ihr für jede Person einzeln Bescheid.</p></div>
  <div class="response stationery-sheet" id="reply-form">
   <div class="emboss" aria-hidden="true"><span class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span></div>
   <form id="rsvp" autocomplete="off" novalidate>
    <small id="step" hidden></small>
    <h3 aria-describedby="step" id="prompt" tabindex="-1" hidden></h3>
-   <fieldset class="decision">
+   <fieldset class="decision" aria-describedby="reply-help">
     <legend>Eure Antwort</legend>
-    <label><input type="radio" name="decision" value="yes" required><span>Ja, sehr gerne</span></label>
-    <label><input type="radio" name="decision" value="no"><span>Leider nein</span></label>
+    <label><input type="radio" name="decision" value="yes" required><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>Zusagen</span></label>
+    <label><input type="radio" name="decision" value="no"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>Absagen</span></label>
    </fieldset>
    <div id="fields" hidden>
     <p id="menu-choice-note" class="meal-description" hidden>Dominik liebt Rinderfilet, Sophie Spaghetti aus dem Parmesanlaib (vegetarisch). Wählt einfach euer Lieblingsgericht.</p>
@@ -394,13 +396,13 @@ if ('IntersectionObserver' in window) {
     <p id="reply-greeting"></p>
     <div id="draft" dir="auto"></div>
     <button class="change" type="button">Angaben ändern</button>
-    <button class="action primary" id="seal">Brief falten &amp; versiegeln</button>
+    <button class="action primary" id="seal">Brief versiegeln &amp; weiter</button>
    </div>
    <div id="delivery" hidden>
     <div class="post" aria-hidden="true"><div class="insert"><span class="letter-face">Liebe Sophie, lieber Dominik,</span><span class="letter-fold"><i>Sophie &amp; Dominik</i></span></div><div class="pocket"></div><div class="cover"></div><img src="siegel.webp" alt=""></div>
-    <button class="backstep" id="unseal">Brief noch einmal lesen</button>
    <div class="instructions" id="recipient">Wählt in WhatsApp den Chat mit Sophie oder Dominik und tippt dort auf „Senden“.</div>
    <button class="action primary" id="whatsapp">WhatsApp öffnen</button>
+   <button class="backstep" id="unseal">Brief noch einmal lesen</button>
    <div class="alternatives">
     <button id="copy">Text kopieren</button>
     <button hidden id="share">Anders teilen</button>
@@ -550,8 +552,9 @@ function markSection(){
  const active=regions.filter(section=>!section.hidden && section.getBoundingClientRect().top<=line).at(-1);
  if(active===currentSection)return;
  currentSection=active;
+ header.classList.toggle('at-reply',active?.id==='antwort');
  menuLinks.forEach(link=>{
-  if(active && link.hash==='#'+active.id) link.setAttribute('aria-current','location');
+  if(active && link.hash===(active.id==='antwort'?'#rueckmeldung':'#'+active.id)) link.setAttribute('aria-current','location');
   else link.removeAttribute('aria-current');
  });
 }
@@ -764,8 +767,12 @@ if('IntersectionObserver' in window && !motion.matches){
 <script src="invite.js?v=13.7"></script>
 <script>
 // The shared invitation script sets plain text for addressed replies.
-if(!window.invitation?.single){
- document.querySelector('.reply-intro .note').textContent='Ihr könnt gemeinsam antworten und für jede Person einzeln auswählen, wann sie dabei ist.';
+const replyHelp=document.getElementById('reply-help');
+if(window.invitation?.single){
+ document.querySelector('.reply-deadline').firstChild.textContent='Bitte antworte bis zum ';
+ replyHelp.hidden=true;
+}else{
+ replyHelp.textContent='Wenn nur ein Teil von euch kommt, wählt „Zusagen“. Danach gebt ihr für jede Person einzeln Bescheid.';
 }
 const question=document.querySelector('#antwort h2');
 if(!question.querySelector('em')){
@@ -905,6 +912,17 @@ motion.addEventListener('change',()=>{
 </script>
 <script src="rsvp.js?v=15"></script>
 <script>
+const replyForm=document.getElementById('rsvp');
+document.querySelector('.response .privacy').textContent=window.invitation?.single?
+ 'Die Seite speichert deine Antwort nicht. Bitte sende sie am Ende in WhatsApp ab.':
+ 'Die Seite speichert eure Antwort nicht. Bitte sendet sie am Ende in WhatsApp ab.';
+replyForm.addEventListener('change',event=>{
+ if(event.target.name!=='decision')return;
+ const box=document.getElementById('reply-form');
+ requestAnimationFrame(()=>{
+   if(box.getBoundingClientRect().top>115)box.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+ });
+});
 document.getElementById('rsvp').addEventListener('submit',event=>{
  if(document.getElementById('review').hidden)return;
  const yes=event.currentTarget.elements.decision.value==='yes';

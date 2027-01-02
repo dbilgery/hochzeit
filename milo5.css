@@ -1213,3 +1213,88 @@ main>section:not(#start) h2:not(#today-title),.emboss .logo,#abschluss em{
 @media(min-width:951px){
  header nav a{font-size:clamp(11px,.88vw,13px);letter-spacing:.14em}
 }
+
+/* The invitation's primary action */
+.quick-reply{display:none}
+header nav .reply-link,#mobile-menu nav .reply-link{
+ background:var(--ink,#362b29);color:#fffaf6;text-shadow:none;
+ padding:0 18px;min-height:44px;display:grid;place-items:center
+}
+header nav .reply-link:after{display:none}
+header:not(.scrolled) nav .reply-link{color:#402d2f;background:#fff9f0f2}
+header nav .reply-link:hover,#mobile-menu nav .reply-link:hover{background:#885260;color:#fffaf6}
+@media(min-width:761px) and (max-width:950px){
+ header nav{gap:12px}
+ header nav .reply-link{padding-inline:10px}
+}
+@media(max-width:760px){
+ body:not(.day-mode) header.scrolled:has(.menu-toggle.ready) .quick-reply{
+  display:grid;place-items:center;min-height:44px;padding-inline:8px;
+  color:#774753;font:500 11px/1.3 Arial,sans-serif;letter-spacing:.09em;
+  text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c9959e
+ }
+ #mobile-menu nav .reply-link{min-width:236px;min-height:50px}
+}
+
+main>#fragen:not(#start){padding-bottom:clamp(42px,6vw,96px)}
+main>#antwort.reply-edition:not(#start){padding-block:clamp(58px,6.6vw,104px) clamp(56px,6vw,92px)}
+#antwort #platz{margin-bottom:0}
+#antwort #platz .to-reply{font-size:12px;letter-spacing:.11em}
+#antwort .reply-intro{outline:none}
+#antwort .reply-intro .chapter-label{justify-content:center;letter-spacing:.2em;color:var(--wine);font-size:12px}
+#antwort .reply-intro h2{margin:16px auto;line-height:1.04}
+#antwort .reply-intro .reply-deadline:not(.late-note){margin-bottom:0}
+#antwort .reply-intro .reply-deadline time{margin-top:5px;line-height:1.12}
+#antwort .reply-intro .note{margin:18px auto 0;font-size:15px;line-height:1.55;max-width:43ch;text-wrap:pretty}
+#antwort .reply-intro .note[hidden]{display:none}
+#antwort .response{margin-top:54px;padding:52px clamp(22px,3vw,42px) 32px}
+#antwort .decision{gap:clamp(10px,1vw,16px)}
+#antwort .decision span{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:64px;padding:10px 4px;line-height:1.2;
+ font:500 clamp(15px,1.3vw,18px)/1.2 Arial,sans-serif;
+ border:1px solid #a87a81;background:#fffdfa99;color:#57383e
+}
+#antwort .decision svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#antwort .decision input:checked+span{color:#fffcf6;background:var(--ink);border-color:var(--ink)}
+#antwort .decision label:hover input:not(:checked)+span{background:#f8e6e6}
+#antwort .response .privacy{font-size:14px;max-width:36ch;line-height:1.55;margin:22px auto 0;text-wrap:balance}
+#antwort .response:has(#delivery:not([hidden])) .privacy{display:none}
+#antwort .response .primary{min-height:52px}
+#unterwegs .pocket-intro{gap:22px}
+main>#unterwegs:not([hidden]){padding-block:clamp(46px,4vw,70px) clamp(60px,6vw,92px);position:relative}
+main>#unterwegs:not([hidden]):before{border:0;z-index:0;content:'';position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);width:min(72%,440px);height:1px;background:linear-gradient(90deg,transparent,#bd9a70,transparent)}
+@media(max-width:900px){
+ #antwort #platz{margin-bottom:clamp(52px,8vw,72px)}
+ #antwort #platz a{width:min(70%,205px)}
+ #antwort .reply-intro .note{font-size:14px;max-width:37ch;text-wrap:balance}
+ main>#antwort.reply-edition:not(#start){padding-block:42px 62px}
+}
+@media(max-width:760px){
+ main>#fragen:not(#start){padding-top:62px}
+ #antwort .response{padding:48px 6% 28px}
+ #antwort .decision span{min-height:60px}
+}
+@media(max-width:360px){
+ #antwort .decision span{font-size:14px;gap:4px}
+ #antwort .decision svg{width:17px}
+ header.scrolled .quick-reply{letter-spacing:.04em}
+}
+#antwort .decision label:hover input:checked+span{background:var(--ink)}
+#antwort .decision input:checked+span{box-shadow:0 4px 12px #362b2926}
+#antwort .response #seal{padding-inline:8px}
+#rueckmeldung{scroll-margin-top:24px}
+#reply-form{scroll-margin-top:40px}
+@media(max-width:760px){
+ body:not(.day-mode) header.scrolled.at-reply:has(.menu-toggle.ready) .quick-reply{visibility:hidden}
+}
+#antwort #delivery .instructions{margin:18px auto;text-wrap:balance;color:var(--ink)}
+#antwort #delivery .post{width:min(78%,255px)}
+@media(max-height:710px){
+ #antwort #delivery .post{width:min(70%,184px);margin-bottom:14px}
+ #antwort #delivery .instructions{margin:12px auto;font-size:14px;line-height:1.42}
+ #antwort #review:has(#delivery:not([hidden])) h3{font-size:clamp(23px,6.8vw,32px)}
+}
+@media(max-height:710px) and (prefers-reduced-motion:no-preference){
+ #antwort #delivery .post{margin-top:85px}
+}
