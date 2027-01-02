@@ -298,23 +298,7 @@ main>#fest:not(#start) p{max-width:35ch;margin:0;font:400 clamp(21px,1.9vw,30px)
 #start .card.animated .face,#start .card.animated .hinge>*{backface-visibility:visible;-webkit-backface-visibility:visible}
 
 
-/* Keepsake at the end of the itinerary */
 #heimweg,#unterwegs{scroll-margin-top:90px}
-#unterwegs{display:flex;justify-content:center;align-items:center;text-align:left;gap:clamp(38px,6vw,88px);margin:65px auto 0;padding:52px 6%;max-width:920px;background:var(--paper);border:1px solid #98674635;outline:1px solid #98674635;outline-offset:-8px}
-#unterwegs .pocket-preview{width:136px;flex:none;rotate:-5deg;box-shadow:0 12px 24px #572e1b24,0 1px 5px #572e1b23;transition:rotate .45s,scale .45s}
-#unterwegs img{display:block;width:100%;height:auto}
-#unterwegs div{max-width:365px}
-#tag #pocket-title{font:normal clamp(38px,4vw,54px)/.97 Wedding,serif;margin:14px 0}
-#pocket-title em{display:block;color:var(--wine)}
-main #tag #unterwegs p{font:16px/1.55 Arial,sans-serif;margin:0 0 22px}
-#unterwegs .action{margin:0;gap:12px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){#unterwegs .pocket-preview:hover{rotate:0deg;scale:1.04}}
-@media(max-width:680px){
- #unterwegs{flex-direction:column;text-align:center;padding:0 6% 34px;margin-top:100px;gap:22px}
- #unterwegs .pocket-preview{width:88px;margin-top:-58px}
- #unterwegs .action{padding-inline:16px}
-}
-
 /* Back at the table, just before the reply */
 #platz{isolation:isolate;position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(40px,8svh,96px);min-height:84svh;padding:72px 0 50px;color:#fffbf3;text-align:center;background:#52372a}
 #platz>img,#platz:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:44% 54%}
@@ -416,10 +400,10 @@ h2.phrase>*,#map-title>span{display:inline-block}
  }
  :is(h2.phrase,#map-title).cue>em{transition-delay:var(--beat)}
  /* Only move the print and typography. Never shift the measured route or its links. */
- .journey .cue figure,#unterwegs.cue .pocket-preview{
+ .journey .cue figure{
   transform-origin:50% 80%;transition:transform .88s var(--settle),opacity .5s,rotate .55s var(--settle),scale .45s
  }
- .journey .cue:not(.visible) figure,#unterwegs.cue:not(.visible) .pocket-preview{
+ .journey .cue:not(.visible) figure{
   opacity:0;transform:translateY(25px) rotate(4deg) scale(.965)
  }
  .journey .cue:nth-child(even):not(.visible) figure{transform:translateY(25px) rotate(-4deg) scale(.965)}
@@ -649,4 +633,50 @@ footer .top-link{display:inline-flex;align-items:center;gap:12px;position:absolu
 @media(prefers-reduced-motion:no-preference){
  .flourish.cue.visible path{stroke-dasharray:1;animation:draw 1.25s .12s var(--settle) both}
  .flourish.cue:not(.visible){opacity:0}
+}
+
+/* Homescreen invitation */
+#unterwegs[hidden],#unterwegs [hidden],#heute[hidden],#heute [hidden]{display:none}
+#unterwegs{max-width:760px;margin:90px auto 0;padding:0 6% 40px;text-align:center}
+#unterwegs>img{display:block;margin:0 auto -14px;translate:0 -36px;border-radius:22%;box-shadow:0 5px 16px #63364328}
+#unterwegs>small,#heute small{color:var(--rose);font-size:10px}
+#tag #pocket-title{font:400 clamp(36px,4vw,56px)/1 Wedding,serif;letter-spacing:-.04em;margin:12px auto 18px;text-wrap:balance}
+#pocket-title em{color:var(--rose)}
+main #tag #unterwegs p{font:15px/1.6 Arial,sans-serif;max-width:46ch;text-wrap:pretty;margin:0 auto 14px}
+#clock{display:flex;justify-content:center;max-width:390px;margin:24px auto;align-items:center}
+#clock span{flex:1;min-width:0;font:10px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--wine)}
+#clock span+span{border-left:1px solid var(--hairline)}
+#clock b{display:block;font:clamp(35px,5vw,55px)/1.07 Wedding,serif;font-variant-numeric:lining-nums;margin:0 auto 6px}
+#unterwegs .action{margin:8px auto;background:var(--night);color:white}
+#install-help{border:0;max-width:420px}
+#install-help summary{margin:auto;justify-content:center;font:15px/1.4 Arial,sans-serif;gap:12px;padding:12px 0;color:var(--wine)}
+#install-help div{border-top:1px solid var(--hairline);padding-top:16px;margin-top:8px}
+#install-help div b{display:block;font:italic 24px Wedding,serif;margin-bottom:8px}
+#install-help svg{vertical-align:text-bottom}
+main #tag #unterwegs .install-note{font-size:13px;color:var(--wine);margin:14px auto 0}
+#heute{background:var(--paper)}
+.guide-head{background:linear-gradient(#22100abc,#2e140a9c),url(tafel.avif) center 52%/cover;color:var(--paper);padding:clamp(98px,15svh,155px) 5% 48px}
+#heute .guide-head small{color:var(--paper)}
+#today-title{font-size:clamp(46px,8vw,95px);line-height:1;margin:18px auto;text-wrap:balance}
+#today-title em{color:#f9dfdc}
+#welcome-guest{font:italic clamp(24px,3vw,34px)/1.2 Wedding,serif;margin:auto;overflow-wrap:anywhere}
+.guide-body{max-width:890px;margin:auto;display:grid;grid-template-columns:1fr 1fr;padding:44px 5%}
+.guide-stop+ .guide-stop{border-left:1px solid var(--hairline)}
+.guide-stop a:first-child{display:inline-flex;align-items:center;gap:12px;font:italic clamp(32px,3.8vw,48px)/1.2 Wedding,serif;color:var(--wine);min-height:46px}
+.guide-stop svg{width:.5em}
+.guide-stop address{font:15px/1.5 Arial,sans-serif;margin:6px auto 0}
+.guide-stop a:last-child,#exit-preview,.guide-links a{display:inline-block;font:14px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:5px;padding:12px;color:var(--wine)}
+.guide-links,.guide-body>small,#exit-preview{grid-column:1/-1}
+.guide-links{display:flex;justify-content:center;gap:12px;margin:24px auto;width:100%}
+.guide-links a{text-decoration:none;min-width:126px;background:var(--night);color:white}
+#exit-preview{margin:12px auto 0}
+@media(max-width:680px){
+ #unterwegs{padding-inline:7%}
+ #clock span{font-size:9px;letter-spacing:.07em}
+ .guide-head{padding:90px 6% 30px}
+ .guide-body{display:block;padding:16px 6% 38px}
+ .guide-stop{padding-top:14px}
+ .guide-stop+.guide-stop{border:0;border-top:1px solid var(--hairline)}
+ .guide-stop address{margin:0 auto;font-size:14px}
+ .guide-links{margin:14px auto 18px}
 }

@@ -1,0 +1,15 @@
+{
+  "id":"./index5.html",
+  "name":"Sophie & Dominik · 24. Juli 2027",
+  "short_name":"Sophie & Dominik",
+  "lang":"de",
+  "start_url":"./index5.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#faf6f0",
+  "theme_color":"#faf6f0",
+  "icons":[
+    {"src":"app5-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"app5-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

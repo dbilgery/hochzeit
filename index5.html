@@ -20,10 +20,21 @@
 <link rel="preload" href="papier.webp" as="image" fetchpriority="high">
 <link rel="preload" href="CormorantGaramond_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
 <title>Sophie &amp; Dominik · 24. Juli 2027</title>
+<meta name="apple-mobile-web-app-title" content="Sophie &amp; Dominik">
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+let installOffer;
+addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ installOffer=event;
+ document.getElementById('install-app')?.removeAttribute('hidden');
+});
+</script>
+<link rel="manifest" href="hochzeit5.webmanifest">
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=13">
+<link rel="stylesheet" href="milo5.css?v=14">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -67,6 +78,20 @@ if ('IntersectionObserver' in window) {
  </div>
 </dialog>
 <main>
+<aside id="heute" hidden aria-labelledby="today-title">
+ <div class="guide-head">
+  <small id="today-date">Samstag · 24. Juli 2027</small>
+  <h2 id="today-title">Heute <em>heiraten wir!</em></h2>
+  <p id="welcome-guest"></p>
+ </div>
+ <div class="guide-body">
+  <div class="guide-stop"><a data-route="#kemnat .action">Zur Kirche <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hauptstraße 15 · Ostfildern-Kemnat</address><a href="#kemnat">Parken &amp; Zugang</a></div>
+  <div class="guide-stop"><a data-route="#remshalden .action">Zum MILO <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hölzlestraße 17 · Remshalden</address><a href="#remshalden">Parken &amp; S-Bahn</a></div>
+  <div class="guide-links"><a href="#tag">Ablauf</a><a href="#heimweg">Heimfahrt</a></div>
+  <small>Letzter Tanz · Sonntag um 3 Uhr</small>
+  <a id="exit-preview" href="index5.html#unterwegs" hidden>Vorschau schließen</a>
+ </div>
+</aside>
 <section id="start" aria-label="Unsere Hochzeit">
  <div class="shot">
  <div class="room" aria-hidden="true"><img src="tafel.avif" fetchpriority="high" alt=""></div>
@@ -194,13 +219,31 @@ if ('IntersectionObserver' in window) {
 <li><figure><img loading="lazy" src="saal.avif" alt=""></figure><div><small><i>06</i> Sonntag · 25. Juli</small><h3>Der letzte Tanz</h3><p>Um 3 Uhr endet unsere Feier mit dem letzten Lied. Plant bitte eure Heimfahrt für Sonntagmorgen ein.</p><a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div></li>
 </ol></div>
  <aside id="unterwegs" aria-labelledby="pocket-title">
-  <a class="pocket-preview" href="unterwegs5.jpg?v=2" aria-label="Karte in voller Größe öffnen"><img loading="lazy" src="unterwegs5.jpg?v=2" width="1170" height="2274" alt=""></a>
-  <div>
-   <small>Für unterwegs</small>
-   <h3 id="pocket-title">Unser Tag <em>zum Mitnehmen.</em></h3>
-   <p>Speichert euch beide Adressen und die Hinweise zu Parkplätzen und S-Bahn als Bild aufs Handy.</p>
-   <a class="action" download="Sophie-und-Dominik-24-07-2027.jpg" href="unterwegs5.jpg?v=2">Karte speichern <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+  <img src="touch5.png" width="72" height="72" loading="lazy" alt="">
+  <small>24. Juli 2027</small>
+  <h3 id="pocket-title">Für unseren <em>großen Tag.</em></h3>
+  <p id="promise">Am 24. Juli wird diese Seite zu eurem persönlichen Begleiter. Gleich beim Öffnen findet ihr den Ablauf, die Wege zur Kirche und zum MILO sowie Tipps für die Heimfahrt.</p>
+  <div id="clock" role="timer" aria-label="Bis zum 24. Juli in Deutschland" hidden>
+   <span><b></b>Tage</span><span><b></b>Stunden</span><span><b></b>Minuten</span>
   </div>
+  <a href="#heute" id="today-link" class="action" hidden>Zum Tagesbegleiter ↑</a>
+  <div id="install-area">
+   <p>Speichert euch die Seite schon jetzt auf dem Handy.</p>
+   <button id="install-app" type="button" class="action" hidden>Web-App installieren</button>
+   <details id="install-help">
+    <summary>Zum Home-Bildschirm hinzufügen</summary>
+    <div id="apple-help">
+     <b>iPhone und iPad · Safari</b>
+     <p>Öffnet diese Seite in Safari. Tippt auf <svg width="16" height="19" viewBox="0 0 18 21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8H2V20H16V8H12M9 14V1M5 5L9 1L13 5"/></svg> „Teilen“ und dann auf „Zum Home-Bildschirm“. Aktiviert „Als Web-App öffnen“, falls angezeigt, und tippt auf „Hinzufügen“.</p>
+    </div>
+    <div id="android-help">
+     <b>Android · Chrome</b>
+     <p>Öffnet diese Seite in Chrome. Tippt oben rechts auf „⋮“, dann auf „Zum Startbildschirm hinzufügen“. Wählt „Installieren“ oder „Verknüpfung erstellen“ und bestätigt.</p>
+    </div>
+    <p class="install-note">Ihr seid in WhatsApp? Öffnet den Link zuerst im Browser. Für eure persönliche Rückmeldung nutzt bitte weiter den ursprünglichen Einladungslink.</p>
+   </details>
+  </div>
+  <p id="saved-app" hidden>Ihr könnt die Seite am Hochzeitstag direkt über das B auf eurem Home-Bildschirm öffnen.</p>
  </aside>
 </section>
 <section id="kirche" class="place">
@@ -437,13 +480,6 @@ function flip(){
 }
 for(const button of [front,closeButton,hint]) button.onclick=flip;
 document.onkeydown=e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]') && front.inert) flip()};
-function countdown(){
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
- const days=(Date.UTC(2027,6,24)-Date.parse(today))/86400000;
- if(days>=0) document.querySelector('#days').textContent=days===0?'Heute heiraten wir':days===1?'Morgen heiraten wir':'Noch '+days+' Tage';
-}
-countdown();
-setInterval(countdown,60000);
 const header=document.querySelector('header');
 const hero=document.querySelector('#start');
 const shot=hero.querySelector('.shot');
@@ -454,7 +490,7 @@ const photo=shot.querySelector('.room img'),welcome=shot.querySelector('.toast')
 const clamp=v=>Math.min(1,Math.max(0,v));
 let introHeight=0,lastProgress=-1;
 function compose(y){
- const progress=glide.matches?Math.min(1.4,Math.max(0,y/introHeight)):0;
+ const progress=glide.matches && !document.body.classList.contains("day-mode")?Math.min(1.4,Math.max(0,y/introHeight)):0;
  if(progress===lastProgress)return;
  lastProgress=progress;
  if(paper.inert!==(progress>.43))paper.inert=progress>.43;
@@ -471,7 +507,7 @@ function compose(y){
  shot.style.setProperty('--veil',glide.matches?clamp((progress-.78)/.6):0);
 }
 function configureIntro(){
- hero.classList.toggle('cinema',glide.matches);
+ hero.classList.toggle('cinema',glide.matches && !document.body.classList.contains('day-mode'));
  introHeight=shot.offsetHeight;
  lastProgress=-1;
  compose(scrollY);
@@ -515,7 +551,7 @@ for(const button of document.querySelectorAll('.copy-place')){
  };
 }
 const homeTrip=document.querySelector('#heimweg');
-document.querySelector('a[href="#heimweg"]').addEventListener('click',()=>{homeTrip.open=true});
+document.querySelectorAll('a[href="#heimweg"]').forEach(a=>a.addEventListener('click',()=>{homeTrip.open=true}));
 if(location.hash==='#heimweg')homeTrip.open=true;
 const steps=[...document.querySelectorAll('.journey li')],trail=document.querySelector('.thread');
 let lastY=0;
@@ -587,7 +623,7 @@ if('IntersectionObserver' in window && !motion.matches){
   observer.observe(el);
  });
  watch('#wir h2, .album, .chapters, .july','reveal');
- watch('h2:not(#wir h2), .vow p, .journey li, #unterwegs, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, .flourish','cue');
+ watch('h2:not(#wir h2,#today-title), .vow p, .journey li, #unterwegs, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, .flourish','cue');
  document.addEventListener('focusin',event=>{
   const box=event.target.closest('.cue,.reveal');
   if(box&&!box.classList.contains('visible'))show(box);
@@ -813,4 +849,5 @@ motion.addEventListener('change',()=>{
  controls.hidden=false;
 })();
 </script>
+<script src="begleiter5.js?v=1"></script>
 </body></html>
