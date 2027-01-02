@@ -644,3 +644,46 @@ main>#dresscode:not(#start) p{font:16px/1.6 Arial,sans-serif;margin:0 auto;max-w
  #dresscode .palette{gap:0;justify-content:space-between}
  #dresscode .palette figcaption{font-size:clamp(12px,3.8vw,16px)}
 }
+
+/* A summer afternoon fading into the last song. */
+main>#tag:not(#start){background:#fcf8f1;overflow:clip}
+.journey{isolation:isolate;padding-bottom:150px;--dusk:#552531}
+.journey::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:linear-gradient(#fcf8f1 4%,#f7e8d2 34%,#f2d9d6 58%,#d7b6ac calc(100% - 220px),#c29a94 calc(100% - 145px),#763e4b calc(100% - 82px),var(--dusk))}
+.thread{stroke:#99546238;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.thread path+path{stroke:url(#silk)}
+#tag .journey li{padding-block:46px;grid-template-columns:43% 43%;gap:14%}
+.journey figure{margin-inline:0;rotate:-2.2deg;box-shadow:0 2px 3px #44212a1c,0 13px 20px -10px #51242a42,0 30px 52px -25px #51242a42}
+.journey li:nth-child(even) figure{rotate:2.2deg}
+.journey figure span{display:block;overflow:hidden}
+.journey figure img{aspect-ratio:1.28}
+#tag #trauen img{aspect-ratio:1.07;object-position:50% 0%;filter:sepia(.4) saturate(.62) brightness(1.11) contrast(.94)}
+#tag .journey #abendessen img{aspect-ratio:1.82}
+#tag .journey #tanzen img{aspect-ratio:1.38}
+#tag .journey h3{text-wrap:balance;font-size:clamp(42px,5.25vw,80px)}
+#tag .moment-label{display:block;color:#602f39;font:500 12px/1.6 Arial,sans-serif;letter-spacing:.065em;margin-top:16px;text-wrap:pretty}
+#tag .transfer{margin-top:19px;border-top:1px solid #865f503d;padding-top:14px;color:#664848;font:14px/1.55 Arial,sans-serif}
+#tag .transfer .textlink{margin:4px 0 0}
+#tag #tanzen small,#tag #tanzen i{color:#5d2b37}
+#tag .last-dance{position:relative;isolation:isolate;padding:23px 0 clamp(80px,9vw,140px);color:#fff8ec;text-align:center}
+.last-dance:before{content:"";position:absolute;inset:-1px -100vw 0;background:linear-gradient(#552531,#441d29);z-index:-1}
+#tag .last-dance .chapter-label,#tag .last-dance .textlink{color:#f6d5bd}
+#tag .last-dance h3{color:inherit;font-size:clamp(46px,7vw,100px);margin:24px 0 18px;font-weight:400}
+main #tag .last-dance p{color:inherit}
+.last-dance blockquote{margin:clamp(64px,9vw,120px) auto 32px;max-width:23em;text-wrap:balance;font:400 clamp(27px,3.4vw,48px)/1.16 Wedding,serif;letter-spacing:-.025em}
+.last-dance blockquote em{color:#ffd9c6}
+.last-dance .initial{font-size:62px;margin:0 auto 36px;color:#f6d5bd}
+#tag .last-dance a{margin:6px 12px;border-bottom:1px solid #ffddc47d;font-size:14px}
+@media(max-width:760px){
+ #tag .journey li{padding:32px 0 14px;gap:0}
+ #tag .journey figure{width:84%;margin-inline:3%}
+ #tag .journey li>div{width:84%;padding-inline:3% 1%}
+ #tag .journey h3{font-size:clamp(38px,10.6vw,58px)}
+ #tag .journey small time{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .journey figure img{transform:translateY(var(--drift,0%)) scale(1.07)}
+ #tag #trauen img{transform-origin:50% 0%;transform:translateY(calc(var(--drift,0%) * .3 - 1%)) scale(1.03)}
+ #tag .journey .cue:not(.visible) figure{transform:translateY(22px) rotate(-4deg) scale(.98)}
+ #tag .journey .cue:nth-child(even):not(.visible) figure{transform:translateY(22px) rotate(4deg) scale(.98)}
+}
+@media(hover:hover){#tag .journey li:hover figure{rotate:0deg}}

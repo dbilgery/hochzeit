@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=16">
+<link rel="stylesheet" href="milo5.css?v=17">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -216,33 +216,41 @@ if ('IntersectionObserver' in window) {
  <h2 class="phrase"><span>Vom Ja</span> <em>bis drei.</em></h2>
  <a class="jump" href="#kirche">Direkt zur Anfahrt <span aria-hidden="true">↓</span></a>
  <div class="journey">
- <svg class="thread" aria-hidden="true" fill="none"><path/><path pathLength="1"/></svg>
+ <svg class="thread" aria-hidden="true" fill="none"><defs><linearGradient id="silk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#924957"/><stop offset=".90" stop-color="#672738"/><stop offset=".97" stop-color="#ffe2c6"/></linearGradient></defs><path/><path pathLength="1"/></svg>
  <ol>
   <li id="trauen">
-   <figure><img loading="lazy" decoding="async" src="kemnat-foto.webp" alt="Turm der Bartholomäuskirche in Kemnat"></figure>
-   <div><small><i>01</i> <time datetime="2027-07-24T14:00:00+02:00">14:00 Uhr</time></small><h3>Kirchliche Trauung</h3>
-    <p>In der Bartholomäuskirche in Kemnat sagen wir Ja. Anschließend fahrt ihr selbst zum MILO.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div>
+   <figure><span><img loading="lazy" decoding="async" src="kemnat-foto.webp" alt="Turm der Bartholomäuskirche in Kemnat"></span></figure>
+   <div><small><i>01</i> <time datetime="2027-07-24T14:00:00+02:00">14:00 Uhr</time></small><h3>Unser Ja.</h3>
+    <p>Zwei Menschen. Ein Versprechen. Und ihr mittendrin.</p>
+    <span class="moment-label">Kirchliche Trauung · Bartholomäuskirche, Kemnat</span>
+    <aside class="transfer">Danach fahrt ihr selbst zum MILO.<br><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></aside></div>
   </li>
   <li id="milo">
-   <figure><img loading="lazy" decoding="async" src="terrasse.webp" alt="Die Terrasse des MILO mit Olivenbaum und Stehtischen"></figure>
-   <div><small><i>02</i> <time datetime="2027-07-24T16:00:00+02:00">16:00 Uhr</time></small><h3>Sektempfang</h3>
-    <p>Im MILO stoßen wir zum ersten Mal als Ehepaar mit euch an.</p></div>
+   <figure><span><img loading="lazy" decoding="async" src="terrasse.webp" alt="Die Terrasse des MILO mit Olivenbaum und Stehtischen"></span></figure>
+   <div><small><i>02</i> <time datetime="2027-07-24T16:00:00+02:00">16:00 Uhr</time></small><h3>Auf uns alle.</h3>
+    <p>Die ersten Gläser klingen, die Sonne steht noch hoch und der schönste Abend unseres Lebens beginnt.</p>
+    <span class="moment-label">Sektempfang · MILO, Remshalden</span></div>
   </li>
   <li id="abendessen">
-   <figure><img loading="lazy" decoding="async" src="saal.avif" alt="Die langen, festlich gedeckten Tafeln im MILO"></figure>
-   <div><small><i>03</i> <time datetime="2027-07-24T18:00:00+02:00">18:00 Uhr</time></small><h3>Abendessen</h3>
-    <p>Wir sitzen mit euch an den langen Tafeln. Mittendrin, genau da, wo wir sein möchten.</p></div>
+   <figure><span><img loading="lazy" decoding="async" src="saal.avif" alt="Die langen, festlich gedeckten Tafeln im MILO"></span></figure>
+   <div><small><i>03</i> <time datetime="2027-07-24T18:00:00+02:00">18:00 Uhr</time></small><h3>An einer Tafel.</h3>
+    <p>Gutes Essen, lange Gespräche und all unsere Lieblingsmenschen an einem Tisch.</p>
+    <span class="moment-label">Abendessen · MILO</span></div>
   </li>
   <li id="tanzen">
-   <figure><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben an der Tanzfläche im MILO"></figure>
-   <div><small><i>04</i> <time datetime="2027-07-24T20:00:00+02:00">Ab 20:00 Uhr</time></small><h3>Auf die Tanzfläche</h3>
-    <p>Schiebt die Stühle zurück und tanzt mit uns in den Sonntag!</p></div>
+   <figure><span><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben an der Tanzfläche im MILO"></span></figure>
+   <div><small><i>04</i> <time datetime="2027-07-24T20:00:00+02:00">Ab 20:00 Uhr</time></small><h3>Bis die Füße schmerzen.</h3>
+    <p>Das Licht wird wärmer, die Musik lauter. Den Rest überlassen wir euch.</p>
+    <span class="moment-label">Tanzen · MILO</span></div>
   </li>
  </ol></div>
- <div class="last-dance">
+ <div class="last-dance" id="letztes-lied">
   <small class="chapter-label"><time datetime="2027-07-25T03:00:00+02:00">Sonntag · 03:00 Uhr</time></small>
-  <h3>Der letzte Tanz</h3>
-  <p>Mit dem letzten Lied endet unsere Feier. Kommt gut nach Hause!</p>
+  <h3>Ein letztes Lied.</h3>
+  <p>Und ein Abend, von dem wir hoffentlich noch in vielen Jahren erzählen.</p>
+  <blockquote>Manche Tage dauern nur ein paar Stunden.<br><em>Und bleiben für immer.</em></blockquote>
+  <svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg>
+  <a class="textlink" href="#antwort">Seid ihr dabei?</a>
   <a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a>
  </div>
  <aside id="unterwegs" aria-labelledby="pocket-title">
@@ -565,30 +573,73 @@ document.querySelectorAll('a[href="#heimweg"]').forEach(a=>a.addEventListener('c
 if(location.hash==='#heimweg')homeTrip.open=true;
 const steps=[...document.querySelectorAll('.journey li')],trail=document.querySelector('.thread');
 let lastY=0;
+// Measure the route only after layout changes. Loops consume more thread than straight sections.
+let knots=[], prints=[];
 function line(){
- const rect=trail.getBoundingClientRect(),width=rect.width;
- const compact=matchMedia('(max-width:760px)').matches;
- let d='M'+width/2+' 0',last=0;
+ const rect=trail.getBoundingClientRect(), w=rect.width, mid=w/2;
+ if(!w||!rect.height)return;
+ const narrow=matchMedia('(max-width:760px)').matches;
+ const pen=trail.querySelector('path');
+ let d='M'+mid+' 0';
+ knots=[[0,0]];
+ prints=[];
+ function point(y){
+   pen.setAttribute('d',d);
+   knots.push([y,pen.getTotalLength()]);
+ }
  steps.forEach((step,i)=>{
-   const box=step.getBoundingClientRect(),top=box.top-rect.top,h=box.height;
-   if(compact){
-    const edge=width*(i%2?.052:.948),center=width/2;
-    const sign=i%2?-1:1, y=top+h*.70;
-    d+=' C'+(i?width-edge+sign*28:center)+' '+(top+h*.19)+' '+edge+' '+(top+h*.25)+' '+edge+' '+(y-28);
-    d+=' C'+edge+' '+(y+28)+' '+(edge-sign*34)+' '+(y-28)+' '+edge+' '+y;
-    d+=' Q'+(edge+sign*20)+' '+(y+16)+' '+edge+' '+(top+h*.88);
-    d+=' Q'+(edge-sign*9)+' '+(top+h*.95)+' '+(i===steps.length-1?center:edge-sign*18)+' '+(top+h);
+   const box=step.getBoundingClientRect(), top=box.top-rect.top, h=box.height;
+   const side=i%2?-1:1;
+   const x=narrow?mid+side*w*.43:mid+side*w*.015;
+   const y=top+(narrow?step.querySelector('div').offsetTop+55:h*.5);
+   const scale=narrow?Math.min(1,w/370):Math.min(w/750,1.24);
+   const xy=(u,v)=>(x+u*scale*side)+' '+(y+v*scale);
+   prints.push([step.querySelector('img'),top,step.querySelector('figure').offsetHeight]);
+   d+=' C'+(narrow&&i?w-x:mid)+' '+(top+h*.23)+' '+xy(0,-95)+' '+xy(0,-42);
+   point(y-42*scale);
+   if(i===0){
+     d+=' C'+xy(0,-24)+' '+xy(-21,-20)+' '+xy(-21,0);
+     d+=' a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0';
+     d+=' C'+xy(-21,-26)+' '+xy(21,-26)+' '+xy(21,0);
+     d+=' a14 14 0 1 1 -28 0 a14 14 0 1 1 28 0';
+     d+=' C'+xy(21,19)+' '+xy(0,20)+' '+xy(0,42);
+   }else if(i===1){
+     d+=' C'+xy(2,-12)+' '+xy(-34,16)+' '+xy(-13,15)+' C'+xy(18,13)+' '+xy(28,-24)+' '+xy(6,-11)+' S'+xy(0,23)+' '+xy(0,42);
+   }else if(i===2){
+     d+=' C'+xy(0,-15)+' '+xy(-16,17)+' '+xy(-10,42);
    }else{
-    const x=width*(i%2?.63:.37),y=top+h*.5,mid=(last+y)/2;
-    d+=' C'+width/2+' '+mid+' '+x+' '+mid+' '+x+' '+y;
-    last=y;
+     d+=' C'+xy(0,-28)+' '+xy(-34,-6)+' '+xy(-13,-7)+' S'+xy(21,-34)+' '+xy(12,-15)+' S'+xy(-33,34)+' '+xy(-9,24)+' S'+xy(22,0)+' '+xy(0,42);
    }
+   point(y+42*scale);
+   const end=top+h;
+   d+=' C'+xy(17,88)+' '+(narrow?x:mid)+' '+(end-40)+' '+(narrow?x:mid)+' '+end;
+   point(end);
  });
- if(!compact)d+=' Q'+width*.63+' '+rect.height+' '+width/2+' '+rect.height;
- trail.querySelectorAll('path').forEach(path=>path.setAttribute('d',d));
+ const end=rect.height-18;
+ d+=' C'+(narrow?w*.07:mid)+' '+(end-88)+' '+(mid-50)+' '+(end-85)+' '+(mid-22)+' '+(end-37);
+ point(end-37);
+ d+=' C'+(mid-8)+' '+(end-13)+' '+(mid+5)+' '+(end-10)+' '+mid+' '+end;
+ d+=' C'+(mid+8)+' '+(end-13)+' '+(mid+42)+' '+(end-32)+' '+(mid+24)+' '+(end-45);
+ d+=' C'+(mid+13)+' '+(end-53)+' '+(mid+1)+' '+(end-40)+' '+mid+' '+(end-33);
+ d+=' C'+(mid-4)+' '+(end-51)+' '+(mid-30)+' '+(end-56)+' '+(mid-22)+' '+(end-37);
+ point(end);
+ trail.lastElementChild.setAttribute('d',d);
+ const length=knots[knots.length-1][1];
+ knots.forEach(k=>k[1]/=length);
+}
+function stitch(y){
+ for(const [img,top,h] of prints){
+   const t=(y-top-.21*innerHeight)/h;
+   if(t>-1.2 && t<2.2)img.style.setProperty('--drift',((clamp(t*.7+.15)-.5)*6).toFixed(2)+'%');
+ }
+ for(let i=1;i<knots.length;i++){
+   const [b,v]=knots[i], [a,u]=knots[i-1];
+   if(y<=b)return u+(v-u)*clamp((y-a)/(b-a));
+ }
+ return 1;
 }
 line();
-new ResizeObserver(line).observe(trail.parentNode);
+new ResizeObserver(()=>{line();update()}).observe(trail.parentNode);
 const reading=header.querySelector('.progress');
 let pending=false,hiddenBar=false,lastDraw=-1;
 function draw(){
@@ -596,7 +647,7 @@ function draw(){
  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
  const y=Math.min(max,Math.max(0,scrollY));
  const box=trail.getBoundingClientRect();
- const progress=motion.matches?0:1-clamp((innerHeight*.68-box.top)/box.height);
+ const progress=motion.matches?0:1-stitch(innerHeight*.71-box.top);
  markSection();
  compose(y);
  if(progress!==lastDraw){trail.style.setProperty('--draw',progress);lastDraw=progress}
