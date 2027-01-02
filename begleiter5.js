@@ -6,7 +6,6 @@
  // The countdown ends at midnight in Kemnat, independently of the visitor's time zone.
  const start=Date.parse('2027-07-24T00:00:00+02:00');
  const sunday=Date.parse('2027-07-25T00:00:00+02:00');
- const berlin=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'});
  const standalone=matchMedia('(display-mode: standalone)');
  let installed=standalone.matches||navigator.standalone===true;
  let phase,refresh;
@@ -77,8 +76,6 @@
     item.firstElementChild.textContent=String(nums[i]).padStart(2,'0');
     item.lastChild.textContent=units[i]+(nums[i]===1?'':i===0?'e':'n');
    });
-   const days=(Date.UTC(2027,6,24)-Date.parse(berlin.format(now)))/86400000;
-   get('days').textContent=days===1?'Morgen heiraten wir':'Noch '+days+' Tage';
   }
   if(!preview&&next!=='after')refresh=setTimeout(tick,60000-now%60000+40);
  }

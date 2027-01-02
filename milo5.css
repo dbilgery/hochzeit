@@ -658,7 +658,7 @@ main>#dresscode:not(#start) p{font:16px/1.6 Arial,sans-serif;margin:0 auto;max-w
 main>#tag:not(#start){
  overflow:clip;
  background:linear-gradient(to bottom,
-  var(--paper) 5%,#fbf2ee 21%,#fae9e7 40%,#f6dcdc 58%,
+  var(--paper) 5%,#fbf2ee 21%,#fae9e7 40%,#f9e6da 56%,#f6dcdc 64%,
   #f1cfd2 72%,#efcbd0 78%,#f1cfd3 82%,#f6dddf 88%,
   #f9eeeb 94%,var(--paper) 99%)
 }
@@ -1070,7 +1070,7 @@ main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 24
  print-color-adjust:exact
 }
 .swatches svg{display:block;width:100%;height:100%;position:absolute;inset:0;overflow:visible;fill:none;stroke:#ae6275;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 1px #fff9)}
-@media(prefers-reduced-motion:no-preference) and screen{
+@media screen and (prefers-reduced-motion:no-preference){
  .swatches.cue path{stroke-dasharray:1;transition:stroke-dashoffset .55s var(--settle) var(--delay)}
  .swatches.cue:not(.visible) path{stroke-dashoffset:1}
 }
@@ -1078,3 +1078,23 @@ main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 24
 
 #tag>h2.phrase{font-size:clamp(30px,10.6vw,84px);line-height:1.04}
 #tag>h2.phrase>*{display:block;text-wrap:balance}
+
+/* The church and the olive terrace, linked by a single pen stroke. */
+#kirche .route-sketch{display:block;width:100%;max-width:430px;margin:32px 0 0;color:var(--rose)}
+#kirche .terrace-route{stroke-width:1.75}
+@media(max-width:900px){
+ #kirche .route-sketch{max-width:370px;margin:18px auto 0}
+ #kirche.route-guide #karte{margin-bottom:20px}
+}
+#fest .calendar-note{font:clamp(21px,2.1vw,28px)/1.2 Signature,Wedding,serif;color:var(--rose);margin:18px auto 0;rotate:-3deg;text-wrap:balance}
+#fest .july .action{margin-top:8px}
+#abschluss .parting{font:clamp(19px,2vw,27px)/1.35 Wedding,serif;text-wrap:balance;margin:0 auto 24px;color:var(--ink)}
+#abschluss em{font-size:clamp(34px,9vw,76px)}
+#abschluss small span{display:block;letter-spacing:.23em;font-size:11px;margin:8px 0 9px;color:var(--rose)}
+#antwort #reply-greeting{font:italic clamp(23px,2.2vw,30px)/1.18 Wedding,serif;color:var(--rose);text-align:center;text-wrap:balance;margin:0 auto 20px;overflow-wrap:anywhere}
+@media screen and (prefers-reduced-motion:no-preference){
+ .route-sketch.sunlit .terrace-route{stroke-dasharray:1;stroke-dashoffset:1}
+ .route-sketch.sunlit.visible .terrace-route{animation:draw 1.15s .22s var(--settle) forwards}
+ .route-sketch.sunlit.visible g:last-child{animation:sign-in .7s .95s var(--settle) backwards}
+ #start .card.open .letter .autograph{animation:signature-ink 1.05s 1.76s var(--settle) backwards}
+}
