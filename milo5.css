@@ -844,3 +844,40 @@ main>#antwort.reply-edition:not(#start){display:block;background:linear-gradient
  #antwort #platz{padding:22px 4%;min-height:250px}
  #antwort #platz a{width:min(56%,175px)}
 }
+
+/* A useful, quiet companion after the invitation, rather than a separate chapter. */
+main>#unterwegs:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+ gap:clamp(22px,6vw,80px);align-items:center;
+ max-width:none;margin:0;padding:clamp(30px,4.2vw,60px) max(5%,calc((100vw - 1200px)/2));
+ background:var(--paper);border:0;border-top:1px solid var(--hairline);box-shadow:none;
+ text-align:left
+}
+main>#unterwegs:before{content:none}
+.pocket-intro{display:flex;align-items:flex-start;gap:clamp(14px,2vw,26px)}
+.pocket-intro>img{width:clamp(54px,6vw,76px);height:auto;flex:none;margin-top:3px;border-radius:22%;box-shadow:0 6px 18px #6336431a}
+.pocket-copy{min-width:0}
+#pocket-title{font:400 clamp(29px,3.2vw,46px)/1.04 Wedding,serif;letter-spacing:-.04em;margin:0 0 11px;text-wrap:balance}
+main>#unterwegs p{font:14px/1.6 Arial,sans-serif;max-width:49ch;margin:0}
+.pocket-tools{min-width:0;text-align:center;border-left:1px solid var(--hairline);padding-left:clamp(16px,4vw,48px)}
+#unterwegs #clock{margin:0 auto 8px;max-width:360px}
+#unterwegs #clock b{font-size:clamp(30px,4vw,46px);margin-bottom:3px}
+#unterwegs #clock span{font-size:10px;letter-spacing:.11em}
+#unterwegs #install-help{max-width:100%;margin:0 auto}
+#unterwegs #install-help summary{min-height:44px;font-size:13px;font-weight:500;justify-content:center;text-decoration:underline;text-underline-offset:4px;padding-block:10px}
+#unterwegs #install-help[open]{text-align:left}
+#unterwegs #install-help div b{font-size:21px}
+#unterwegs #install-help p{font-size:13px;text-wrap:pretty}
+#unterwegs .install-note{margin-top:12px;color:var(--wine)}
+#unterwegs .action{font-size:12px;min-height:44px;margin:6px auto}
+#unterwegs #saved-app{margin:0 auto;font-size:13px}
+@media(max-width:760px){
+ main>#unterwegs:not([hidden]){display:block;padding:28px 6% 22px}
+ .pocket-intro{max-width:520px;margin:auto}
+ .pocket-intro>img{width:56px}
+ #pocket-title{font-size:clamp(28px,6.8vw,40px)}
+ main>#unterwegs #promise{font-size:13px}
+ .pocket-tools{border-left:0;border-top:1px solid var(--hairline);padding:16px 0 0;max-width:520px;margin:20px auto 0}
+ #unterwegs #clock{max-width:300px}
+ #unterwegs #clock b{font-size:34px}
+}

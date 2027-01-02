@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=23">
+<link rel="stylesheet" href="milo5.css?v=24">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -253,33 +253,7 @@ if ('IntersectionObserver' in window) {
   <a class="textlink" href="#antwort">Seid ihr dabei?</a>
   <a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a>
  </div>
- <aside id="unterwegs" aria-labelledby="pocket-title">
-  <img src="touch5.png" width="72" height="72" loading="lazy" alt="">
-  <small>24. Juli 2027</small>
-  <h3 id="pocket-title">Für unseren <em>großen Tag.</em></h3>
-  <p id="promise">Am 24. Juli wird diese Seite zu eurem persönlichen Begleiter. Gleich beim Öffnen findet ihr den Ablauf, die Wege zur Kirche und zum MILO sowie Tipps für die Heimfahrt.</p>
-  <div id="clock" role="timer" aria-label="Bis zum 24. Juli in Deutschland" hidden>
-   <span><b></b>Tage</span><span><b></b>Stunden</span><span><b></b>Minuten</span>
-  </div>
-  <a href="#heute" id="today-link" class="action" hidden>Zum Tagesbegleiter ↑</a>
-  <div id="install-area">
-   <p>Speichert euch die Seite schon jetzt auf dem Handy.</p>
-   <button id="install-app" type="button" class="action" hidden>Web-App installieren</button>
-   <details id="install-help">
-    <summary>Zum Home-Bildschirm hinzufügen</summary>
-    <div id="apple-help">
-     <b>iPhone und iPad · Safari</b>
-     <p>Öffnet diese Seite in Safari. Tippt auf <svg width="16" height="19" viewBox="0 0 18 21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8H2V20H16V8H12M9 14V1M5 5L9 1L13 5"/></svg> „Teilen“ und dann auf „Zum Home-Bildschirm“. Aktiviert „Als Web-App öffnen“, falls angezeigt, und tippt auf „Hinzufügen“.</p>
-    </div>
-    <div id="android-help">
-     <b>Android · Chrome</b>
-     <p>Öffnet diese Seite in Chrome. Tippt oben rechts auf „⋮“, dann auf „Zum Startbildschirm hinzufügen“. Wählt „Installieren“ oder „Verknüpfung erstellen“ und bestätigt.</p>
-    </div>
-    <p class="install-note">Ihr seid in WhatsApp? Öffnet den Link zuerst im Browser. Für eure persönliche Rückmeldung nutzt bitte weiter den ursprünglichen Einladungslink.</p>
-   </details>
-  </div>
-  <p id="saved-app" hidden>Ihr könnt die Seite am Hochzeitstag direkt über das B auf eurem Home-Bildschirm öffnen.</p>
- </aside>
+
 </section>
 <section id="kirche" class="route-guide" aria-labelledby="map-title">
  <div class="route-intro" id="karte">
@@ -464,6 +438,36 @@ if ('IntersectionObserver' in window) {
   </fieldset>
  </template>
 </section>
+ <aside id="unterwegs" aria-labelledby="pocket-title">
+  <div class="pocket-intro">
+  <img src="touch5.png" width="72" height="72" loading="lazy" alt="">
+  <div class="pocket-copy">
+  <h3 id="pocket-title">Unser Tag <em>für unterwegs.</em></h3>
+  <p id="promise">Am 24. Juli wird diese Seite zu eurem persönlichen Begleiter: mit Tagesablauf, Anfahrt und Tipps für die Heimfahrt.</p>
+  </div></div>
+  <div class="pocket-tools">
+  <div id="clock" role="timer" aria-label="Bis zum 24. Juli in Deutschland" hidden>
+   <span><b></b>Tage</span><span><b></b>Stunden</span><span><b></b>Minuten</span>
+  </div>
+  <a href="#heute" id="today-link" class="action" hidden>Zum Tagesbegleiter ↑</a>
+  <div id="install-area">
+   <button id="install-app" type="button" class="action" hidden>Web-App installieren</button>
+   <details id="install-help">
+    <summary>Zum Home-Bildschirm hinzufügen</summary>
+    <div id="apple-help">
+     <b>iPhone und iPad · Safari</b>
+     <p>Öffnet diese Seite in Safari. Tippt auf <svg width="16" height="19" viewBox="0 0 18 21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8H2V20H16V8H12M9 14V1M5 5L9 1L13 5"/></svg> „Teilen“ und dann auf „Zum Home-Bildschirm“. Aktiviert „Als Web-App öffnen“, falls angezeigt, und tippt auf „Hinzufügen“.</p>
+    </div>
+    <div id="android-help">
+     <b>Android · Chrome</b>
+     <p>Öffnet diese Seite in Chrome. Tippt oben rechts auf „⋮“, dann auf „Zum Startbildschirm hinzufügen“. Wählt „Installieren“ oder „Verknüpfung erstellen“ und bestätigt.</p>
+    </div>
+    <p class="install-note">Ihr seid in WhatsApp? Öffnet den Link zuerst im Browser. Für eure persönliche Rückmeldung nutzt bitte weiter den ursprünglichen Einladungslink.</p>
+   </details>
+  </div>
+  <p id="saved-app" hidden>Ihr könnt die Seite am Hochzeitstag direkt über das B auf eurem Home-Bildschirm öffnen.</p>
+  </div>
+ </aside>
 </main>
 <footer id="abschluss" class="stationery-sheet"><a href="#start" aria-label="Zum Anfang" class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></a><small>Forever starts here</small>
  <em>Auf euch. <span>Auf uns!</span></em>
@@ -680,7 +684,7 @@ if('IntersectionObserver' in window && !motion.matches){
   observer.observe(el);
  });
  watch('#wir h2, .album, .chapters, .july','reveal');
- watch('h2:not(#wir h2,#today-title), .vow p, .journey li, #unterwegs, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, .flourish','cue');
+ watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, .flourish','cue');
  document.addEventListener('focusin',event=>{
   const box=event.target.closest('.cue,.reveal');
   if(box&&!box.classList.contains('visible'))show(box);
