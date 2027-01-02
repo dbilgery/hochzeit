@@ -473,7 +473,16 @@ header.scrolled .initial{filter:none}
 .emboss{color:var(--rose);border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #b89a704d}
 .emboss .logo{margin:0;font-size:36px}
 footer .logo{font-size:clamp(52px,6vw,82px);color:var(--paper)}
-#wir{color:var(--ink)}
+/* Let the colour fall away to the same paper at both ends of the album. */
+#wir:before{content:none}
+#wir{
+ color:var(--ink);
+ background:radial-gradient(ellipse 43% 49% at 34% 50%,#eac3cb80,transparent),var(--paper)
+}
+#wir .print{box-shadow:0 2px 4px #462f3014,0 16px 36px -12px #56383940}
+@media(max-width:760px){
+ #wir{background:radial-gradient(ellipse 72% 38% at 50% 43%,#eac3cb99,transparent),var(--paper)}
+}
 #platz p em{color:#ffe6e4}
 .placecard:before{border-color:var(--gold)}
 #antwort .response{outline-color:#b89a7066}
@@ -512,7 +521,7 @@ footer .logo{font-size:clamp(52px,6vw,82px);color:var(--paper)}
 h2.phrase em,#wir .verse em,.directions h2 em{color:var(--rose)}
 .flourish{display:block;width:clamp(110px,13vw,182px);stroke:var(--rose);fill:none;stroke-width:1.55;stroke-linecap:round;margin:22px auto 0}
 .vow .flourish{margin-left:0}
-main>#fest:not(#start){background:radial-gradient(ellipse at 82% 55%,#ead4d070,transparent 58%),var(--paper)}
+main>#fest:not(#start){background:radial-gradient(ellipse 52% 46% at 77% 49%,#efdadd70,transparent),var(--paper)}
 .july{padding:42px 8% 30px}
 #fest .date{margin:14px 0 24px}
 #fest .month{border-top:1px solid var(--hairline);padding-top:16px}
