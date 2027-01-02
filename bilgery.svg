@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 120 128" color="#885260">
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="256" viewBox="0 -3 120 128" color="#885260">
 <title>Bilgery</title>
-<g class="crest-lines" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
-    <path pathLength="1" d="M49 10 Q28 20 9 19 V57 C9 89 27 103 61 117 C73 122 78 103 65 103 C56 103 55 113 61 117"/>
-    <path pathLength="1" transform="translate(120 0) scale(-1 1)" d="M49 10 Q28 20 9 19 V57 C9 89 27 103 61 117 C73 122 78 103 65 103 C56 103 55 113 61 117"/>
-   </g>
-   <path fill="currentColor" d="M60 0 Q61 9 69 10 Q61 11 60 20 Q59 11 51 10 Q59 9 60 0Z"/>
-<g transform="translate(24 23) scale(.62)" fill="currentColor">
+<g class="crest-lines"><path pathLength="1" fill="none" stroke="currentColor" stroke-width="1.55" d="M47 13 C24 23 12 38 12 62 V81 Q12 106 48 113"/><path pathLength="1" fill="none" stroke="currentColor" stroke-width=".95" d="M29 17 Q6 34 6 62 V76"/><g transform="translate(120 0) scale(-1 1)"><path pathLength="1" fill="none" stroke="currentColor" stroke-width="1.55" d="M47 13 C24 23 12 38 12 62 V81 Q12 106 48 113"/><path pathLength="1" fill="none" stroke="currentColor" stroke-width=".95" d="M29 17 Q6 34 6 62 V76"/></g></g><path fill="currentColor" d="M58.6 1H61.4L61 8.4L67.7 8.1V10.5L61 10.2L61.3 24H58.7L59 10.2L52.3 10.5V8.1L59 8.4Z"/>
+<g transform="translate(23 25) scale(.64)" fill="currentColor">
 <path d="M37 33C30 46 12 46 14 33C16 20 39 11 67 11C93 11 107 19 105 33C103 47 86 55 65 57C91 57 103 66 100 82C97 98 77 110 50 108C32 107 19 94 10 101C15 92 32 99 42 102C66 110 84 99 88 81C92 65 81 58 61 58C54 58 48 61 49 57C50 54 57 56 63 55C81 54 92 46 94 32C96 20 85 13 66 13C42 13 22 22 20 35C19 42 30 43 36 32Z"/>
 <path d="M73 19C55 25 52 65 40 85C34 96 24 107 13 107C1 107 5 90 19 86C40 79 65 110 98 99C104 97 108 93 111 88C108 99 90 106 71 101C50 96 33 83 19 88C8 92 7 105 14 105C23 105 29 94 34 78C45 42 50 24 73 19Z"/>
 </g></svg>
