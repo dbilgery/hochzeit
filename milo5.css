@@ -566,3 +566,87 @@ footer .logo{font-size:clamp(52px,6vw,82px);color:var(--paper)}
 #antwort .response #step:after,.progress{background:var(--dusty)}
 #antwort .decision label:hover input:not(:checked)+span{background:#f6e8e7}
 #fragen details[open] summary,#fragen summary:after,.place .directions small,.copy-place:not([hidden]){color:var(--wine)}
+
+/* The invitation's cut corners are drawn at a constant radius on every paper size. */
+@font-face{font-family:Signature;src:url(OoohBaby.woff) format("woff");font-display:swap}
+:root{
+ --engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill='none' stroke='%23b89a70' stroke-width='1'%3E%3Cpath d='M20 1H80A19 19 0 0 0 99 20V80A19 19 0 0 0 80 99H20A19 19 0 0 0 1 80V20A19 19 0 0 0 20 1Z'/%3E%3Cpath opacity='.65' d='M23 5H77A22 22 0 0 0 95 23V77A22 22 0 0 0 77 95H23A22 22 0 0 0 5 77V23A22 22 0 0 0 23 5Z'/%3E%3C/svg%3E");
+ --stock:linear-gradient(120deg,#fffdfaeb,#fffaf5f2 60%,#fbefeced),url(papier.webp) center/cover;
+ --letterpress:0 12px 36px #68333f0e,0 1px 3px #50251e16
+}
+.stationery-sheet{position:relative;isolation:isolate}
+.stationery-sheet:before,.placecard.stationery-sheet:before,.menu-sheet.stationery-sheet:before{
+ content:'';position:absolute;inset:var(--inset,10px);width:auto;height:auto;aspect-ratio:auto;transform:none;
+ background:none;mix-blend-mode:normal;outline:none;border:var(--corner,21px) solid transparent;
+ border-image:var(--engraving) 26 stretch;opacity:.8;pointer-events:none;z-index:-1
+}
+#antwort .response,.july,#unterwegs{background:var(--stock);box-shadow:var(--letterpress);outline:none;border:1px solid #b89a7047}
+#antwort .response{--corner:16px;--inset:8px}
+.placecard.stationery-sheet{--inset:2.3cqw;--corner:4.7cqw}
+.menu-sheet.stationery-sheet{background:var(--stock);--inset:12px;--corner:23px}
+.menu-dismiss{right:22px;top:calc(21px + env(safe-area-inset-top))}
+.menu-signature .initial{font-size:clamp(34px,6svh,51px);color:var(--rose);margin:0 auto 8px}
+.menu-signature a{font:clamp(26px,4.2svh,38px)/1.16 Signature,Wedding,serif}
+#mobile-menu nav a:last-child{background:var(--night);color:var(--paper)}
+@media(max-height:690px){.menu-signature .initial{display:none}.menu-sheet{gap:16px}#mobile-menu nav{gap:4px}#mobile-menu nav a:last-child{margin-top:12px}}
+@media(max-height:540px) and (min-width:520px){.menu-sheet{padding-block:36px}}
+.letter .autograph{font:8.6cqw/1.1 Signature,Wedding,serif;color:var(--wine);margin:4cqw auto;rotate:-3deg}
+.chapter-label,#days,#number,.journey li small{font:500 clamp(10px,.8vw,12px)/1.5 Arial,sans-serif;letter-spacing:.21em;color:var(--rose);text-transform:uppercase}
+.chapter-label{display:inline-flex;align-items:center;gap:14px}
+.chapter-label:before,.chapter-label:after{content:'';height:1px;width:clamp(20px,3vw,46px);background:var(--gold)}
+@media(min-width:761px){.vow .chapter-label:after,.faq-intro .chapter-label:after,.reply-intro .chapter-label:after{display:none}}
+h2.phrase em,#wir .verse em,.directions h2 em{color:var(--rose)}
+.flourish{display:block;width:clamp(110px,13vw,182px);stroke:var(--rose);fill:none;stroke-width:1.55;stroke-linecap:round;margin:22px auto 0}
+.vow .flourish{margin-left:0}
+main>#fest:not(#start){background:radial-gradient(ellipse at 82% 55%,#ead4d070,transparent 58%),var(--paper)}
+.july{padding:42px 8% 30px}
+#fest .date{margin:14px 0 24px}
+#fest .month{border-top:1px solid var(--hairline);padding-top:16px}
+#fest .july .action{color:var(--wine);padding-block:12px 7px;border-color:var(--gold)}
+@media(max-width:760px){
+ .vow .flourish{margin:14px auto 0}
+ main>#fest:not(#start){gap:24px;padding-block:54px}
+ .july{padding:32px 7% 26px;width:min(100%,360px);--corner:18px;--inset:8px}
+ #fest .date{margin:12px auto 16px}
+}
+#tag .journey li small{color:var(--wine);letter-spacing:.17em}
+.journey small i{display:inline-flex;gap:10px;align-items:center;vertical-align:middle;font:italic 24px/1 Wedding,serif;letter-spacing:-.04em;margin-right:6px;color:var(--rose)}
+.journey small i:after{content:"";width:28px;height:1px;background:var(--gold)}
+.journey figure{background:var(--stock);box-shadow:0 12px 25px #58212e1f,0 1px 3px #4f332b1a}
+#tag .journey li>div{background:transparent}
+#tag .jump,#tag .textlink{border-color:var(--gold)}
+#unterwegs{position:relative;isolation:isolate}
+#unterwegs:before{content:'';position:absolute;inset:8px;pointer-events:none;border:18px solid transparent;border-image:var(--engraving) 26 stretch;opacity:.8;z-index:-1}
+#wir .print svg,#wir .controls svg{stroke:var(--rose)}
+#wir .controls i{background:var(--rose)}
+#fragen details{border-color:var(--hairline)}
+#fragen details summary:after{background:linear-gradient(var(--wine),var(--wine)) center/100% 1px no-repeat,linear-gradient(var(--wine),var(--wine)) center/1px 100% no-repeat}
+#antwort{background:linear-gradient(132deg,#faf6f0,#f1e0df)}
+#antwort .emboss{z-index:1}
+#antwort .decision span{color:var(--ink)}
+#antwort .decision input:checked+span{color:var(--paper)}
+#antwort #draft{background:var(--stock);border-color:var(--gold)}
+footer.stationery-sheet{
+ --inset:clamp(12px,2vw,34px);--corner:clamp(27px,4vw,60px);
+ min-height:clamp(490px,73svh,840px);gap:0;justify-content:center;padding:72px 5% 96px;
+ background:radial-gradient(ellipse at 48% -15%,#905c65a6,transparent 73%),linear-gradient(115deg,#53303bf5,#44232cf2),url(papier.webp) center/cover;
+ color:var(--paper)
+}
+footer.stationery-sheet:before{opacity:1}
+footer .logo,footer em,footer small{text-shadow:none}
+footer .logo{color:#e0c49d;font-size:clamp(52px,6vw,88px);margin-bottom:20px}
+footer small{color:#f3dcc3;font-size:clamp(10px,.8vw,13px);letter-spacing:.3em}
+footer em{font:400 clamp(36px,8.7vw,120px)/1.05 Wedding,serif;letter-spacing:-.055em;margin:28px 0 22px}
+footer em span{font-style:italic;color:#f2cdd0}
+footer .autograph{font:clamp(33px,4.6vw,68px)/1.15 Signature,Wedding,serif;rotate:-3deg}
+footer .flourish{margin:4px auto 24px;stroke:#e0c49d}
+footer .top-link{display:inline-flex;align-items:center;gap:12px;position:absolute;bottom:calc(var(--inset) + 18px);font-size:10px;color:var(--paper);border:0}
+@media(max-width:520px){
+ footer em{font-size:clamp(54px,14vw,76px);margin-block:24px}
+ footer em span{display:block}
+ footer.stationery-sheet{min-height:580px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .flourish.cue.visible path{stroke-dasharray:1;animation:draw 1.25s .12s var(--settle) both}
+ .flourish.cue:not(.visible){opacity:0}
+}

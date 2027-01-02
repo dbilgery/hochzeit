@@ -23,7 +23,7 @@
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=12">
+<link rel="stylesheet" href="milo5.css?v=13">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -52,9 +52,9 @@ if ('IntersectionObserver' in window) {
  <span class="progress"></span>
 </header>
 <dialog id="mobile-menu" aria-label="Menü">
- <div class="menu-sheet">
+ <div class="menu-sheet stationery-sheet">
   <button type="button" class="menu-dismiss" aria-label="Menü schließen" autofocus><span></span></button>
-  <div class="menu-signature"><a href="#start">Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
+  <div class="menu-signature"><a href="#start"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg>Sophie &amp; Dominik</a><small>24. Juli 2027</small></div>
   <nav aria-label="Hochzeit">
    <a href="#fest">Unser Fest</a>
    <a href="#wir">Unsere Geschichte</a>
@@ -117,7 +117,7 @@ if ('IntersectionObserver' in window) {
     <h1>Ihr Lieben,</h1>
     <p>wir sagen Ja! Und wenn wir uns vorstellen, wie wir an diesem Sommerabend an einer langen Tafel sitzen, lachen und anstoßen, dann sitzt ihr mit uns am Tisch.</p>
     <p>Seid am 24. Juli 2027 in Kemnat dabei und feiert danach mit uns im MILO!</p>
-    <em>Sophie &amp; Dominik</em>
+    <em class="autograph">Sophie &amp; Dominik</em>
     <a href="#fest">Zum Fest&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a>
     </div>
    </div>
@@ -130,11 +130,11 @@ if ('IntersectionObserver' in window) {
 </section>
 <section id="fest">
  <div class="vow">
-  <small>Wir heiraten</small>
+  <small class="chapter-label">Wir heiraten</small>
   <h2 class="phrase"><span>Ein Samstag</span> <em>im Juli.</em></h2>
-  <p>Die Kirchentür geht auf. Wir drehen uns um und sehen euch. Das ist einer dieser Momente, auf die wir uns jetzt schon freuen.</p>
+  <p>Die Kirchentür geht auf. Wir drehen uns um und sehen euch. Das ist einer dieser Momente, auf die wir uns jetzt schon freuen.</p><svg class="flourish" aria-hidden="true" viewBox="0 0 222 38"><path pathLength="1" d="M2 23C50 26 94 18 115 10C147 -3 120 38 102 31C86 24 105 13 123 19C152 29 197 24 220 16"/></svg>
  </div>
- <div class="july">
+ <div class="july stationery-sheet">
   <small id="days">Samstag · 24. Juli 2027</small>
   <time class="date" datetime="2027-07-24" aria-label="Samstag, 24. Juli 2027">Juli <em>2027</em></time>
   <div class="month" aria-hidden="true">
@@ -148,7 +148,7 @@ if ('IntersectionObserver' in window) {
  <div class="wash" aria-hidden="true"></div>
  <div class="spread" role="region" aria-label="Fotostrecke mit Beispielbildern" aria-roledescription="Karussell">
   <div class="intro">
-   <small>Sophie &amp; Dominik</small>
+   <small class="chapter-label">Sophie &amp; Dominik</small>
    <h2 class="verse"><span>Unsere</span> <em>Geschichte</em></h2>
   </div>
   <button class="album" id="album" aria-haspopup="dialog" aria-label="Foto vergrößern">
@@ -181,31 +181,31 @@ if ('IntersectionObserver' in window) {
 </dialog>
 <section id="tag">
 
- <small>Unser Ablauf</small>
+ <small class="chapter-label">Unser Ablauf</small>
  <h2 class="phrase"><span>Vom Ja</span> <em>bis drei.</em></h2>
  <a class="jump" href="#kirche">Direkt zur Anfahrt <span aria-hidden="true">↓</span></a>
  <div class="journey">
  <svg class="thread" aria-hidden="true" fill="none"><path/><path pathLength="1"/></svg>
- <ol><li><figure><img loading="lazy" src="kemnat-foto.webp" alt=""></figure><div><small>01 · Kemnat</small><h3>Kirchliche Trauung</h3><p>In der Bartholomäuskirche sagen wir Ja. Die Uhrzeit geben wir euch noch bekannt.</p></div></li>
-<li><figure><img loading="lazy" src="lounge.avif" alt=""></figure><div><small>02 · Nach der Trauung</small><h3>Ins Remstal</h3><p>Ihr fahrt selbst zum MILO. Vielleicht findet ihr schon vorab eine Fahrgemeinschaft.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div></li>
-<li><figure><img loading="lazy" src="terrasse.webp" alt=""></figure><div><small>03 · MILO · Remshalden</small><h3>Sektempfang</h3><p>Auf euch, auf uns und auf alles, was vor uns liegt.</p></div></li>
-<li><figure><img loading="lazy" src="tafel.avif" alt=""></figure><div><small>04 · Am Abend</small><h3>An der langen Tafel</h3><p>Wir freuen uns auf gutes Essen und lange Gespräche mit euch.</p></div></li>
-<li><figure><img loading="lazy" src="love.avif" alt=""></figure><div><small>05 · Nach dem Essen</small><h3>Auf die Tanzfläche</h3><p>Schiebt die Stühle zurück und tanzt mit uns in den Sonntag!</p></div></li>
-<li><figure><img loading="lazy" src="saal.avif" alt=""></figure><div><small>06 · Sonntag · 25. Juli</small><h3>Der letzte Tanz</h3><p>Um 3 Uhr endet unsere Feier mit dem letzten Lied. Plant bitte eure Heimfahrt für Sonntagmorgen ein.</p><a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div></li>
+ <ol><li><figure><img loading="lazy" src="kemnat-foto.webp" alt=""></figure><div><small><i>01</i> Kemnat</small><h3>Kirchliche Trauung</h3><p>In der Bartholomäuskirche sagen wir Ja. Die Uhrzeit geben wir euch noch bekannt.</p></div></li>
+<li><figure><img loading="lazy" src="lounge.avif" alt=""></figure><div><small><i>02</i> Nach der Trauung</small><h3>Ins Remstal</h3><p>Ihr fahrt selbst zum MILO. Vielleicht findet ihr schon vorab eine Fahrgemeinschaft.</p><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></div></li>
+<li><figure><img loading="lazy" src="terrasse.webp" alt=""></figure><div><small><i>03</i> MILO · Remshalden</small><h3>Sektempfang</h3><p>Auf euch, auf uns und auf alles, was vor uns liegt.</p></div></li>
+<li><figure><img loading="lazy" src="tafel.avif" alt=""></figure><div><small><i>04</i> Am Abend</small><h3>An der langen Tafel</h3><p>Wir freuen uns auf gutes Essen und lange Gespräche mit euch.</p></div></li>
+<li><figure><img loading="lazy" src="love.avif" alt=""></figure><div><small><i>05</i> Nach dem Essen</small><h3>Auf die Tanzfläche</h3><p>Schiebt die Stühle zurück und tanzt mit uns in den Sonntag!</p></div></li>
+<li><figure><img loading="lazy" src="saal.avif" alt=""></figure><div><small><i>06</i> Sonntag · 25. Juli</small><h3>Der letzte Tanz</h3><p>Um 3 Uhr endet unsere Feier mit dem letzten Lied. Plant bitte eure Heimfahrt für Sonntagmorgen ein.</p><a class="textlink" href="#heimweg">Zur Rückfahrt&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div></li>
 </ol></div>
  <aside id="unterwegs" aria-labelledby="pocket-title">
-  <a class="pocket-preview" href="unterwegs5.jpg" aria-label="Karte in voller Größe öffnen"><img loading="lazy" src="unterwegs5.jpg" width="1170" height="2274" alt=""></a>
+  <a class="pocket-preview" href="unterwegs5.jpg?v=2" aria-label="Karte in voller Größe öffnen"><img loading="lazy" src="unterwegs5.jpg?v=2" width="1170" height="2274" alt=""></a>
   <div>
    <small>Für unterwegs</small>
    <h3 id="pocket-title">Unser Tag <em>zum Mitnehmen.</em></h3>
    <p>Speichert euch beide Adressen und die Hinweise zu Parkplätzen und S-Bahn als Bild aufs Handy.</p>
-   <a class="action" download="Sophie-und-Dominik-24-07-2027.jpg" href="unterwegs5.jpg">Karte speichern <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+   <a class="action" download="Sophie-und-Dominik-24-07-2027.jpg" href="unterwegs5.jpg?v=2">Karte speichern <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
   </div>
  </aside>
 </section>
 <section id="kirche" class="place">
  <section class="atlas" id="karte" aria-labelledby="map-title">
-  <small>Eure Anfahrt</small>
+  <small class="chapter-label">Eure Anfahrt</small>
   <h2 id="map-title" class="verse"><span>Von Kemnat</span> <em>ins Remstal</em></h2>
   <div class="destinations" role="group" aria-label="Direkt zu den Adressen">
    <a href="#kemnat">01 · Kirche</a>
@@ -285,7 +285,7 @@ if ('IntersectionObserver' in window) {
 
  <figure class="look"><img loading="lazy" src="abendgarderobe.webp" alt="Outfit-Inspiration mit einem fließenden roséfarbenen Kleid und einem dunkelblauen Anzug" width="1122" height="1402"></figure>
  <div class="attire">
- <small>Dresscode</small>
+ <small class="chapter-label">Dresscode</small>
  <h2 class="phrase"><span>Festlich</span> <em>in Farbe.</em></h2>
  <p>Wählt ein Outfit, in dem ihr euch wohlfühlt und bis drei Uhr morgens mit uns tanzen könnt. <em>Bitte verzichtet auf Weiß, Schwarz und Grün.</em></p>
  <div class="fabric">
@@ -300,7 +300,7 @@ if ('IntersectionObserver' in window) {
  </div></div>
 </section>
 <section id="fragen">
- <div class="faq-intro"><small>Für eure Planung</small>
+ <div class="faq-intro"><small class="chapter-label">Für eure Planung</small>
  <h2 class="phrase"><span>Gut zu</span> <em>wissen</em></h2></div>
  <div class="faq-items">
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
@@ -313,7 +313,7 @@ if ('IntersectionObserver' in window) {
  <img src="tafel.avif" loading="lazy" decoding="async" alt="">
  <p>Unser schönster Tag<br><em>wäre ohne <span>euch</span></em><br>nicht derselbe.</p>
  <a href="#antwort">
-  <span class="placecard">
+  <span class="placecard stationery-sheet">
    <span class="logo" aria-hidden="true"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span>
    <em>Für euch</em>
    <small aria-hidden="true">24 · 07 · 2027</small>
@@ -323,10 +323,10 @@ if ('IntersectionObserver' in window) {
 </div>
 <section id="antwort">
 
- <div class="reply-intro"><small>24. Juli 2027</small>
+ <div class="reply-intro"><small class="chapter-label">24. Juli 2027</small>
  <h2 class="phrase"><span>Seid ihr</span> <em>dabei?</em></h2>
  <p class="note">Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.</p></div>
- <div class="response">
+ <div class="response stationery-sheet">
   <div class="emboss" aria-hidden="true"><span class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span></div>
   <form id="rsvp" autocomplete="off" novalidate>
    <small id="step" hidden></small>
@@ -408,7 +408,11 @@ if ('IntersectionObserver' in window) {
  </template>
 </section>
 </main>
-<footer><a href="#start" aria-label="Zum Anfang" class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></a><em>Auf euch. Auf uns!</em><small>Sophie &amp; Dominik · 24. Juli 2027</small><a class="top-link" href="#start">Zum Anfang ↑</a></footer>
+<footer id="abschluss" class="stationery-sheet"><a href="#start" aria-label="Zum Anfang" class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></a><small>Forever starts here</small>
+ <em>Auf euch. <span>Auf uns!</span></em>
+ <div class="autograph">Sophie &amp; Dominik</div><svg class="flourish" aria-hidden="true" viewBox="0 0 222 38"><path pathLength="1" d="M2 23C50 26 94 18 115 10C147 -3 120 38 102 31C86 24 105 13 123 19C152 29 197 24 220 16"/></svg>
+ <small>24 · 07 · 2027</small>
+ <a class="top-link" href="#start">Zum Anfang <svg aria-hidden="true" width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor"><path d="M7 17V1M1 7L7 1L13 7"/></svg></a></footer>
 <script>
 const indicator=document.querySelector('#step');
 new MutationObserver(()=>{
@@ -583,7 +587,7 @@ if('IntersectionObserver' in window && !motion.matches){
   observer.observe(el);
  });
  watch('#wir h2, .album, .chapters, .july','reveal');
- watch('h2:not(#wir h2), .vow p, .journey li, #unterwegs, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em','cue');
+ watch('h2:not(#wir h2), .vow p, .journey li, #unterwegs, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, .flourish','cue');
  document.addEventListener('focusin',event=>{
   const box=event.target.closest('.cue,.reveal');
   if(box&&!box.classList.contains('visible'))show(box);
