@@ -308,18 +308,9 @@ if ('IntersectionObserver' in window) {
 <section id="dresscode">
  <div class="attire">
  <small class="chapter-label">Dresscode</small>
- <h2 class="phrase"><span>Festlich</span> <em>in Farbe.</em></h2>
- <p>Tragt etwas Festliches, in dem ihr euch wohlfühlt.<br>Bitte verzichtet auf <b>Weiß, Schwarz und Grün</b>, auch bei Anzügen.<br>Weiße Hemden sind natürlich erlaubt.</p>
- <div class="fabric">
-  <small>Zur Inspiration</small>
-  <div class="palette">
-   <figure style="--dye:#cc929d"><div></div><figcaption>Rosé</figcaption></figure>
-   <figure style="--dye:#97607a"><div></div><figcaption>Mauve</figcaption></figure>
-   <figure style="--dye:#8297aa"><div></div><figcaption>Blau</figcaption></figure>
-   <figure style="--dye:#be7965"><div></div><figcaption>Terrakotta</figcaption></figure>
-   <figure style="--dye:#cdb38b"><div></div><figcaption>Champagner</figcaption></figure>
-  </div>
- </div></div>
+ <h2 class="phrase"><span>Eine Bitte</span> <em>von uns.</em></h2>
+ <p>Bitte verzichtet auf<br><strong>Weiß, Schwarz und Grün.</strong><br>Das gilt auch für Anzüge.<br>Weiße Hemden sind natürlich erlaubt.</p>
+ </div>
 </section>
 <section id="fragen">
  <div class="faq-intro"><small class="chapter-label">Zur Planung</small>
@@ -705,7 +696,7 @@ if('IntersectionObserver' in window && !motion.matches){
  });
  watch('.photo-note, .response','sunlit');
  watch('#wir h2, .album, .chapters, .july','reveal');
- watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .fabric, .directions>p:not(.travel), .attire>p, footer em, footer .logo, .last-dance blockquote, .flourish','cue');
+ watch('h2:not(#wir h2,#today-title), .vow p, .journey li, .travel-photo, .destinations, .look, .directions>p:not(.travel), .attire>p, footer em, footer .logo, .last-dance blockquote, .flourish','cue');
  document.addEventListener('focusin',event=>{
   const box=event.target.closest('.cue,.reveal');
   if(box&&!box.classList.contains('visible'))show(box);
@@ -765,8 +756,7 @@ if(window.invitation?.single){
  setCopy('#tanzen p','Das Licht wird wärmer, die Musik lauter. Den Rest überlassen wir dir.');
  for(const item of document.querySelectorAll('#album .print'))item.dataset.copy=item.dataset.copy.replace('mit euch','mit dir');
  const dress=document.querySelector('.attire p');
- dress.firstChild.textContent='Trag etwas Festliches, in dem du dich wohlfühlst.';
- dress.querySelector('br').nextSibling.textContent='Bitte verzichte auf ';
+ dress.firstChild.textContent='Bitte verzichte auf ';
  setCopy('#heimweg summary','Wie komme ich nachts heim?');
  setCopy('#heimweg + details summary','Darf ich fotografieren und Bilder teilen?');
  setCopy('#menu-choice-note','Dominik liebt Rinderfilet, Sophie Spaghetti aus dem Parmesanlaib (vegetarisch). Wähle dein Lieblingsgericht.');
