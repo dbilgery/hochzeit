@@ -953,8 +953,6 @@ footer .top-link{min-height:44px;bottom:calc(var(--inset) + 10px);font-size:11px
  .vow p.cue.visible~.autograph,#abschluss .logo.cue.visible~.autograph{animation:signature-ink 1.05s .55s var(--settle) backwards}
  @keyframes signature-ink{from{clip-path:inset(-50% 101% -50% -6%)}to{clip-path:inset(-50% -8% -50% -6%)}}
  #abschluss .logo.cue:not(.visible) .initial{opacity:0}
- #abschluss .logo.cue.visible mask path{stroke-dasharray:1;animation:draw 1.25s ease-in-out both}
- #abschluss .logo.cue.visible .initial use{animation:finish-b 1.28s steps(1) forwards}
  @keyframes finish-b{to{mask:none}}
  .vow .flourish.cue.visible path,#abschluss .flourish.cue.visible path{animation-delay:1s}
  header nav a:after{transition:transform .35s var(--settle)}
@@ -1085,10 +1083,9 @@ main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 24
 }
 
 /* Bilgery family mark */
-.menu-signature img.initial{width:auto;height:clamp(54px,8svh,78px);margin-bottom:12px}
+.menu-signature img.initial{width:auto;height:clamp(48px,7.6svh,70px);margin-bottom:12px}
 #abschluss .logo:after{display:none}
-#abschluss .initial{width:clamp(98px,10vw,138px);height:auto;margin:0 auto 12px}
+#abschluss .initial{width:clamp(88px,9vw,124px);height:auto;margin:0 auto 12px}
 @media (prefers-reduced-motion:no-preference) and screen{
- #abschluss .logo.cue .crest-lines path{stroke-dasharray:1;stroke-dashoffset:1}
- #abschluss .logo.cue.visible .crest-lines path{animation:draw 1.35s .36s var(--settle) forwards}
+ #abschluss .logo.cue.visible .initial{animation:sign-in .95s var(--settle) backwards}
 }

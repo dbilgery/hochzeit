@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120" color="#000" fill="currentColor">
+<title>Bilgery</title>
+<g transform="translate(6 0)"><path d="M17 11 H58 C82 11 96 18 96 34 Q96 51 71 56 C91 57 103 66 103 82 C103 101 86 110 61 110 H17 V108 Q31 108 31 98 V68 Q38 64 46 62 V53 Q38 54 31 57 V22 Q31 13 17 13 Z M46 14 V89 Q46 107 61 107 C78 107 87 99 87 81 Q87 58 61 58 H57 V55 H58 Q81 55 81 34 Q81 14 58 14 Z" fill-rule="evenodd"/>
+<path d="M58 55 C40 55 5 69 5 87 C5 101 19 104 27 94 C18 98 11 94 11 86 C11 71 42 58 58 58Z"/></g></svg>
