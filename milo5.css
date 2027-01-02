@@ -414,7 +414,7 @@ main>#ort.place:not(#start){grid-template-columns:51% 42%;padding-block:clamp(48
 .place .route-tools a.action:hover{background:var(--wine)}
 .copy-place:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--wine);font:13px Arial,sans-serif}
 .copy-place:hover{text-decoration:underline;text-underline-offset:4px}
-.route-tools span{position:absolute;top:calc(100% + 6px);left:0;font:13px/1.2 Arial,sans-serif;color:var(--wine)}
+.route-tools > [role=status]{position:absolute;top:calc(100% + 6px);left:0;font:13px/1.2 Arial,sans-serif;color:var(--wine)}
 .place dl{margin:0}
 .place dl>dt,.place dl>dd{margin:0;padding:15px 0;border-top:1px solid var(--hairline)}
 .place dt{float:left;width:90px;font:italic 22px/1.05 Wedding,serif;color:var(--wine)}
@@ -1151,4 +1151,65 @@ main>section:not(#start) h2:not(#today-title),.emboss .logo,#abschluss em{
  .vow .flourish.cue.visible path,#abschluss .flourish.cue.visible path{animation-delay:1.36s}
  #antwort #rsvp:has(#menu-choice-note:not([hidden])) legend{animation:place-name .48s var(--settle) backwards}
  @keyframes place-name{from{opacity:0;transform:translateY(7px) rotate(-1.5deg)}}
+}
+
+/* Keep the invitation and the calendar on a common measure. */
+@media(min-width:761px){
+ main>#fest:not(#start){
+  grid-template-columns:minmax(0,1fr) minmax(310px,40%);gap:clamp(32px,6vw,88px);
+  padding:clamp(78px,8vw,116px) max(6%,calc((100vw - 1060px)/2))
+ }
+ #fest .july{justify-self:end}
+ #fest .vow p{max-width:31ch}
+ #tag>h2.phrase{font-size:clamp(48px,6.1vw,80px)}
+ #tag .journey h3{font-size:clamp(41px,4.65vw,68px)}
+ main>#tag:not(#start) li>div>p{font-size:clamp(16px,1.3vw,19px);line-height:1.55;text-wrap:pretty}
+ #tag .moment-label{font-size:13px}
+}
+#fest .calendar-note{text-wrap:balance}
+#tag .last-dance blockquote{margin-top:16px}
+#tag .last-dance .flourish{margin-top:12px}
+#tag .transfer{font-size:15px}
+#kirche .route-tools a.action{font-weight:500;text-decoration-thickness:1.5px;text-decoration-color:var(--rose)}
+#kirche .route-tools .copy-place{color:#634a46;text-decoration:none}
+#kirche .route-tools [role=status]:not(:empty){flex-basis:100%}
+#kirche .stop-time{font-size:12px;letter-spacing:.1em}
+#kirche .arrival{font-size:14px}
+#kirche .route-between{font-size:clamp(22px,2vw,26px)}
+#kirche .route-tools{gap:0 clamp(12px,4vw,25px)}
+@media(max-width:390px){
+ #kirche .route-tools :is(a.action,button.copy-place){font-size:13px;gap:5px}
+ #kirche .copy-noun{display:none}
+ #kirche .copy-place>span:first-letter{text-transform:uppercase}
+ #kirche .route-tools{column-gap:16px}
+}
+#antwort #platz:before{background:linear-gradient(180deg,#291b1485,#26181494 37%,#24141040 66%,#211511b8)}
+#antwort #platz p{line-height:1.09;text-shadow:0 1px 5px #27161099}
+#antwort #platz p em{color:#ffede9}
+#antwort #platz .to-reply{font-size:11px;letter-spacing:.1em}
+#rueckmeldung{scroll-margin-top:94px}
+#antwort .reply-intro h2{margin:0 auto 17px}
+#antwort .reply-intro .reply-deadline:not(.late-note){color:var(--ink);font-size:15px;line-height:1.45}
+#antwort .reply-intro .reply-deadline time{color:var(--wine);font-size:clamp(32px,3vw,43px);margin-top:1px}
+#antwort .reply-intro .note{font-size:15px;line-height:1.55;text-wrap:balance;max-width:42ch}
+#antwort .response .privacy{font-size:14px;text-wrap:pretty}
+#unterwegs #promise{font-size:15px;line-height:1.55}
+#unterwegs #install-help summary{font-size:14px}
+@media(max-width:760px){
+ main>#kirche.route-guide:not(#start){padding-block:48px}
+ #kirche.route-guide #karte{margin-bottom:14px}
+ #tag .chapter-turn{margin:-42px auto 26px}
+ main>#fragen:not(#start){padding-block:50px 18px}
+ main>#antwort.reply-edition:not(#start){padding-block:42px}
+ #antwort #platz{padding-block:30px;margin-bottom:36px}
+ #antwort #platz a{width:min(59%,194px)}
+ #antwort #platz .placecard{min-height:44cqw}
+ main>#unterwegs:not([hidden]){padding-block:18px 30px}
+ #antwort .reply-intro .note,main>#unterwegs #promise{font-size:14px}
+}
+@media(max-width:389px){
+ #antwort .reply-intro h2{font-size:clamp(34px,11.8vw,46px)}
+}
+@media(min-width:951px){
+ header nav a{font-size:clamp(11px,.88vw,13px);letter-spacing:.14em}
 }
