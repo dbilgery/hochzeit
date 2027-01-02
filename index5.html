@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=25">
+<link rel="stylesheet" href="milo5.css?v=26">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -216,7 +216,7 @@ if ('IntersectionObserver' in window) {
  <h2 class="phrase"><span>Vom Ja</span> <em>bis drei.</em></h2>
  <a class="jump" href="#kirche">Direkt zur Anfahrt <span aria-hidden="true">↓</span></a>
  <div class="journey">
- <svg class="thread" aria-hidden="true" fill="none"><defs><linearGradient id="silk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#924957"/><stop offset=".90" stop-color="#672738"/><stop offset=".97" stop-color="#ffe2c6"/></linearGradient></defs><path/><path pathLength="1"/></svg>
+ <svg class="thread" aria-hidden="true" fill="none"><defs><linearGradient id="silk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#aa6e78"/><stop offset=".90" stop-color="#a66070"/><stop offset=".97" stop-color="#995968"/></linearGradient></defs><path/><path pathLength="1"/></svg>
  <ol>
   <li id="trauen">
    <figure><span><img loading="lazy" decoding="async" src="kemnat-foto.webp" alt="Turm der Bartholomäuskirche in Kemnat"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T14:00:00+02:00">14 Uhr</time> – <span class="photo-event">Kirchliche Trauung</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
@@ -616,7 +616,7 @@ function line(){
    point(end);
  });
  const end=rect.height-18;
- d+=' C'+(narrow?w*.07:mid)+' '+(end-88)+' '+(mid-50)+' '+(end-85)+' '+(mid-22)+' '+(end-37);
+ d+=' C'+(narrow?w*.07:mid)+' '+(end-(narrow?53:88))+' '+(mid-50)+' '+(end-85)+' '+(mid-22)+' '+(end-37);
  point(end-37);
  d+=' C'+(mid-8)+' '+(end-13)+' '+(mid+5)+' '+(end-10)+' '+mid+' '+end;
  d+=' C'+(mid+8)+' '+(end-13)+' '+(mid+42)+' '+(end-32)+' '+(mid+24)+' '+(end-45);
