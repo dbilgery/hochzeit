@@ -1098,3 +1098,57 @@ main>#fragen:not(#start) details p{font:16px/1.65 Arial,sans-serif;margin:0 0 24
  .route-sketch.sunlit.visible g:last-child{animation:sign-in .7s .95s var(--settle) backwards}
  #start .card.open .letter .autograph{animation:signature-ink 1.05s 1.76s var(--settle) backwards}
 }
+
+/* The same cotton paper, blind impression and fine gold edge throughout. */
+#fest .july,#antwort .response,#mobile-menu .menu-sheet,#platz .placecard{
+ --letterpress:inset 0 1px 1px #fffe,0 1px 2px #4e282522,0 12px 32px -10px #6c414124;
+ box-shadow:var(--letterpress)
+}
+#wir .print,#tag .journey figure{
+ background:linear-gradient(130deg,#fffdfaeb,#fff8f4ed),url(papier.webp) center/cover
+}
+main>section:not(#start) h2:not(#today-title),.emboss .logo,#abschluss em{
+ text-shadow:0 1px 0 #fff9,0 -.6px .4px #67364029
+}
+#fest .july:before,#antwort .response:before,#abschluss:before{
+ filter:drop-shadow(0 1px 0 #fff9)
+}
+#tag .chapter-turn{width:clamp(128px,16vw,196px);margin:-46px auto 34px;color:var(--rose);stroke-width:1.55}
+#tag .chapter-turn path{stroke:currentColor}
+#wir{padding-bottom:clamp(28px,5vw,68px)}
+#tag .chapter-label:before,#tag .chapter-label:after,.vow .chapter-label:before,.faq-intro .chapter-label:before{
+ background:linear-gradient(90deg,#ac8255,#e5cdaa,#a77b51)
+}
+#antwort #rsvp:has(#menu-choice-note:not([hidden])) .guest{
+ border:0;padding:0;margin:20px auto 28px
+}
+#antwort #rsvp:has(#menu-choice-note:not([hidden])) .guest legend{
+ display:block;float:none;text-align:center;margin:auto;width:92%;padding:20px 14px;
+ font:clamp(28px,3vw,39px)/1.16 Signature,Wedding,serif;color:var(--rose);
+ background:var(--stock);border:1px solid #c9ab7f9c;outline:1px solid #c9ab7f73;
+ outline-offset:-6px;box-shadow:0 8px 11px -9px #62323355,0 2px #e9dac7;
+ text-wrap:balance;overflow-wrap:anywhere
+}
+#antwort .reply-intro .reply-deadline.late-note{margin:0 auto 15px;text-align:center;color:var(--wine);font:16px/1.5 Arial,sans-serif}
+#viewer,#tour-view{isolation:isolate;background:#271c1d}
+#viewer::before,#tour-view::before{
+ content:"";position:absolute;inset:-10%;z-index:-1;pointer-events:none;
+ background:var(--ambient,none) var(--focus,center)/var(--crop,cover) no-repeat;
+ opacity:.4;filter:blur(32px) saturate(.72)
+}
+#viewer::backdrop,#tour-view::backdrop{background:#24191c}
+#viewer .zoomPhoto,.photo-stage img{box-shadow:0 20px 58px #15090966}
+#viewer .zoomTitle,#tour-view .photo-nav,#tour-view .photo-top{text-shadow:0 1px 6px #160e0e88}
+@media screen and (prefers-reduced-motion:no-preference){
+ .vow p.cue.visible~.autograph,#abschluss em.cue.visible~.autograph,#start .card.open .letter .autograph{animation:none}
+ .autograph .ink-letter{display:inline-block}
+ .vow p.cue.visible~.autograph .ink-letter,#abschluss em.cue.visible~.autograph .ink-letter,
+ #start .card.open .letter .autograph .ink-letter{
+  animation:letter-stroke .18s ease-out calc(var(--start,.46s) + var(--n)*.058s) backwards
+ }
+ #start .letter .autograph{--start:1.72s}
+ @keyframes letter-stroke{from{clip-path:inset(-55% 100% -55% -40%);opacity:0}to{clip-path:inset(-55% -45% -55% -40%);opacity:1}}
+ .vow .flourish.cue.visible path,#abschluss .flourish.cue.visible path{animation-delay:1.36s}
+ #antwort #rsvp:has(#menu-choice-note:not([hidden])) legend{animation:place-name .48s var(--settle) backwards}
+ @keyframes place-name{from{opacity:0;transform:translateY(7px) rotate(-1.5deg)}}
+}

@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=40">
+<link rel="stylesheet" href="milo5.css?v=41">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -211,6 +211,7 @@ if ('IntersectionObserver' in window) {
  <div class="zoomTitle" aria-live="polite"></div>
 </dialog>
 <section id="tag">
+ <svg class="chapter-turn flourish" aria-hidden="true" viewBox="0 0 204 48"><path pathLength="1" d="M3 25C40 26 70 30 95 19C122 7 110 0 96 10C74 26 120 48 120 29C120 14 92 25 102 45C101 23 140 22 201 25"/></svg>
 
  <small class="chapter-label">Unser Ablauf</small>
  <h2 class="phrase"><span>Vom ersten Blick</span> <em>bis zum letzten Tanz.</em></h2>
@@ -228,7 +229,7 @@ if ('IntersectionObserver' in window) {
   <li id="milo">
    <figure><span><img loading="lazy" decoding="async" src="terrasse.webp" alt="Die Terrasse des MILO mit Olivenbaum und Stehtischen"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T16:00:00+02:00">16 Uhr</time> – <span class="photo-event">Sektempfang</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
    <div><h3>Auf uns alle.</h3>
-    <p>Die ersten Gläser klingen, die Sonne steht noch hoch und der schönste Abend unseres Lebens beginnt.</p>
+    <p>Auf der Terrasse stoßen wir zum ersten Mal als Ehepaar mit euch an.</p>
     <span class="moment-label">MILO · Remshalden</span></div>
   </li>
   <li id="abendessen">
@@ -240,7 +241,7 @@ if ('IntersectionObserver' in window) {
   <li id="tanzen">
    <figure><span><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben an der Tanzfläche im MILO"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T20:00:00+02:00">Ab 20 Uhr</time> – <span class="photo-event">Tanzen</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
    <div><h3>Bis die Füße schmerzen.</h3>
-    <p>Das Licht wird wärmer, die Musik lauter. Den Rest überlassen wir euch.</p>
+    <p>Bei welchem Lied seid ihr sofort auf der Tanzfläche? Verratet es uns bei der Rückmeldung.</p>
    </div>
   </li>
  </ol></div>
@@ -338,8 +339,8 @@ if ('IntersectionObserver' in window) {
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Nach der Trauung geht es in eigener Regie zum <a href="#remshalden">MILO in Remshalden</a>. Vielleicht findet sich schon vorab eine Fahrgemeinschaft? <a href="#parken">Parken und Zugang</a></p></details>
  <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Um 3 Uhr am Sonntag endet die Feier. Bitte die Heimfahrt selbst organisieren. Am besten schon vorab ein Taxi bestellen oder die Verbindung ab Grunbach für Sonntagmorgen in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> prüfen.</p></details>
  <details><summary>Dürfen wir fotografieren und Bilder teilen?</summary><p>Sehr gerne! Fotos sind bei der Trauung und bei der Feier willkommen und dürfen auch auf Social Media geteilt werden.</p></details>
- <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Unsere Trauzeugen halten die Überraschungen für uns geheim. Bitte alle Beiträge ausschließlich mit <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b> abstimmen.</p></details>
- <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Das größte Geschenk ist die gemeinsame Zeit. Wer uns darüber hinaus eine Freude machen möchte, kann mit einem Geldgeschenk zu unserer gemeinsamen Zukunft beitragen.</p></details>
+ <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Damit wir uns überraschen lassen können, stimmt bitte alle Beiträge ausschließlich mit unseren Trauzeugen <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b> ab.</p></details>
+ <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Dass ihr mit uns feiert, ist für uns das schönste Geschenk. Wenn ihr uns noch etwas schenken möchtet, freuen wir uns über ein Geldgeschenk.</p></details>
 </div></section>
 <section id="antwort" class="reply-edition">
  <div class="reply-layout">
@@ -801,13 +802,17 @@ if(window.invitation?.single){
  setCopy('.transfer b','Bitte sei um 13:45 Uhr in der Kirche.');
  document.querySelector('.transfer br').nextSibling.textContent='Du hast freie Platzwahl.';
  setCopy('.transfer-next','Danach fährst du selbst zum MILO.');
- setCopy('#tanzen p','Das Licht wird wärmer, die Musik lauter. Den Rest überlassen wir dir.');
+ setCopy('#tanzen p','Bei welchem Lied bist du sofort auf der Tanzfläche? Verrate uns deinen Lieblingssong bei der Rückmeldung.');
+ setCopy('#milo p','Auf der Terrasse stoßen wir zum ersten Mal als Ehepaar mit dir an.');
+
  for(const item of document.querySelectorAll('#album .print'))item.dataset.copy=item.dataset.copy.replace('mit euch','mit dir');
  const dress=document.querySelector('.attire p');
  dress.textContent='Bitte verzichte auf diese drei Farben.';
  setCopy('#heimweg summary','Wie komme ich nachts heim?');
  setCopy('#heimweg + details summary','Darf ich fotografieren und Bilder teilen?');
  setCopy('#menu-choice-note','Dominik liebt Rinderfilet, Sophie Spaghetti aus dem Parmesanlaib (vegetarisch). Wähle dein Lieblingsgericht.');
+ setCopy('#fragen details:nth-child(4) p','Bitte stimme Reden und Überraschungen ausschließlich mit unseren Trauzeugen Daniel Schweizer und Hanna Eschenhagen ab.');
+ setCopy('#fragen details:last-child p','Dass du mit uns feierst, ist für uns das schönste Geschenk. Wenn du uns noch etwas schenken möchtest, freuen wir uns über ein Geldgeschenk.');
  setCopy('#promise','Am 24. Juli wird diese Seite zu deinem persönlichen Begleiter: mit Tagesablauf, Anfahrt und Tipps für die Heimfahrt.');
  if(greeting==='Für euch')inscription.textContent='Für dich';
 }
@@ -1016,6 +1021,7 @@ document.getElementById('seal').addEventListener('click',()=>{
    scale=2.5;x=-at.x*1.5;y=-at.y*1.5;paint();
  }
  function show(i){
+   const direction=Math.sign(i-index);
    index=(i+cards.length)%cards.length;
    const card=cards[index], source=card.querySelector('img'), row=card.closest('li');
    photo.alt=source.alt;photo.src=source.currentSrc||source.src;
@@ -1023,7 +1029,9 @@ document.getElementById('seal').addEventListener('click',()=>{
    view.querySelector('.photo-nav small').textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
    view.querySelector('.photo-nav em').textContent=row.querySelector('.photo-event').textContent;
    reset();
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)photo.animate([{opacity:.3},{opacity:1}],{duration:240});
+   if(view.dataset.present && !motion.matches && photo.animate){
+     photo.animate([{opacity:.25,translate:(direction*10)+'% 0'},{opacity:1,translate:'none'}],{duration:300,easing:'ease-out'});
+   }
  }
  cards.forEach((card,i)=>{
    const button=document.createElement('button');
@@ -1094,4 +1102,5 @@ document.getElementById('seal').addEventListener('click',()=>{
  new ResizeObserver(()=>{if(view.open)paint()}).observe(stage);
 })();
 </script>
+<script src="papier5.js?v=41"></script>
 </body></html>
