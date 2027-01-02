@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=24">
+<link rel="stylesheet" href="milo5.css?v=25">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -58,7 +58,7 @@ if ('IntersectionObserver' in window) {
 </defs></svg>
 <header>
   <a class="logo" href="#start" aria-label="Sophie und Dominik"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></a>
-  <nav><a href="#wir">Unsere Geschichte</a><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Antwort</a></nav>
+  <nav><a href="#wir">Unsere Geschichte</a><a href="#tag">Ablauf</a><a href="#kirche">Anfahrt</a><a href="#dresscode">Dresscode</a><a href="#antwort">Rückmeldung</a></nav>
  <button type="button" class="menu-toggle" aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">Menü<span></span></button>
  <span class="progress"></span>
 </header>
@@ -534,12 +534,12 @@ new ResizeObserver(configureIntro).observe(shot);
 glide.addEventListener('change',configureIntro);
 configureIntro();
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const menuLinks=[...document.querySelectorAll('header nav a')];
-const regions=[...document.querySelectorAll('#wir,#tag,#kirche,#dresscode,#fragen,#antwort')];
+const menuLinks=[...document.querySelectorAll('header nav a,#mobile-menu nav a')];
+const regions=[...document.querySelectorAll('#fest,#wir,#tag,#kirche,#dresscode,#fragen,#antwort,#unterwegs')];
 let currentSection;
 function markSection(){
  const line=Math.max(100,innerHeight*.28);
- const active=regions.filter(section=>section.getBoundingClientRect().top<=line).at(-1);
+ const active=regions.filter(section=>!section.hidden && section.getBoundingClientRect().top<=line).at(-1);
  if(active===currentSection)return;
  currentSection=active;
  menuLinks.forEach(link=>{
