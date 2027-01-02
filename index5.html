@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=22">
+<link rel="stylesheet" href="milo5.css?v=23">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -362,10 +362,12 @@ if ('IntersectionObserver' in window) {
  <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Alle weiteren Programmpunkte koordinieren unsere Trauzeugen <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b>. Bitte stimmt jede Rede, Überraschung oder jeden anderen Beitrag ausschließlich mit ihnen ab.</p></details>
  <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Das Schönste ist für uns, diesen Tag mit euch zu verbringen. Wenn ihr uns etwas schenken möchtet, freuen wir uns über ein Geldgeschenk.</p></details>
 </div></section>
+<section id="antwort" class="reply-edition">
+ <div class="reply-layout">
 <div id="platz">
- <img src="tafel.avif" loading="lazy" decoding="async" alt="">
+ <img src="milo.webp" loading="lazy" decoding="async" alt="">
  <p>Unser schönster Tag<br><em>wäre ohne <span>euch</span></em><br>nicht derselbe.</p>
- <a href="#antwort">
+ <a href="#reply-form" aria-label="Zur persönlichen Rückmeldung">
   <span class="placecard stationery-sheet">
    <span class="logo" aria-hidden="true"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span>
    <em>Für euch</em>
@@ -374,13 +376,13 @@ if ('IntersectionObserver' in window) {
   <span class="to-reply">Zur Rückmeldung <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 1V21M1 14L8 21 15 14"/></svg></span>
  </a>
 </div>
-<section id="antwort">
+<div class="reply-content">
 
  <div class="reply-intro"><small class="chapter-label">24. Juli 2027</small>
  <h2 class="phrase"><span>Seid ihr</span> <em>dabei?</em></h2>
  <p class="reply-deadline">Bitte antwortet bis zum <time datetime="2027-03-02">2. März 2027</time></p>
  <p class="note">Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.</p></div>
- <div class="response stationery-sheet">
+ <div class="response stationery-sheet" id="reply-form">
   <div class="emboss" aria-hidden="true"><span class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span></div>
   <form id="rsvp" autocomplete="off" novalidate>
    <small id="step" hidden></small>
@@ -426,6 +428,8 @@ if ('IntersectionObserver' in window) {
    </div>
   </div>
   <div class="privacy">Diese Seite speichert eure Antwort nicht. In WhatsApp müsst ihr die Nachricht noch senden.</div>
+ </div>
+  </div>
  </div>
  <template id="person">
   <fieldset class="guest">

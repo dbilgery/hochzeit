@@ -807,3 +807,40 @@ main>#kirche.route-guide:not(#start){display:block;max-width:none;padding:clamp(
  #kirche.route-guide #map-title{font-size:clamp(54px,5.5vw,76px);max-width:none}
  #kirche.route-guide #karte{margin-bottom:44px}
 }
+
+/* The personal place card becomes part of the actual reply. */
+main>#antwort.reply-edition:not(#start){display:block;background:linear-gradient(130deg,#f9f4ed,#f2e3e1);padding:clamp(52px,7vw,100px) max(5%,calc((100vw - 1200px)/2))}
+#antwort .reply-layout{display:grid;grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,70px);align-items:start;max-width:1200px;margin:auto}
+#antwort #platz{position:relative;min-height:0;aspect-ratio:4/5;gap:clamp(24px,4vw,48px);padding:34px 6%;align-content:center;align-self:start;box-shadow:0 12px 40px #43251c21}
+#antwort #platz>img{object-position:49% 52%}
+#antwort #platz:before{background:linear-gradient(180deg,#34201699,#3420164d 45%,#221014a6 100%)}
+#antwort #platz p{font:400 clamp(29px,4.2vw,56px)/1.01 Wedding,serif;text-wrap:balance;margin:0 auto}
+#antwort #platz a{width:min(70%,245px);gap:14px}
+#antwort #platz .to-reply{font-size:10px;letter-spacing:.14em;padding:8px 0}
+#antwort #platz .placecard{min-height:43cqw}
+#antwort .reply-content{min-width:0;align-self:center}
+#antwort .reply-intro{text-align:center;padding:0}
+#antwort .reply-intro h2{font-size:clamp(48px,5.2vw,74px);margin:14px 0 16px}
+#antwort .reply-intro .chapter-label:after{display:block}
+#antwort .reply-intro .reply-deadline{text-align:center;margin:0 auto 14px;font-size:15px}
+#antwort .reply-deadline time{font-size:clamp(30px,3vw,42px)}
+#antwort .reply-intro .note{margin:0 auto;max-width:38ch;text-align:center;padding:0 2%}
+#antwort .response{margin:40px auto 0}
+#reply-form{scroll-margin-top:94px}
+@media(min-width:901px){
+ #antwort #platz{position:sticky;top:88px;margin-top:8px}
+}
+@media(max-width:900px){
+ #antwort .reply-layout{display:block;max-width:600px}
+ #antwort #platz{aspect-ratio:auto;min-height:270px;gap:20px;padding:24px 6%;margin:0 auto 30px}
+ #antwort #platz>img{object-position:center 55%}
+ #antwort #platz p{font-size:clamp(30px,7.6vw,43px)}
+ #antwort #platz a{width:min(45%,190px);gap:10px}
+ #antwort #platz .to-reply{font-size:9px;white-space:nowrap;letter-spacing:.1em;min-height:34px;padding:4px 0}
+ #antwort .reply-intro h2{margin:12px 0 16px}
+ #antwort .response{margin-top:34px}
+}
+@media(max-width:360px){
+ #antwort #platz{padding:22px 4%;min-height:250px}
+ #antwort #platz a{width:min(56%,175px)}
+}
