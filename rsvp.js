@@ -44,6 +44,8 @@
  const next=$('#next');
  const prev=$('.backstep',form);
  const decision=$('.decision');
+ const personal=$('.personal',form);
+ const nextPage=()=>page===0&&meals()?1:page<2&&personal?2:null;
  let page=0;
  const meals=()=>guests().some(dinner);
  function focusStep(node){
@@ -57,13 +59,14 @@
    party.hidden=page===2;
    const menuNote=$('#menu-choice-note');
    if(menuNote)menuNote.hidden=page!==1;
-   $('.personal').hidden=page!==2;
+   if(personal)personal.hidden=page!==2;
    $('#add').hidden=page!==0||invited;
    prev.hidden=page===0;
    const step=$('#step');
-   step.hidden=false;
    const withMeal=meals();
-   step.textContent='Schritt '+(page===2&&!withMeal?2:page+1)+' von '+(withMeal?3:2);
+   const count=1+Number(withMeal)+Number(!!personal);
+   step.hidden=count===1;
+   step.textContent='Schritt '+(page===2&&!withMeal?2:page+1)+' von '+count;
    prompt.hidden=false;
    prompt.textContent=[
     single?'Deine Antwort':'Wer ist dabei?',
@@ -72,7 +75,7 @@
    ][page];
    if(!yes() && !page)prompt.textContent=single?'Deine Absage':'Wer sagt ab?';
    if(page===0 && single && yes())prompt.textContent='Wann bist du dabei?';
-   next.textContent=page===2?'Antwort prüfen':'Weiter';
+   next.textContent=nextPage()===null?'Antwort prüfen':'Weiter';
    refresh();
  }
  prev.onclick=()=>{showPage(page===2&&meals()?1:0);focusStep(prompt)};
@@ -108,7 +111,7 @@
      $('.meal',row).required=page===1&&dinner(row)&&$('.meal',row).hasAttribute('data-menu-choice');
      $('.part',row).setCustomValidity('');
    });
-   setHidden($('#songLabel'),!list.some(dinner));
+   if(personal)setHidden($('#songLabel'),!list.some(dinner));
  }
  function addPerson(){
    const row = $('#person').content.firstElementChild.cloneNode(true);
@@ -154,8 +157,8 @@
    }
    const absent=rows.filter(row=>!attends(row)&&value('.fullname',row));
    if(absent.length) lines.push('', 'Absage: '+absent.map(row=>value('.fullname',row)).join(', '));
-   if(rows.some(dinner) && value('#song')) lines.push('','Musikwunsch: '+value('#song'));
-   if(value('#greeting')) lines.push('',value('#greeting'));
+   if(personal && rows.some(dinner) && value('#song')) lines.push('','Musikwunsch: '+value('#song'));
+   if(personal && value('#greeting')) lines.push('',value('#greeting'));
    lines.push('', 'Liebe Grüße', rows.map(row=>value('.fullname',row).split(' ')[0]).filter(Boolean).join(' & '));
    return lines.join('\n');
  }
@@ -176,8 +179,9 @@
      const choice=guests().filter(dinner).map(row=>$('.meal',row)).find(select=>select.required&&!select.value);
      if(choice){choice.reportValidity();return}
    }
-   if(page<2){
-     showPage(page===0&&meals()?1:2);
+   const target=nextPage();
+   if(target!==null){
+     showPage(target);
      focusStep(prompt);return;
    }
    draft.textContent=compose();

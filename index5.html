@@ -242,7 +242,7 @@ if ('IntersectionObserver' in window) {
   <li id="tanzen">
    <figure><span><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben an der Tanzfläche im MILO"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T20:00:00+02:00">Ab 20 Uhr</time> – <span class="photo-event">Tanzen</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
    <div><h3>Bis die Füße schmerzen.</h3>
-    <p>Welcher Song bringt euch zum Tanzen? Verratet es uns bei der Rückmeldung.</p>
+    <p>Nach unserem ersten Tanz gehört die Tanzfläche uns allen.</p>
    </div>
   </li>
  </ol></div>
@@ -378,14 +378,6 @@ if ('IntersectionObserver' in window) {
     <p id="menu-choice-note" class="meal-description" hidden>Dominik liebt Rinderfilet, Sophie Spaghetti aus dem Parmesanlaib (vegetarisch). Wählt einfach euer Lieblingsgericht.</p>
     <div id="party"></div>
     <button class="add" type="button" id="add">+ Weitere Person</button>
-    <div class="personal">
-     <label id="songLabel">Musikwunsch <i>optional</i>
-      <input id="song" type="text" maxlength="120" placeholder="Titel und Interpret">
-     </label>
-     <label>Persönliche Nachricht <i>optional</i>
-      <textarea id="greeting" rows="3" maxlength="500" placeholder="Ein paar Worte an Sophie und Dominik …"></textarea>
-     </label>
-    </div>
     <button class="action primary" type="submit" id="next">Weiter</button>
     <button class="backstep" type="button" hidden>Zurück</button>
    </div>
@@ -814,7 +806,6 @@ if(window.invitation?.single){
  document.querySelector('.transfer br').nextSibling.textContent='Du hast freie Platzwahl.';
  setCopy('.transfer-next','Danach fährst du selbst zum MILO.');
  document.querySelector('#letztes-lied blockquote').firstChild.textContent='Am liebsten mit dir';
- setCopy('#tanzen p','Welcher Song bringt dich zum Tanzen? Verrate es uns bei der Rückmeldung.');
  setCopy('#milo p','Auf der Terrasse stoßen wir zum ersten Mal als Ehepaar mit dir an.');
 
  for(const item of document.querySelectorAll('#album .print'))item.dataset.copy=item.dataset.copy.replace('mit euch','mit dir');
@@ -910,7 +901,7 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="rsvp.js?v=15"></script>
+<script src="rsvp.js?v=44"></script>
 <script>
 const replyForm=document.getElementById('rsvp');
 document.querySelector('.response .privacy').textContent=window.invitation?.single?
