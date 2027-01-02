@@ -732,3 +732,17 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  .photo-open:hover .enlarge{scale:1.08;background:#2c111490}
 }
+
+/* The practical details of the day */
+#tag .transfer-next{display:block;margin-top:12px}
+#heute .guide-arrival{font:13px/1.5 Arial,sans-serif;color:var(--wine);margin:7px auto 0}
+#tag .dinner-menu{padding:0;margin:20px 0 6px;border-top:1px solid #865f503d;border-bottom:1px solid #865f503d}
+#tag .dinner-menu dt.menu-kicker{font:500 10px/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);padding-top:14px}
+#tag .dinner-menu dd{margin:0;padding:10px 0}
+#tag .dinner-menu dd+dd{border-top:1px solid #865f5029}
+#tag .dinner-menu dd em{display:block;font:italic clamp(24px,2.1vw,30px)/1.14 Wedding,serif;color:var(--ink);text-wrap:balance}
+#tag .dinner-menu dd span{display:block;font:12px/1.5 Arial,sans-serif;color:#602f39;margin-top:4px}
+#tag .dinner-menu + .textlink{font-size:12px;line-height:1.55}
+#antwort .reply-deadline{max-width:28ch;margin:0 auto 18px;font:18px/1.4 Arial,sans-serif;color:var(--wine);text-wrap:balance}
+.reply-deadline time{display:block;font:italic clamp(32px,3.8vw,48px)/1.2 Wedding,serif;margin-top:3px}
+@media(min-width:761px){#antwort .reply-deadline{margin-inline:0;text-align:left}}

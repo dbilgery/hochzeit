@@ -7,6 +7,10 @@
  const yes = () => form.elements.decision.value === 'yes';
  const attends = row => yes() && $('.part',row).selectedIndex !== 3;
  const dinner = row => attends(row) && $('.part',row).selectedIndex !== 1;
+ const customMeal = row => {
+   const select=$('.meal',row);
+   return select.hasAttribute('data-menu-choice')?select.selectedOptions[0]?.hasAttribute('data-custom'):select.selectedIndex===4;
+ };
  const value = (selector, root) => $(selector,root).value.trim();
  const setHidden = (node,hidden) => {
    node.hidden = hidden;
@@ -95,10 +99,11 @@
      $('.remove',row).hidden=invited||list.length===1||page!==0;
      $('.remove',row).setAttribute('aria-label','Person '+(i+1)+' entfernen');
      $('.attending',row).hidden=!yes()||page!==0;
-     const custom=dinner(row) && $('.meal',row).selectedIndex===4;
+     const custom=dinner(row) && customMeal(row);
      setHidden($('.catering',row),page!==1||!dinner(row));
      setHidden($('.other',row),page!==1||!custom);
      $('.other input',row).required=custom;
+     $('.meal',row).required=page===1&&dinner(row)&&$('.meal',row).hasAttribute('data-menu-choice');
      $('.part',row).setCustomValidity('');
    });
    setHidden($('#songLabel'),!list.some(dinner));
@@ -136,7 +141,7 @@
      for(const row of coming){
        lines.push('',value('.fullname',row)+' – '+value('.part',row));
        if(dinner(row)){
-         const meal = $('.meal',row).selectedIndex===4?value('.other input',row):value('.meal',row);
+         const meal = customMeal(row)?value('.other input',row):value('.meal',row);
          if(meal) lines.push('Essen: '+meal);
          const allergies=value('.allergies',row);
          if(allergies) lines.push('Allergien / Unverträglichkeiten: '+allergies);
@@ -164,6 +169,10 @@
      const part=$('.part',party);
      part.setCustomValidity('Bitte wählt oben „Leider nein“, wenn niemand teilnimmt.');
      part.reportValidity();return;
+   }
+   if(page===1){
+     const choice=guests().filter(dinner).map(row=>$('.meal',row)).find(select=>select.required&&!select.value);
+     if(choice){choice.reportValidity();return}
    }
    if(page<2){
      showPage(page===0&&meals()?1:2);

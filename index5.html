@@ -34,7 +34,7 @@ addEventListener('beforeinstallprompt',event=>{
 <link rel="icon" href="initial5.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" sizes="180x180" href="touch5.png">
 <link rel="stylesheet" href="style.css?v=13.7">
-<link rel="stylesheet" href="milo5.css?v=19">
+<link rel="stylesheet" href="milo5.css?v=20">
 <script>
 if ('IntersectionObserver' in window) {
  const nearby=new IntersectionObserver(entries=>{
@@ -85,7 +85,7 @@ if ('IntersectionObserver' in window) {
   <p id="welcome-guest"></p>
  </div>
  <div class="guide-body">
-  <div class="guide-stop"><a data-route="#kemnat .action">Zur Kirche <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hauptstraße 15 · Ostfildern-Kemnat</address><a href="#kemnat">Parken &amp; Zugang</a></div>
+  <div class="guide-stop"><a data-route="#kemnat .action">Zur Kirche <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hauptstraße 15 · Ostfildern-Kemnat</address><p class="guide-arrival">Bitte bis <b>13:45 Uhr</b> da sein · freie Platzwahl</p><a href="#kemnat">Parken &amp; Zugang</a></div>
   <div class="guide-stop"><a data-route="#remshalden .action">Zum MILO <svg aria-hidden="true" class="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a><address>Hölzlestraße 17 · Remshalden</address><a href="#remshalden">Parken &amp; S-Bahn</a></div>
   <div class="guide-links"><a href="#tag">Ablauf</a><a href="#heimweg">Heimfahrt</a></div>
   <div class="guide-times" aria-label="Unser Tagesablauf">
@@ -172,7 +172,7 @@ if ('IntersectionObserver' in window) {
    <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
    <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><b>24<svg viewBox="0 0 60 52" aria-hidden="true"><path pathLength="1" d="M44 6C27-2 2 12 3 32S45 56 55 29C64 5 35 1 19 10"/></svg></b><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i>31</i>
   </div>
-  <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics?v=4">Im Kalender speichern <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V11M3 6L8 11L13 6M1 14H15"/></svg></a>
+  <a class="action" download="Sophie-und-Dominik.ics" href="hochzeit.ics?v=5">Im Kalender speichern <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V11M3 6L8 11L13 6M1 14H15"/></svg></a>
  </div>
 </section>
 <section id="wir">
@@ -223,7 +223,7 @@ if ('IntersectionObserver' in window) {
    <div><h3>Unser Ja.</h3>
     <p>Zwei Menschen. Ein Versprechen. Und ihr mittendrin.</p>
     <span class="moment-label">Bartholomäuskirche · Kemnat</span>
-    <aside class="transfer">Danach fahrt ihr selbst zum MILO.<br><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></aside></div>
+    <aside class="transfer"><b>Bitte seid um 13:45 Uhr in der Kirche.</b><br>Ihr habt freie Platzwahl.<span class="transfer-next">Danach fahrt ihr selbst zum MILO.</span><a class="textlink" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hauptstra%C3%9Fe+15,+73760+Ostfildern-Kemnat&amp;destination=H%C3%B6lzlestra%C3%9Fe+17,+73630+Remshalden">Von der Kirche zum MILO&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a></aside></div>
   </li>
   <li id="milo">
    <figure><span><img loading="lazy" decoding="async" src="terrasse.webp" alt="Die Terrasse des MILO mit Olivenbaum und Stehtischen"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T16:00:00+02:00">16 Uhr</time> – <span class="photo-event">Sektempfang</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
@@ -235,7 +235,12 @@ if ('IntersectionObserver' in window) {
    <figure><span><img loading="lazy" decoding="async" src="saal.avif" alt="Die langen, festlich gedeckten Tafeln im MILO"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T18:00:00+02:00">18 Uhr</time> – <span class="photo-event">Abendessen</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
    <div><h3>An einer Tafel.</h3>
     <p>Gutes Essen, lange Gespräche und all unsere Lieblingsmenschen an einem Tisch.</p>
-    <span class="moment-label">MILO · Remshalden</span></div>
+    <dl class="dinner-menu" aria-label="Unsere Lieblingsgerichte">
+     <dt class="menu-kicker">Unsere Lieblingsgerichte für euch</dt>
+     <dd><em>Rinderfilet</em><span>Dominiks Lieblingsgericht</span></dd>
+     <dd><em>Spaghetti aus dem Parmesanlaib</em><span>Sophies Lieblingsgericht · vegetarisch</span></dd>
+    </dl>
+    <a class="textlink" href="#antwort">Euer Gericht bei der Rückmeldung wählen <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1V15M2 9L8 15 14 9"/></svg></a></div>
   </li>
   <li id="tanzen">
    <figure><span><img loading="lazy" decoding="async" src="love.avif" alt="Leuchtende LOVE-Buchstaben an der Tanzfläche im MILO"></span><figcaption><span class="photo-note"><time datetime="2027-07-24T20:00:00+02:00">Ab 20 Uhr</time> – <span class="photo-event">Tanzen</span></span><svg viewBox="0 0 96 48" aria-hidden="true"><path pathLength="1" d="M1 34Q22 34 39 29C56 24 48 2 38 8S39 31 52 41C48 25 61 0 71 8S57 35 45 34Q61 31 95 26"/></svg></figcaption></figure>
@@ -318,6 +323,7 @@ if ('IntersectionObserver' in window) {
    </div>
   <dl>
    <dt>Parken</dt><dd>In der Pfarrstraße gibt es nur vier Plätze. Plant bitte etwas Zeit für die Parkplatzsuche ein.</dd>
+   <dt>Ankommen</dt><dd>Bitte seid spätestens um <b>13:45 Uhr</b> in der Kirche. Es gibt freie Platzwahl.</dd>
    <dt>Zugang</dt><dd>Über den Pfarrhof kommt ihr barrierefrei in die Kirche.</dd>
   </dl>
  </div>
@@ -365,10 +371,11 @@ if ('IntersectionObserver' in window) {
  <h2 class="phrase"><span>Gut zu</span> <em>wissen</em></h2></div>
  <div class="faq-items">
  <details><summary>Wie geht es nach der Trauung weiter?</summary><p>Ihr fahrt selbst von Kemnat zum <a href="#remshalden">MILO in Remshalden</a>. Sprecht euch gerne schon vorher für Fahrgemeinschaften ab.</p></details>
- <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
+ <details id="heimweg"><summary>Wie kommen wir nachts heim?</summary><p>Die Feier endet am Sonntag, 25. Juli 2027, um 3 Uhr. Bitte organisiert eure Heimfahrt selbst. Prüft eure Rückfahrt ab Grunbach für Sonntagmorgen rechtzeitig in der <a href="https://www.vvs.de/" target="_blank" rel="noreferrer">VVS-Fahrplanauskunft&nbsp;<svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3H13V12"/></svg></a> oder bestellt vorab ein Taxi.</p></details>
  <details><summary>Wo können wir parken?</summary><p>Bei der <a href="#kemnat">Kirche</a> sind es vier Plätze in der Pfarrstraße, am <a href="#remshalden">MILO</a> gibt es 28 Stellplätze.</p></details>
  <details><summary>Wo können wir übernachten?</summary><p>Unsere Hoteltipps für die Nacht vom 24. auf den 25. Juli folgen noch.</p></details>
- <details><summary>Wer hilft bei Überraschungen?</summary><p>Unsere Trauzeugen helfen euch bei der Planung. Ihre Kontaktdaten folgen noch.</p></details>
+ <details><summary>Wer organisiert Reden und Überraschungen?</summary><p>Alle weiteren Programmpunkte koordinieren unsere Trauzeugen <b>Daniel Schweizer</b> und <b>Hanna Eschenhagen</b>. Bitte stimmt jede Rede, Überraschung oder jeden anderen Beitrag ausschließlich mit ihnen ab.</p></details>
+ <details><summary>Was wünscht ihr euch zur Hochzeit?</summary><p>Das Schönste ist für uns, diesen Tag mit euch zu verbringen. Wenn ihr uns etwas schenken möchtet, freuen wir uns über ein Geldgeschenk.</p></details>
 </div></section>
 <div id="platz">
  <img src="tafel.avif" loading="lazy" decoding="async" alt="">
@@ -386,6 +393,7 @@ if ('IntersectionObserver' in window) {
 
  <div class="reply-intro"><small class="chapter-label">24. Juli 2027</small>
  <h2 class="phrase"><span>Seid ihr</span> <em>dabei?</em></h2>
+ <p class="reply-deadline">Bitte antwortet bis zum <time datetime="2027-03-02">2. März 2027</time></p>
  <p class="note">Eine Antwort pro Einladung genügt. Ihr könnt für jede Person einzeln angeben, wann sie dabei ist.</p></div>
  <div class="response stationery-sheet">
   <div class="emboss" aria-hidden="true"><span class="logo"><svg class="initial" aria-hidden="true" viewBox="0 0 120 120"><use href="#initial"/></svg></span></div>
@@ -449,13 +457,12 @@ if ('IntersectionObserver' in window) {
     </select>
    </label>
    <div class="catering">
-    <label>Essenswunsch <i>optional</i>
-     <select class="meal">
-      <option value="">Keine Angabe</option>
-      <option>Keine besonderen Wünsche</option>
-      <option>Vegetarisch</option>
-      <option>Vegan</option>
-      <option>Anderer Wunsch</option>
+    <label>Menüwahl
+     <select class="meal" data-menu-choice>
+      <option value="">Bitte wählt euer Gericht</option>
+      <option>Rinderfilet</option>
+      <option value="Spaghetti aus dem Parmesanlaib (vegetarisch)">Spaghetti · Parmesanlaib</option>
+      <option data-custom>Anderer Ernährungsbedarf</option>
      </select>
     </label>
     <label class="other" hidden>Was dürfen wir berücksichtigen?
@@ -799,7 +806,7 @@ motion.addEventListener('change',()=>{
  if(motion.matches)turnInvitation(card.classList.contains('open'));
 });
 </script>
-<script src="rsvp.js?v=13.3"></script>
+<script src="rsvp.js?v=14"></script>
 
 
 

@@ -7,10 +7,11 @@ DTSTAMP:20270102T070000Z
 DTSTART:20270724T120000Z
 DTEND:20270725T010000Z
 SUMMARY:Hochzeit von Sophie und Dominik
-SEQUENCE:2
+SEQUENCE:3
 LOCATION:Bartholomäuskirche\, Hauptstraße 15\, 73760 Ostfildern-Kemnat
-DESCRIPTION:14:00 Uhr Kirchliche Trauung in Kemnat. Danach eigene Anreise
-  zum MILO\, Hölzlestraße 17\, Remshalden.\n16:00 Uhr Sektempfang
+DESCRIPTION:Bitte um 13:45 Uhr in der Kirche sein (freie Platzwahl).\n
+ 14:00 Uhr Trauung in Kemnat. Danach eigene Anreise zum MILO\, Hölzlestra
+ ße 17\, Remshalden.\n16:00 Uhr Sektempfang
  \n18:00 Uhr Abendessen\nAb 20:00 Uhr Tanzen\n03:00 Uhr Ende
 END:VEVENT
 END:VCALENDAR
